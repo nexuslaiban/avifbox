@@ -4,6 +4,8 @@ import { MAX_FILES, MAX_FILE_BYTES, admit } from '../engine/limits';
 import { outputName, stem, uniqueStem } from '../engine/names';
 import type { JobRunner } from '../engine/pool';
 import type { ConvertEvent, ConvertOptions, ImageInfo } from '../engine/types';
+import { say } from '../i18n/say';
+import { en, type UiMessages } from '../i18n/ui/en';
 
 // The converter's state: the list of files, what each one turned into, and the current settings.
 // Results are always for the current settings — changing one re-converts the whole list.
@@ -60,6 +62,8 @@ export class ConverterStore {
   constructor(
     private readonly runner: JobRunner,
     options: ConvertOptions,
+    /** What the notices are worded with. */
+    private readonly messages: UiMessages = en,
   ) {
     this.state = { items: [], options, notice: null };
   }
@@ -86,7 +90,7 @@ export class ConverterStore {
         outputs: [],
       };
     });
-    this.update({ items: [...this.state.items, ...added], notice: admissionNotice(tooLarge, overflow) });
+    this.update({ items: [...this.state.items, ...added], notice: admissionNotice(tooLarge, overflow, this.messages) });
     for (const item of added) this.start(item);
   }
 
@@ -185,15 +189,13 @@ function applyEvent(item: Item, event: ConvertEvent, options: ConvertOptions): P
   return { outputs: [...item.outputs, output] };
 }
 
-function admissionNotice(tooLarge: File[], overflow: number): string | null {
+function admissionNotice(tooLarge: File[], overflow: number, { lang, notices }: UiMessages): string | null {
   const parts: string[] = [];
-  if (tooLarge.length === 1) parts.push(`“${tooLarge[0].name}” is over ${megabytes} MB and was skipped.`);
-  if (tooLarge.length > 1) parts.push(`${tooLarge.length} files over ${megabytes} MB were skipped.`);
-  if (overflow > 0) {
-    const left = overflow === 1 ? '1 file was left out' : `${overflow} files were left out`;
-    parts.push(`${left}: a batch holds ${MAX_FILES} files. Download these, clear the list, then add the rest.`);
-  }
-  return parts.length > 0 ? parts.join(' ') : null;
+  const mb = megabytes;
+  if (tooLarge.length === 1) parts.push(say(lang, notices.tooLargeOne, { name: tooLarge[0].name, mb }));
+  if (tooLarge.length > 1) parts.push(say(lang, notices.tooLarge, { count: tooLarge.length, mb }));
+  if (overflow > 0) parts.push(say(lang, notices.leftOut, { count: overflow, max: MAX_FILES }));
+  return parts.length > 0 ? parts.join(notices.separator) : null;
 }
 
 /** Outputs that "Download all" would include. */

@@ -1,13 +1,10 @@
 ---
-interface Link {
-  href: string;
-  label: string;
-}
+import type { PageLink } from '../i18n/links';
 
 interface Props {
   label: string;
   /** One list of links per group; a group with a title is listed under it. */
-  groups: readonly { title?: string; links: readonly Link[] }[];
+  groups: readonly { title?: string; links: readonly PageLink[] }[];
   /** Site-relative path of the page being built: its link and this menu are marked as current. */
   path: string;
 }
@@ -27,7 +24,12 @@ const id = (title: string) => `menu-${title.toLowerCase().replace(/\s+/g, '-')}`
         <ul aria-labelledby={title && id(title)}>
           {links.map((link) => (
             <li>
-              <a href={link.href} aria-current={link.href === path ? 'page' : undefined}>
+              <a
+                href={link.href}
+                hreflang={link.hreflang}
+                lang={link.lang}
+                aria-current={link.href === path ? 'page' : undefined}
+              >
                 {link.label}
               </a>
             </li>

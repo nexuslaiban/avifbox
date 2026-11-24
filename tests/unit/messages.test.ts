@@ -1,5 +1,6 @@
 import { describe, expect, it } from 'vitest';
-import { plural, say } from '../../src/i18n/say';
+import { parts, plural, say } from '../../src/i18n/say';
+import { UI } from '../../src/i18n/catalogs';
 import { en } from '../../src/i18n/ui/en';
 import { formatBytes, sizeChange } from '../../src/ui/format';
 
@@ -10,6 +11,8 @@ describe('a message', () => {
     );
     expect(say('es', '{name} · {name}', { name: 'a.avif' })).toBe('a.avif · a.avif');
     expect(say('en', 'No placeholder.')).toBe('No placeholder.');
+    // Whole numbers, such as pixels and counts, are written as English writes them, in every language.
+    expect(say('es', UI.es.viewer.pixels, { width: 10000, height: 1 })).toBe('10000 × 1 píxeles');
   });
 
   it("AC-90 that counts is chosen by the language's plural rules", () => {
@@ -27,6 +30,38 @@ describe('a message', () => {
     const ken = plural({ other: '{count}件' });
     expect(say('ja', ken, { count: 1 })).toBe('1件');
     expect(say('ja', ken, { count: 2 })).toBe('2件');
+  });
+
+  it('AC-90 of the frames selected agrees with the number of frames', () => {
+    const chosen = (lang: 'en' | 'ja' | 'es', count: number) =>
+      say(lang, UI[lang].row.chosen, { chosen: 1, total: count, count });
+    expect(chosen('en', 1)).toBe('1 of 1 frame selected');
+    expect(chosen('en', 24)).toBe('1 of 24 frames selected');
+    expect(chosen('es', 1)).toMatch(/\bfotograma\b/);
+    expect(chosen('es', 24)).toMatch(/\bfotogramas\b/);
+    // The types ask for the count of a message that counts (`pnpm check`); without it `other` is said.
+    // @ts-expect-error -- no `count`
+    expect(say('en', UI.en.row.chosen, { chosen: 1, total: 1 })).toBe('1 of 1 frames selected');
+  });
+});
+
+describe('a message with markup in it', () => {
+  const strong = (text: string | number) => ({ strong: String(text) });
+
+  it('AC-90 is cut at its placeholders, with the values in their place', () => {
+    expect(parts('en', 'Converting… {done} of {total}', { done: strong(1), total: strong(3) })).toEqual([
+      'Converting… ',
+      { strong: '1' },
+      ' of ',
+      { strong: '3' },
+    ]);
+    expect(parts('ja', '{ctrl}+{v} で貼り付け', { ctrl: 'Ctrl', v: 'V' })).toEqual(['Ctrl', '+', 'V', ' で貼り付け']);
+  });
+
+  it('AC-90 that counts is chosen by the number given as `count`, which need not be shown', () => {
+    const ready = plural({ one: '{done} file ready', other: '{done} files ready' });
+    expect(parts('en', ready, { count: 1, done: strong(1) })).toEqual([{ strong: '1' }, ' file ready']);
+    expect(parts('en', ready, { count: 4, done: strong(4) })).toEqual([{ strong: '4' }, ' files ready']);
   });
 });
 

@@ -236,3 +236,27 @@ export async function setRange(slider: Locator, value: number): Promise<void> {
     input.dispatchEvent(new Event('change', { bubbles: true }));
   }, value);
 }
+
+export async function jsonLd(page: Page): Promise<Record<string, any>[]> {
+  const blocks = await page.locator('script[type="application/ld+json"]').allTextContents();
+  return blocks.map((block) => JSON.parse(block));
+}
+
+/** A free application at `url`, as SoftwareApplication data. */
+export function expectFreeApp(data: Record<string, any>[], url: string): void {
+  const app = data.find((block) => block['@type'] === 'SoftwareApplication');
+  expect(app, url).toBeTruthy();
+  expect(app!.url).toBe(url);
+  expect(app!.offers).toMatchObject({ price: '0', priceCurrency: 'USD' });
+}
+
+/** The FAQPage data must be the FAQ a visitor sees: the same questions and answers, in the same order. */
+export async function expectFaqData(page: Page, data: Record<string, any>[], atLeast: number): Promise<void> {
+  const faq = data.find((block) => block['@type'] === 'FAQPage');
+  expect(faq, page.url()).toBeTruthy();
+  const questions = faq!.mainEntity.map((entry: any) => entry.name);
+  expect(questions.length, page.url()).toBeGreaterThanOrEqual(atLeast);
+  expect(await page.locator('#faq dt').allTextContents()).toEqual(questions);
+  const answers = (await page.locator('#faq dd').allTextContents()).map((text) => text.trim());
+  expect(faq!.mainEntity.map((entry: any) => entry.acceptedAnswer.text)).toEqual(answers);
+}

@@ -1,18 +1,21 @@
 ---
 import type { Faq } from '../content/types';
+import { TEMPLATES } from '../i18n/catalogs';
 
 interface Props {
   number: string;
+  /** The heading, in the page's language; English by default. */
+  title?: string;
   entries: Faq[];
 }
 
-const { number, entries } = Astro.props;
+const { number, title = TEMPLATES.en.faq, entries } = Astro.props;
 ---
 
 <section id="faq">
   <div class="sec-head">
     <span class="sec-no">{number}</span>
-    <h2>Questions people ask</h2>
+    <h2>{title}</h2>
   </div>
   <dl class="faq">
     {entries.map((entry) => (

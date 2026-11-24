@@ -1,11 +1,11 @@
 ---
-import type { Related } from '../content/types';
+import type { Card } from '../i18n/links';
 
 interface Props {
   id: string;
   number: string;
   title: string;
-  links: Related[];
+  links: Card[];
 }
 
 const { id, number, title, links } = Astro.props;
@@ -19,9 +19,9 @@ const { id, number, title, links } = Astro.props;
   <ul class="cards">
     {links.map((link) => (
       <li>
-        <a class="card" href={link.href}>
+        <a class="card" href={link.href} hreflang={link.hreflang}>
           <small>{link.kind}</small>
-          <strong>{link.label}</strong>
+          <strong lang={link.lang}>{link.label}</strong>
           <span>{link.note}</span>
         </a>
       </li>

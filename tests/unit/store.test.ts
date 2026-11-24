@@ -2,6 +2,8 @@ import { describe, expect, it, vi } from 'vitest';
 import type { JobHandlers, JobRunner } from '../../src/engine/pool';
 import { MAX_FILE_BYTES } from '../../src/engine/limits';
 import type { ConvertOptions, ImageInfo } from '../../src/engine/types';
+import { plural } from '../../src/i18n/say';
+import { en } from '../../src/i18n/ui/en';
 import { ConverterStore, selectedOutputs, totals } from '../../src/ui/store';
 
 const OPTIONS: ConvertOptions = {
@@ -223,6 +225,51 @@ describe('ConverterStore', () => {
     expect(store.getState().items.map((i) => i.file.name)).toEqual(['ok.avif']);
     expect(store.getState().notice).toContain('huge.avif');
     expect(store.getState().notice).toContain('50 MB');
+  });
+
+  it('AC-90 says what it skipped in the language of its messages', () => {
+    const messages = {
+      ...en,
+      lang: 'es',
+      notices: {
+        tooLargeOne: '«{name}» pesa más de {mb} MB y se omitió.',
+        tooLarge: 'Se omitieron {count} archivos de más de {mb} MB.',
+        leftOut: plural({
+          one: 'Quedó fuera 1 archivo: un lote admite {max}.',
+          other: 'Quedaron fuera {count} archivos: un lote admite {max}.',
+        }),
+        separator: ' ',
+      },
+    } as const;
+    const store = new ConverterStore(new FakeRunner(), OPTIONS, messages);
+    const huge = file('huge.avif');
+    Object.defineProperty(huge, 'size', { value: MAX_FILE_BYTES + 1 });
+    store.add([huge, ...Array.from({ length: 51 }, (_, i) => file(`f${i}.avif`))]);
+    expect(store.getState().notice).toBe(
+      '«huge.avif» pesa más de 50 MB y se omitió. Quedó fuera 1 archivo: un lote admite 50.',
+    );
+    store.add([file('x.avif'), file('y.avif')]);
+    expect(store.getState().notice).toBe('Quedaron fuera 2 archivos: un lote admite 50.');
+  });
+
+  it('AC-90 joins what it skipped as the language joins sentences', () => {
+    const messages = {
+      ...en,
+      lang: 'ja',
+      notices: {
+        tooLargeOne: '「{name}」は{mb} MBを超えているため、スキップしました。',
+        tooLarge: '{mb} MBを超える{count}ファイルをスキップしました。',
+        leftOut: plural({ other: '{count}ファイルは追加されませんでした。' }),
+        separator: '',
+      },
+    } as const;
+    const store = new ConverterStore(new FakeRunner(), OPTIONS, messages);
+    const huge = file('huge.avif');
+    Object.defineProperty(huge, 'size', { value: MAX_FILE_BYTES + 1 });
+    store.add([huge, ...Array.from({ length: 51 }, (_, i) => file(`f${i}.avif`))]);
+    expect(store.getState().notice).toBe(
+      '「huge.avif」は50 MBを超えているため、スキップしました。1ファイルは追加されませんでした。',
+    );
   });
 
   it('frees a removed name for reuse', () => {

@@ -1,0 +1,50 @@
+---
+import { LANGUAGES, TRANSLATED, localPath, type Lang } from '../i18n/languages';
+
+interface Props {
+  lang: Lang;
+  /** The English address of the page being built. */
+  path: string;
+  /** The page's word for "Language". */
+  label: string;
+}
+
+// The third header menu (AC-93). Each language leads to this page in it, or to its home page when this
+// page has no version there; a page is always there in its own language. It shares the name of the
+// other menus, so that one open closes the rest.
+const { lang, path, label } = Astro.props;
+const current = LANGUAGES.find(({ code }) => code === lang)!;
+const target = (code: Lang) => (TRANSLATED.includes(path) || code === lang ? path : '/');
+---
+
+<details name="site-menu" class="lang-menu">
+  <summary>
+    <svg viewBox="0 0 16 16" width="15" height="15" aria-hidden="true">
+      <circle cx="8" cy="8" r="6.5" fill="none" stroke="currentColor" stroke-width="1.5"></circle>
+      <path
+        d="M1.5 8h13M8 1.5c-2.2 2-2.2 11 0 13M8 1.5c2.2 2 2.2 11 0 13"
+        fill="none"
+        stroke="currentColor"
+        stroke-width="1.5"
+      ></path>
+    </svg>
+    <span class="sr-only">{`${label}: `}</span>
+    {current.name}
+  </summary>
+  <div class="menu">
+    <ul>
+      {LANGUAGES.map(({ code, name }) => (
+        <li>
+          <a
+            href={localPath(code, target(code))}
+            hreflang={code}
+            lang={code}
+            aria-current={code === lang ? 'true' : undefined}
+          >
+            {name}
+          </a>
+        </li>
+      ))}
+    </ul>
+  </div>
+</details>

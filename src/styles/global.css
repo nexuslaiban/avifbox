@@ -44,6 +44,18 @@
   --measure: 44rem;
 }
 
+/* Japanese is set in the reader's own fonts: the site's have no Japanese letters, and one that has
+   them weighs megabytes. Latin letters keep the site's faces. Headings drop the condensed display
+   face, which has no Japanese partner, and get the line height that Japanese needs. */
+:root:lang(ja) {
+  --font-ja:
+    'Hiragino Sans', 'Hiragino Kaku Gothic ProN', 'Yu Gothic UI', 'Yu Gothic', Meiryo, 'Noto Sans JP',
+    'Noto Sans CJK JP', sans-serif;
+  --font-body: 'Atkinson Hyperlegible Next Variable', Arial, 'Liberation Sans', Roboto, var(--font-ja);
+  --font-display: var(--font-body);
+  --font-mono: 'Atkinson Hyperlegible Mono Variable', ui-monospace, 'SF Mono', var(--font-ja);
+}
+
 @media (prefers-color-scheme: dark) {
   :root {
     --paper: #15120e;
@@ -93,6 +105,16 @@ h3 {
   text-transform: uppercase;
   margin: 0;
   text-wrap: balance;
+}
+
+/* Two lines of Japanese touch at the display face's tight spacing, and Japanese breaks anywhere, so
+   inside a word unless told where phrases end (AC-97). `:root` outweighs the rules that set these per
+   heading, such as `.band h1`. */
+:root:lang(ja) :is(h1, h2, h3, .faq dt, .card strong, .cv-drop-title) {
+  line-height: 1.3;
+  line-break: strict;
+  word-break: auto-phrase;
+  letter-spacing: 0;
 }
 
 p,
@@ -365,6 +387,15 @@ img {
   border-bottom: 2px solid transparent;
 }
 
+/* the language menu: a globe, then the name of the page's language */
+.lang-menu summary svg {
+  flex: none;
+}
+
+.menu a[aria-current='true'] {
+  border-bottom-color: var(--accent);
+}
+
 .site-footer {
   margin-top: 5rem;
   border-top: 2px solid var(--ink);
@@ -520,6 +551,11 @@ img {
   /* Twelve digits wide in the display font. In em rather than ch, because ch follows whichever font
      is showing: the cap itself changed width when the web font replaced the fallback. */
   max-width: 6.1em;
+}
+
+/* The cap is the condensed display face's width; Japanese is set in wide system fonts (AC-97). */
+:root:lang(ja) .band h1 {
+  max-width: none;
 }
 
 .band h1 em {

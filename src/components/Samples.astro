@@ -2,11 +2,18 @@
 import { readFileSync, statSync } from 'node:fs';
 import { join } from 'node:path';
 import { SAMPLE_SETS } from '../content/samples';
+import { TEMPLATES, UI } from '../i18n/catalogs';
+import type { Lang } from '../i18n/languages';
+import { say } from '../i18n/say';
 import { formatBytes, sizeChange } from '../ui/format';
 
 interface Props {
   number: string;
+  lang: Lang;
 }
+
+const { number, lang } = Astro.props;
+const t = TEMPLATES[lang].samples;
 
 const dir = join(process.cwd(), 'public', 'samples');
 const bytes = (file: string) => statSync(join(dir, file)).size;
@@ -18,28 +25,26 @@ const pngSize = (file: string) => {
 
 const sets = SAMPLE_SETS.map((set) => {
   const sourceBytes = bytes(set.source);
-  const results = set.results.map((result) => ({ ...result, bytes: bytes(result.file) }));
+  const results = set.results.map((result) => ({ ...result, ...t.results[result.label], bytes: bytes(result.file) }));
+  const change = (result: (typeof results)[number]) =>
+    say(lang, t.result, { change: sizeChange(sourceBytes, result.bytes, UI[lang]), label: result.short });
   return {
     ...set,
+    ...t.sets[set.source],
     sourceBytes,
     results,
     preview: pngSize(set.results[0].file),
-    change: results
-      .map((result) => `${sizeChange(sourceBytes, result.bytes)} as ${result.label.replace('PNG · ', '')}`)
-      .join(', '),
+    change: say(lang, t.sentence, { list: results.map(change).join(t.separator) }),
   };
 });
 ---
 
 <section id="samples">
   <div class="sec-head">
-    <span class="sec-no">{Astro.props.number}</span>
-    <h2>Sample files, measured</h2>
+    <span class="sec-no">{number}</span>
+    <h2>{t.title}</h2>
   </div>
-  <p class="prose">
-    Three AVIF files and what this converter makes of them. The sizes are read from the files themselves — download
-    either side and check.
-  </p>
+  <p class="prose">{t.intro}</p>
   <ul class="samples">
     {sets.map((set) => (
       <li class="sample">
@@ -61,25 +66,33 @@ const sets = SAMPLE_SETS.map((set) => {
           <p class="delta">{set.note}</p>
           <dl>
             <dt>AVIF</dt>
-            <dd data-file={set.source}>{formatBytes(set.sourceBytes)}</dd>
+            <dd data-file={set.source}>{formatBytes(set.sourceBytes, lang)}</dd>
             <dd>
-              <a href={`/samples/${set.source}`} download aria-label={`Download sample ${set.source}`}>
-                Download
+              <a
+                href={`/samples/${set.source}`}
+                download
+                aria-label={say(lang, t.downloadSample, { file: set.source })}
+              >
+                {t.download}
               </a>
             </dd>
             {set.results.map((result) => (
               <>
                 <dt>{result.label}</dt>
-                <dd data-file={result.file}>{formatBytes(result.bytes)}</dd>
+                <dd data-file={result.file}>{formatBytes(result.bytes, lang)}</dd>
                 <dd>
-                  <a href={`/samples/${result.file}`} download aria-label={`Download sample ${result.file}`}>
-                    Download
+                  <a
+                    href={`/samples/${result.file}`}
+                    download
+                    aria-label={say(lang, t.downloadSample, { file: result.file })}
+                  >
+                    {t.download}
                   </a>
                 </dd>
               </>
             ))}
           </dl>
-          <p class="delta">{set.change}.</p>
+          <p class="delta">{set.change}</p>
           {set.credit && <p class="delta">{set.credit}</p>}
         </div>
       </li>

@@ -1,9 +1,11 @@
 import type { Failure } from '../../engine/errors';
 import type { Lang } from '../languages';
+import { plural } from '../say';
 
 /**
  * The messages of the converter and the viewer in English. Their type is every other language's: a
- * catalog that misses a key or adds one fails the type check.
+ * catalog that misses a key or adds one fails the type check. `{name}` is a placeholder (`say`,
+ * `parts`); a message made with `plural` counts.
  */
 export const en = {
   lang: 'en' as Lang,
@@ -25,6 +27,154 @@ export const en = {
   },
   report: {
     ask: 'What were you doing when it failed? Attach the image only if you are happy to share it.',
+    /** `{link}` is the email link. */
+    line: 'Should this have worked? {link} — the draft names the error and your browser, not your file.',
+    link: 'Email {email}',
+  },
+  /** What the converter says when files are added that it cannot take. */
+  notices: {
+    tooLargeOne: '“{name}” is over {mb} MB and was skipped.',
+    tooLarge: '{count} files over {mb} MB were skipped.',
+    leftOut: plural({
+      one: '1 file was left out: a batch holds {max} files. Download these, clear the list, then add the rest.',
+      other:
+        '{count} files were left out: a batch holds {max} files. Download these, clear the list, then add the rest.',
+    }),
+    /** Between two notices shown together: what the language puts between sentences. */
+    separator: ' ',
+  },
+  converter: {
+    drop: 'Drop {source} files here',
+    choose: 'Choose files',
+    /** `{ctrl}` and `{v}` are the keys. */
+    paste: 'or paste with {ctrl}+{v}',
+    unsupportedBrowser:
+      'This browser is missing features the converter needs. Please update it, or use a current Chrome, Edge, Firefox or Safari.',
+    perBatch: 'Up to {count} files per batch',
+    perFile: '{mb} MB per file',
+    animated: 'Animated AVIF supported — pick frames',
+    onDevice: 'Converted on your device, never uploaded',
+    trySample: 'No file at hand? Try a sample:',
+    sampleFailed: 'The sample could not be loaded. Check your connection and try again.',
+    zipFailed: 'The ZIP could not be built. Check your connection and try again, or download the files one by one.',
+    noise:
+      'This browser adds slight random noise to image data that pages read — a privacy feature against fingerprinting. Converted images can differ from the source by a level or two in places. Switch that protection off for this site if you need exact output.',
+    progress: 'Converting, {done} of {total} done',
+    ready: '{done} ready',
+    readyFailed: '{done} ready, {failed} failed',
+    results: 'Results',
+    /** `{done}` and `{total}` are shown in bold. */
+    converting: 'Converting… {done} of {total}',
+    /** `{done}` is shown in bold. */
+    filesReady: plural({ one: '{done} file ready', other: '{done} files ready' }),
+    failedToo: ', {failed} failed',
+    packing: 'Packing…',
+    downloadAll: 'Download all ({count}) as ZIP',
+    clearAll: 'Clear all',
+    files: 'Files',
+  },
+  settings: {
+    label: 'Output settings',
+    convertTo: 'Convert to',
+    transparency: 'Transparency',
+    fill: 'Fill transparent areas',
+    background: 'Background colour',
+    alphaKept: 'Off keeps the alpha channel as it is.',
+    quality: 'Quality',
+    pngType: 'PNG type',
+    truecolor: 'Truecolor',
+    truecolorHint: 'Lossless. Every pixel exactly as decoded.',
+    optimized: 'Optimized',
+    optimizedHint: 'At most 256 colours. Roughly halves a photo.',
+    avifOutput: 'AVIF output',
+    avifHint: 'AVIF’s scale is not JPG’s: 60 suits most photos. The first file loads the encoder (3.5 MB) once.',
+    jpegInput: 'JPG and JFIF input',
+    keep: 'Keep original',
+    keepHint: 'Lossless: the same image data, saved as .jpg.',
+    reencode: 'Re-encode',
+    reencodeHint: 'Compress again with the slider below.',
+    jpgOutput: 'JPG output',
+    jpgHint: 'JPG has no transparency; see-through areas take this colour.',
+    advanced: 'Animation, HDR and colour profile',
+    used: 'used by your files',
+    animation: 'Animated images',
+    frames: 'Every frame',
+    framesHint: 'One PNG per frame. Untick the ones you do not want.',
+    apng: 'Animated PNG',
+    apngHint: 'One .png that still moves (APNG). Always truecolor.',
+    noFrames: 'This browser cannot step through animation frames, so only the first frame is converted.',
+    avifStill: 'AVIF output here is a still image: each frame becomes its own file, and you pick the ones to keep.',
+    jpgStill: 'JPG cannot move: each frame becomes its own file, and you pick the ones to keep.',
+    tone: 'HDR tone mapping',
+    brightness: 'Keep brightness',
+    brightnessHint: 'Highlights stay bright and fade toward white.',
+    colour: 'Keep colour',
+    colourHint: 'Highlights keep their hue and get darker.',
+    profile: 'Colour profile',
+    srgbHint: 'Looks right everywhere.',
+    p3Hint: 'Keeps wide-gamut colour; profile is embedded.',
+    avifSrgb: 'AVIF output is written in sRGB.',
+    noP3: 'This browser cannot read images in Display P3, so output is sRGB.',
+  },
+  badges: {
+    frames: 'Animated · {count} frames',
+    firstFrame: 'Animated · first frame',
+    firstFrameOnly: 'Animated · first frame only in this browser',
+    toneMapped: 'HDR {hdr} · tone-mapped',
+    byBrowser: 'HDR {hdr} · rendered by browser',
+    depth: '{depth}-bit → 8-bit',
+    wide: 'Wide gamut',
+  },
+  row: {
+    converting: 'Converting…',
+    failed: 'Failed',
+    download: 'Download',
+    downloadName: 'Download {name}',
+    remove: 'Remove {name}',
+    chosen: plural({ one: '{chosen} of {total} frame selected', other: '{chosen} of {total} frames selected' }),
+    all: 'Select all',
+    none: 'Select none',
+    framesOf: 'Frames of {name}',
+    frame: 'Frame {n}',
+  },
+  viewer: {
+    drop: 'Drop an AVIF to look at it',
+    choose: 'Choose a file',
+    opened: 'Opened by your browser',
+    neverUploaded: 'Never uploaded',
+    frameOf: 'Frame {n} of {name}',
+    preview: 'Preview of {name}',
+    file: 'File',
+    size: 'Size',
+    format: 'Format',
+    dimensions: 'Dimensions',
+    pixels: '{width} × {height} pixels',
+    depth: 'Bit depth',
+    bits: '{depth}-bit',
+    colour: 'Colour',
+    animated: 'Animated',
+    yes: 'Yes',
+    no: 'No',
+    frames: 'Frames',
+    bt709: 'BT.709 (sRGB colours)',
+    bt2020: 'BT.2020 (wide gamut)',
+    dciP3: 'DCI-P3 (wide gamut)',
+    displayP3: 'Display P3 (wide gamut)',
+    unspecified: 'Not specified (treated as sRGB)',
+    hdr: 'HDR ({hdr}), {primaries}',
+    decoding: 'Decoding…',
+    savePng: 'Save as PNG',
+    saveJpg: 'Save as JPG',
+    savesFrame: 'Saves frame {n} of {count}. Choose another one below.',
+    firstOnly:
+      'Only the first frame is available: this browser does not let a page step through an animation. Chrome, Edge and Firefox do.',
+    toneMapped: 'HDR is tone-mapped to standard dynamic range in the saved copy.',
+    /** `{png}` and `{jpg}` are links to those converters. */
+    onward: 'Batches, every frame, quality and background: {png}, {jpg}.',
+    toPng: 'AVIF to PNG',
+    toJpg: 'AVIF to JPG',
+    frameCount: '{count} frames',
+    play: 'Play',
   },
 };
 

@@ -24,6 +24,10 @@ JPG. It lives in [`extension/`](extension/README.md) and is not in any store yet
 | `/what-is-avif`, `/how-to-open-avif-file`       | Guides; the second embeds the viewer        |
 | `/about`, `/privacy`                            | What the site is, and what it can see       |
 
+The home page, the ten converters and the viewer are in Japanese and Spanish too, under `/ja` and
+`/es` (`/ja/avif-to-png`); the guides and the About pages stay in English. Every page names its
+versions to search engines, and a language menu in the header leads to them.
+
 - Batches of 50 files, 50 MB each, downloadable as one ZIP
 - Animated input: one file per frame with a frame picker, or a single animated PNG
 - HDR (PQ / HLG): tone-mapped to SDR by the engine, _Keep brightness_ or _Keep colour_
@@ -53,13 +57,15 @@ extension as a zip to a GitHub Release (`.github/workflows/extension.yml`).
 ```
 src/engine/    conversion engine, framework-free: probe → decode → encode
 src/ui/        Preact converter and viewer, plus the state store
-src/content/   page copy and site constants
+src/content/   page copy and site constants; ja/ and es/ hold the translated copy
+src/i18n/      languages and addresses, messages of the converter and viewer (ui/) and of the page templates (site/)
 src/pages/     Astro routes
 extension/     browser extension (Chrome, Manifest V3) built on the engine: right-click an image, save as PNG or JPG
 tests/unit/    engine, store, extension logic and live-check tests (Node)
 tests/e2e/     conversion, viewer, failure report, site structure and accessibility tests (real browsers)
 tests/extension/  the built extension loaded into Chromium
-scripts/       fixture, sample, share-image, logo and icon generators, the live check, the IndexNow notice
+scripts/       fixture, sample, share-image, logo and icon generators, the live check, the IndexNow notice,
+               the check that a change leaves the English pages as they were (compare-english.ts)
 docs/specs/    the specification the tests are written against
 ```
 

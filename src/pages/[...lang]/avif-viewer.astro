@@ -1,0 +1,151 @@
+---
+import Base from '../../layouts/Base.astro';
+import Faq from '../../components/Faq.astro';
+import Cards from '../../components/Cards.astro';
+import Viewer from '../../ui/Viewer';
+import { COPY } from '../../content/copy';
+import { NAV, RELATED, SITE } from '../../content/site';
+import { appSchema, faqSchema } from '../../content/schema';
+import { TEMPLATES, UI } from '../../i18n/catalogs';
+import { LANGUAGES, localPath, type Lang } from '../../i18n/languages';
+import { card, localize } from '../../i18n/links';
+import { say } from '../../i18n/say';
+
+export function getStaticPaths() {
+  return LANGUAGES.map(({ code, prefix }) => ({
+    params: { lang: prefix.slice(1) || undefined },
+    props: { lang: code },
+  }));
+}
+
+interface Props {
+  lang: Lang;
+}
+
+const { lang } = Astro.props;
+const t = TEMPLATES[lang];
+const copy = localize(lang, COPY[lang].viewer);
+const path = NAV.viewer.href;
+// An English page gives the viewer nothing more: it carries the English messages itself.
+const island = lang === 'en' ? {} : { messages: UI[lang] };
+
+const name = `${SITE.name} ${copy.appName}`;
+const jsonLd = [
+  appSchema({
+    name,
+    path: localPath(lang, path),
+    description: copy.description,
+    features: copy.facts.map(([label, value]) => `${label}: ${value}`),
+    ...t.app,
+  }),
+  faqSchema(copy.faq),
+];
+
+const number = (index: number) => `№ ${String(index).padStart(2, '0')}`;
+// Sections are numbered in reading order: how-to, the prose sections, then the rest.
+const proseStart = 2;
+const faqNo = proseStart + copy.sections.length;
+---
+
+<Base title={copy.title} description={copy.description} path={path} lang={lang} jsonLd={jsonLd}>
+  <section class="band">
+    <div class="wrap reveal">
+      <p class="label">
+        <span>
+          <small>{copy.label.tool}</small>
+          <strong>{copy.label.viewer}</strong>
+        </span>
+        <span>
+          <small>{copy.label.subject}</small>
+          <strong>.AVIF</strong>
+        </span>
+        <span class="label-extra">
+          <small>{t.label.handling}</small>
+          <strong>{t.label.onDevice}</strong>
+        </span>
+        <span class="barcode" aria-hidden="true"></span>
+      </p>
+      <h1 set:html={copy.h1} />
+      <p class="lede">{copy.lede}</p>
+      <div data-tool class="tool-gap">
+        <Viewer client:load {...island} />
+        <noscript>
+          <p class="note">{t.noscript.viewer}</p>
+        </noscript>
+      </div>
+
+      <ul class="stamps" aria-label={t.stamps.label}>
+        {t.stamps.items.map((stamp) => (
+          <li>
+            {stamp.title}
+            <small>{stamp.note}</small>
+          </li>
+        ))}
+      </ul>
+    </div>
+  </section>
+
+  <article class="doc wrap">
+    <section id="how-to">
+      <div class="sec-head">
+        <span class="sec-no">{number(1)}</span>
+        <h2>{copy.howToTitle}</h2>
+      </div>
+      <ol class="steps">
+        {copy.steps.map((step) => (
+          <li>
+            <h3>{step.title}</h3>
+            <p set:html={step.body} />
+          </li>
+        ))}
+      </ol>
+    </section>
+
+    <section class="split">
+      {copy.sections.map((section, index) => (
+        <section id={section.id}>
+          <div class="sec-head">
+            <span class="sec-no">{number(proseStart + index)}</span>
+            <h2>{section.title}</h2>
+          </div>
+          <div class="prose">
+            {section.body.map((block) =>
+              block.startsWith('<ul') ? <Fragment set:html={block} /> : <p set:html={block} />,
+            )}
+          </div>
+        </section>
+      ))}
+    </section>
+
+    <Faq number={number(faqNo)} title={t.faq} entries={copy.faq} />
+
+    <section id="details">
+      <div class="sec-head">
+        <span class="sec-no">{number(faqNo + 1)}</span>
+        <h2>{t.facts.title}</h2>
+      </div>
+      <div class="slip" tabindex="0" role="region" aria-label={t.facts.viewer}>
+        <table>
+          <caption>{say(lang, t.facts.caption, { name })}</caption>
+          <tbody>
+            {copy.facts.map(([label, value]) => (
+              <tr>
+                <th scope="row">{label}</th>
+                <td>{value}</td>
+              </tr>
+            ))}
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <Cards
+      id="related"
+      number={number(faqNo + 2)}
+      title={t.more}
+      links={[RELATED.avifToPng, RELATED.avifToJpg, RELATED.openAvif, RELATED.whatIsAvif].map((related) =>
+        card(lang, related, t),
+      )}
+    />
+  </article>
+</Base>

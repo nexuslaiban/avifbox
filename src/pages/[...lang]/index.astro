@@ -1,0 +1,200 @@
+---
+import Base from '../../layouts/Base.astro';
+import Converter from '../../ui/Converter';
+import { COPY } from '../../content/copy';
+import { tools } from '../../content/tools';
+import { RELATED, SITE } from '../../content/site';
+import { SAMPLE_BUTTONS } from '../../content/samples';
+import { ORGANIZATION, appSchema, faqSchema } from '../../content/schema';
+import Cards from '../../components/Cards.astro';
+import Faq from '../../components/Faq.astro';
+import { TEMPLATES, UI } from '../../i18n/catalogs';
+import { LANGUAGES, localPath, type Lang } from '../../i18n/languages';
+import { card, localize, pageLink } from '../../i18n/links';
+
+export function getStaticPaths() {
+  return LANGUAGES.map(({ code, prefix }) => ({
+    params: { lang: prefix.slice(1) || undefined },
+    props: { lang: code },
+  }));
+}
+
+interface Props {
+  lang: Lang;
+}
+
+const { lang } = Astro.props;
+const t = TEMPLATES[lang];
+const copy = localize(lang, COPY[lang].home);
+const path = localPath(lang, '/');
+const accept = '.avif,.jfif,.jfi,.jif,.jpg,.jpeg,.webp,.png,image/avif,image/jpeg,image/webp,image/png';
+// An English page gives the converter nothing more: it carries the English messages itself.
+const island = lang === 'en' ? {} : { messages: UI[lang] };
+const samples = SAMPLE_BUTTONS.map((sample) => ({ ...sample, label: t.samples.buttons[sample.label] }));
+const converter = (slug: string) => pageLink(lang, `/${slug}`, t.names);
+
+const jsonLd = [
+  ORGANIZATION,
+  {
+    '@context': 'https://schema.org',
+    '@type': 'WebSite',
+    name: SITE.name,
+    // One site in every language: its data names the site, not this page.
+    url: SITE.url,
+    description: copy.description,
+  },
+  appSchema({
+    name: `${SITE.name} ${copy.appName}`,
+    path,
+    description: copy.description,
+    features: copy.features.map((feature) => feature.title),
+    ...t.app,
+  }),
+  faqSchema(copy.faq),
+];
+---
+
+<Base title={copy.title} description={copy.description} path="/" lang={lang} jsonLd={jsonLd}>
+  <section class="band">
+    <div class="wrap reveal">
+      <p class="label">
+        <span>
+          <small>{t.label.from}</small>
+          <strong>.AVIF .JFIF .WEBP</strong>
+        </span>
+        <span>
+          <small>{t.label.to}</small>
+          <strong>.PNG .JPG</strong>
+        </span>
+        <span class="label-extra">
+          <small>{t.label.handling}</small>
+          <strong>{t.label.onDevice}</strong>
+        </span>
+        <span class="barcode" aria-hidden="true"></span>
+      </p>
+      <div class="hero-top">
+        <div>
+          <h1 set:html={copy.h1} />
+          <p class="lede">{copy.lede}</p>
+        </div>
+      </div>
+
+      <div data-tool>
+        <Converter
+          client:load
+          sourceLabel={copy.sourceLabel}
+          accept={accept}
+          target="png"
+          chooseTarget
+          samples={samples}
+          {...island}
+        />
+        <noscript>
+          <p class="note">{t.noscript.converter}</p>
+        </noscript>
+      </div>
+
+      <ul class="stamps" aria-label={t.stamps.label}>
+        {t.stamps.items.map((stamp) => (
+          <li>
+            {stamp.title}
+            <small>{stamp.note}</small>
+          </li>
+        ))}
+      </ul>
+    </div>
+  </section>
+
+  <article class="doc wrap">
+    <section id="converters">
+      <div class="sec-head">
+        <span class="sec-no">№ 01</span>
+        <h2>{copy.convertersTitle}</h2>
+      </div>
+      <ul class="cards">
+        {tools.map((tool) => (
+          <li>
+            <a class="card" href={converter(tool.slug).href}>
+              <small>
+                {tool.from} → {tool.to}
+              </small>
+              <strong>{converter(tool.slug).label}</strong>
+              <span>{copy.blurbs[tool.slug]}</span>
+            </a>
+          </li>
+        ))}
+      </ul>
+    </section>
+
+    <section id="how-to">
+      <div class="sec-head">
+        <span class="sec-no">№ 02</span>
+        <h2>{copy.howToTitle}</h2>
+      </div>
+      <ol class="steps">
+        {copy.steps.map((step) => (
+          <li>
+            <h3>{step.title}</h3>
+            <p set:html={step.body} />
+          </li>
+        ))}
+      </ol>
+    </section>
+
+    <section id="why">
+      <div class="sec-head">
+        <span class="sec-no">№ 03</span>
+        <h2>{copy.whyTitle}</h2>
+      </div>
+      <ol class="steps">
+        {copy.features.map((feature) => (
+          <li>
+            <h3>{feature.title}</h3>
+            <p>{feature.body}</p>
+          </li>
+        ))}
+      </ol>
+    </section>
+
+    <section id="formats">
+      <div class="sec-head">
+        <span class="sec-no">№ 04</span>
+        <h2>{copy.formatsTitle}</h2>
+      </div>
+      <div class="slip" tabindex="0" role="region" aria-label={copy.formatsTitle}>
+        <table>
+          <caption>{copy.formatsCaption}</caption>
+          <thead>
+            <tr>
+              <td></td>
+              {copy.formatsColumns.map((column) => (
+                <th scope="col">{column}</th>
+              ))}
+            </tr>
+          </thead>
+          <tbody>
+            {tools.map((tool) => (
+              <tr>
+                <th scope="row">
+                  <a href={converter(tool.slug).href}>{converter(tool.slug).label}</a>
+                </th>
+                {copy.keeps[tool.slug].map((cell) => (
+                  <td>{cell}</td>
+                ))}
+              </tr>
+            ))}
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <Faq number="№ 05" title={t.faq} entries={copy.faq} />
+
+    <Cards
+      id="guides"
+      number="№ 06"
+      title={copy.guidesTitle}
+      links={[RELATED.whatIsAvif, RELATED.openAvif, RELATED.viewer].map((related) => card(lang, related, t))}
+    />
+  </article>
+</Base>

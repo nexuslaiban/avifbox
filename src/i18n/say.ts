@@ -9,17 +9,44 @@ export type Message = string | Plural;
 /** Marks a message of a catalog as one that counts, so that every language may give its own forms. */
 export const plural = (forms: Plural): Plural => forms;
 
+/** The text of `message` for `count`, by the plural rules of `lang`. */
+function form(lang: string, message: Message, count: unknown): string {
+  if (typeof message === 'string') return message;
+  return message[new Intl.PluralRules(lang).select(Number(count))] ?? message.other;
+}
+
 /**
  * The text of `message` in `lang`, its `{placeholders}` filled with `values` as they are: a number that
  * must be written in the language's way is formatted before it is passed. A message that counts is
- * chosen by `values.count`.
+ * chosen by `values.count`, which the types require for it.
  */
+export function say(lang: string, message: Plural, values: Record<string, string | number> & { count: number }): string;
+export function say(lang: string, message: string, values?: Record<string, string | number>): string;
 export function say(lang: string, message: Message, values: Record<string, string | number> = {}): string {
-  const text =
-    typeof message === 'string'
-      ? message
-      : (message[new Intl.PluralRules(lang).select(Number(values.count))] ?? message.other);
-  return text.replace(/\{(\w+)\}/g, (placeholder, name: string) =>
+  return form(lang, message, values.count).replace(/\{(\w+)\}/g, (placeholder, name: string) =>
     name in values ? String(values[name]) : placeholder,
   );
+}
+
+/**
+ * `say` for a message whose placeholders stand for markup (`<strong>`, `<kbd>`, a link): the text cut
+ * at its placeholders, with the values in their place, for a component to render. A message that
+ * counts is chosen by `values.count`, which need not appear in it.
+ */
+export function parts<T>(
+  lang: string,
+  message: Plural,
+  values: Record<string, T | string | number> & { count: number },
+): (T | string)[];
+export function parts<T>(lang: string, message: string, values: Record<string, T | string | number>): (T | string)[];
+export function parts<T>(lang: string, message: Message, values: Record<string, T | string | number>): (T | string)[] {
+  return form(lang, message, values.count)
+    .split(/(\{\w+\})/)
+    .filter((piece) => piece !== '')
+    .map((piece) => {
+      const name = /^\{(\w+)\}$/.exec(piece)?.[1];
+      if (name === undefined || !(name in values)) return piece;
+      const value = values[name];
+      return typeof value === 'number' ? String(value) : value;
+    });
 }

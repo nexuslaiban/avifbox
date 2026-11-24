@@ -1,6 +1,7 @@
 import { describe, expect, it } from 'vitest';
 import { tools } from '../../src/content/tools';
 import { LANGUAGES, TRANSLATED, localPath } from '../../src/i18n/languages';
+import { localHtml, localize, pageLink } from '../../src/i18n/links';
 
 describe('the languages of the site', () => {
   it('AC-83 are English at the root, Japanese and Spanish under a prefix, each named in itself', () => {
@@ -46,5 +47,59 @@ describe('the address of a page in a language', () => {
       expect(localPath('ja', href)).toBe(href);
       expect(localPath('es', href)).toBe(href);
     }
+  });
+});
+
+describe('a link in the copy of a page', () => {
+  const html =
+    'See <a href="/avif-to-jpg">AVIF to JPG</a>, <a href="/what-is-avif">What is AVIF?</a>, ' +
+    '<a href="/how-to-open-avif-file">cómo abrir</a>, <a href="https://caniuse.com/avif">caniuse</a>, ' +
+    '<a href="/samples/photo.avif">a sample</a> and <a href="/about#contact">contact</a>.';
+
+  it('AC-89 leads to the version in the language, or to the English page and says it is English', () => {
+    expect(localHtml('es', html)).toBe(
+      'See <a href="/es/avif-to-jpg">AVIF to JPG</a>, <a href="/what-is-avif" hreflang="en" lang="en">What is AVIF?</a>, ' +
+        '<a href="/how-to-open-avif-file" hreflang="en">cómo abrir</a>, <a href="https://caniuse.com/avif">caniuse</a>, ' +
+        '<a href="/samples/photo.avif">a sample</a> and <a href="/about#contact" hreflang="en">contact</a>.',
+    );
+  });
+
+  it('AC-89 is left as it is in English', () => {
+    expect(localHtml('en', html)).toBe(html);
+  });
+
+  it('AC-89 is rewritten in every string of the copy, wherever it sits', () => {
+    const copy = { title: 'Inicio', steps: [{ title: 'Uno', body: 'Ve a <a href="/">la portada</a>.' }], count: 3 };
+    expect(localize('ja', copy)).toEqual({
+      title: 'Inicio',
+      steps: [{ title: 'Uno', body: 'Ve a <a href="/ja">la portada</a>.' }],
+      count: 3,
+    });
+    expect(localize('en', copy)).toBe(copy);
+  });
+});
+
+describe('a link to a page of the site, by its English address', () => {
+  const names = { '/avif-to-png': 'AVIF → PNG' };
+
+  it('AC-89 leads to the version in the language, under its name there', () => {
+    expect(pageLink('ja', '/avif-to-png', names)).toEqual({ href: '/ja/avif-to-png', label: 'AVIF → PNG' });
+  });
+
+  it('AC-89 leads to an English-only page under its English name, marked English', () => {
+    expect(pageLink('ja', '/what-is-avif', names)).toEqual({
+      href: '/what-is-avif',
+      label: 'What is AVIF?',
+      lang: 'en',
+      hreflang: 'en',
+    });
+  });
+
+  it('AC-89 is a plain link on an English page', () => {
+    expect(pageLink('en', '/what-is-avif', names)).toEqual({ href: '/what-is-avif', label: 'What is AVIF?' });
+    expect(pageLink('en', '/avif-to-png', { '/avif-to-png': 'AVIF to PNG' })).toEqual({
+      href: '/avif-to-png',
+      label: 'AVIF to PNG',
+    });
   });
 });

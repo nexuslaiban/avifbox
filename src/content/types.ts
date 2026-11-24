@@ -67,3 +67,80 @@ export interface ToolPage {
   metadata: string;
   related: Related[];
 }
+
+/** The words of a tool page: what a translation gives. The English page (`ToolPage`) adds what the converter does. */
+export type ToolCopy = Pick<
+  ToolPage,
+  | 'title'
+  | 'description'
+  | 'h1'
+  | 'lede'
+  | 'howToTitle'
+  | 'steps'
+  | 'comparison'
+  | 'sections'
+  | 'faq'
+  | 'input'
+  | 'output'
+  | 'metadata'
+>;
+
+export interface Feature {
+  title: string;
+  body: string;
+}
+
+/** The words of the home page. */
+export interface HomeCopy {
+  title: string;
+  description: string;
+  /** HTML; wrap the word to highlight in <em>. */
+  h1: string;
+  lede: string;
+  /** How the formats it takes read in the drop zone. */
+  sourceLabel: string;
+  convertersTitle: string;
+  /** A line on each converter, by slug. */
+  blurbs: Record<string, string>;
+  howToTitle: string;
+  steps: Step[];
+  whyTitle: string;
+  features: Feature[];
+  formatsTitle: string;
+  formatsCaption: string;
+  /** The columns of the table of what each conversion keeps. */
+  formatsColumns: [string, string, string];
+  /** What survives each conversion, by slug: quality, transparency, animation. */
+  keeps: Record<string, [string, string, string]>;
+  faq: Faq[];
+  guidesTitle: string;
+  /** The converter's name in the structured data, after the site's. */
+  appName: string;
+}
+
+/** The words of the viewer page. */
+export interface ViewerCopy {
+  title: string;
+  description: string;
+  /** HTML; wrap the word to highlight in <em>. */
+  h1: string;
+  lede: string;
+  /** The shipping label: what the tool is, and what it looks at. */
+  label: { tool: string; viewer: string; subject: string };
+  howToTitle: string;
+  steps: Step[];
+  sections: Section[];
+  faq: Faq[];
+  /** The packing list: label and value. */
+  facts: [string, string][];
+  /** The viewer's name in the structured data, after the site's. */
+  appName: string;
+}
+
+/** Everything a language says on the pages that have versions. */
+export interface PageCopy {
+  home: HomeCopy;
+  viewer: ViewerCopy;
+  /** By slug. */
+  tools: Record<string, ToolCopy>;
+}

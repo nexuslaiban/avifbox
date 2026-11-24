@@ -4,12 +4,16 @@ import { existsSync, readFileSync, statSync } from 'node:fs';
 import { dirname, join } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { SOURCES } from '../../src/content/sources';
+import { TRANSLATED, localPath, type Lang } from '../../src/i18n/languages';
 import { PNG } from 'pngjs';
 import { formatBytes } from '../../src/ui/format';
 import {
   addFiles,
   downloadNamed,
+  expectFaqData,
+  expectFreeApp,
   expectSameBytes,
+  jsonLd,
   expectSamePixels,
   pngColourType,
   readPng,
@@ -35,6 +39,15 @@ const VIEWER = '/avif-viewer';
 const GUIDES = ['/what-is-avif', '/how-to-open-avif-file'];
 const INFO = ['/about', '/privacy'];
 const PAGES = ['/', ...TOOLS, VIEWER, ...GUIDES, ...INFO];
+/** The Japanese and Spanish versions of the pages that have them (AC-84). */
+const VERSIONS = (['ja', 'es'] as const).flatMap((lang) => TRANSLATED.map((path) => localPath(lang, path)));
+/** Every page of the site: the English ones and their versions. */
+const ALL = [...PAGES, ...VERSIONS];
+const languageOf = (path: string): Lang => (/^\/(ja|es)(?=\/|$)/.exec(path)?.[1] as Lang | undefined) ?? 'en';
+/** The English page a version is a version of. */
+const englishOf = (path: string): string => path.replace(/^\/(ja|es)(?=\/|$)/, '') || '/';
+/** How long a description may be, by language (AC-22, AC-86): Japanese says more in fewer characters. */
+const DESCRIPTION: Record<Lang, [number, number]> = { en: [70, 160], ja: [50, 120], es: [70, 160] };
 const ORGANIZATION = `${ORIGIN}/#organization`;
 // Found on 2026-11-15: with several browsers running at once, Playwright's WebKit can stop for good
 // inside axe — every thread of the page asleep, waiting on the compositor. Not with one browser, not
@@ -57,30 +70,6 @@ async function bodyWords(page: Page): Promise<number> {
   });
 }
 
-async function jsonLd(page: Page): Promise<Record<string, any>[]> {
-  const blocks = await page.locator('script[type="application/ld+json"]').allTextContents();
-  return blocks.map((block) => JSON.parse(block));
-}
-
-/** A free application at `url`, as SoftwareApplication data. */
-function expectFreeApp(data: Record<string, any>[], url: string): void {
-  const app = data.find((block) => block['@type'] === 'SoftwareApplication');
-  expect(app, url).toBeTruthy();
-  expect(app!.url).toBe(url);
-  expect(app!.offers).toMatchObject({ price: '0', priceCurrency: 'USD' });
-}
-
-/** The FAQPage data must be the FAQ a visitor sees: the same questions and answers, in the same order. */
-async function expectFaqData(page: Page, data: Record<string, any>[], atLeast: number): Promise<void> {
-  const faq = data.find((block) => block['@type'] === 'FAQPage');
-  expect(faq, page.url()).toBeTruthy();
-  const questions = faq!.mainEntity.map((entry: any) => entry.name);
-  expect(questions.length, page.url()).toBeGreaterThanOrEqual(atLeast);
-  expect(await page.locator('#faq dt').allTextContents()).toEqual(questions);
-  const answers = (await page.locator('#faq dd').allTextContents()).map((text) => text.trim());
-  expect(faq!.mainEntity.map((entry: any) => entry.acceptedAnswer.text)).toEqual(answers);
-}
-
 /** Site-relative link targets inside <main>, without fragments. */
 async function contentLinks(page: Page): Promise<string[]> {
   return page.evaluate(() =>
@@ -98,8 +87,9 @@ async function externalLinks(page: Page): Promise<string[]> {
 }
 
 test.describe('site structure', () => {
-  test('AC-21 every route is built, listed in the sitemap, and robots.txt points at it', async ({ request }) => {
-    for (const path of PAGES) expect((await request.get(path)).status(), path).toBe(200);
+  test('AC-21 AC-84 every route is built, listed in the sitemap, and robots.txt points at it', async ({ request }) => {
+    expect(ALL).toHaveLength(40);
+    for (const path of ALL) expect((await request.get(path)).status(), path).toBe(200);
     expect(existsSync(join(ROOT, 'dist', '404.html'))).toBe(true);
     expect((await request.get('/no-such-page')).status()).toBe(404);
 
@@ -107,22 +97,25 @@ test.describe('site structure', () => {
     expect(index).toContain(`${ORIGIN}/sitemap-0.xml`);
     const sitemap = await (await request.get('/sitemap-0.xml')).text();
     const listed = [...sitemap.matchAll(/<loc>([^<]+)<\/loc>/g)].map((match) => match[1]).sort();
-    expect(listed).toEqual(PAGES.map((path) => (path === '/' ? `${ORIGIN}/` : `${ORIGIN}${path}`)).sort());
+    expect(listed).toEqual(ALL.map((path) => (path === '/' ? `${ORIGIN}/` : `${ORIGIN}${path}`)).sort());
 
     expect(await (await request.get('/robots.txt')).text()).toContain(`Sitemap: ${ORIGIN}/sitemap-index.xml`);
   });
 
-  test('AC-22 every page has a unique title, a sized description, a canonical URL and one h1', async ({ page }) => {
+  test('AC-22 AC-86 every page has a unique title, a sized description, a canonical URL and one h1', async ({
+    page,
+  }) => {
     const titles = new Set<string>();
     const descriptions = new Set<string>();
-    for (const path of PAGES) {
+    for (const path of ALL) {
+      const [shortest, longest] = DESCRIPTION[languageOf(path)];
       await page.goto(path);
       const title = await page.title();
       const description = (await page.locator('meta[name=description]').getAttribute('content')) ?? '';
       expect(title.length, path).toBeGreaterThan(20);
       expect(title.length, `${path} title: ${title}`).toBeLessThanOrEqual(65);
-      expect(description.length, `${path} description`).toBeGreaterThanOrEqual(70);
-      expect(description.length, `${path} description`).toBeLessThanOrEqual(160);
+      expect(description.length, `${path} description: ${description}`).toBeGreaterThanOrEqual(shortest);
+      expect(description.length, `${path} description: ${description}`).toBeLessThanOrEqual(longest);
       titles.add(title);
       descriptions.add(description);
       await expect(page.locator('link[rel=canonical]')).toHaveAttribute(
@@ -130,10 +123,10 @@ test.describe('site structure', () => {
         path === '/' ? `${ORIGIN}/` : `${ORIGIN}${path}`,
       );
       await expect(page.locator('h1')).toHaveCount(1);
-      await expect(page.locator('html')).toHaveAttribute('lang', 'en');
+      await expect(page.locator('html')).toHaveAttribute('lang', languageOf(path));
     }
-    expect(titles.size).toBe(PAGES.length);
-    expect(descriptions.size).toBe(PAGES.length);
+    expect(titles.size).toBe(ALL.length);
+    expect(descriptions.size).toBe(ALL.length);
   });
 
   // A template drops the space before an inline element that starts a line unless it is written as {' '}.
@@ -234,7 +227,8 @@ test.describe('site structure', () => {
     for (const path of PAGES) {
       await page.goto(path);
       // In the header it is a link of its own between the two menus, so it shows without opening anything.
-      const top = page.locator(`.site-header nav a[href="${VIEWER}"]`);
+      // Not the language menu's entry, which on the viewer leads to the viewer as well (AC-93).
+      const top = page.locator(`.site-header nav a[href="${VIEWER}"]:not(.lang-menu a)`);
       await expect(top, `${path}: header`).toHaveCount(1);
       await expect(top, `${path}: header`).toBeVisible();
       await expect(top).toHaveText('AVIF viewer');
@@ -286,10 +280,12 @@ test.describe('site structure', () => {
       '/privacy': ['/about'],
     };
     const seen = new Set<string>();
-    for (const path of PAGES) {
+    for (const path of ALL) {
       await page.goto(path);
       const links = await contentLinks(page);
-      for (const target of required[path]) expect(links, `${path} should link to ${target}`).toContain(target);
+      // A version links where its English page does, in its own language where AC-83 gives a version (AC-89).
+      for (const target of required[englishOf(path)].map((href) => localPath(languageOf(path), href)))
+        expect(links, `${path} should link to ${target}`).toContain(target);
       const everywhere = await page.evaluate(() =>
         [...document.querySelectorAll<HTMLAnchorElement>('a[href^="/"]')].map(
           (a) => a.getAttribute('href')!.split('#')[0],
@@ -360,7 +356,8 @@ test.describe('header menu', () => {
   }) => {
     for (const path of PAGES) {
       await page.goto(path);
-      await expect(page.locator('.site-header details'), path).toHaveCount(2);
+      // The two menus, and the language menu of AC-93.
+      await expect(page.locator('.site-header details'), path).toHaveCount(3);
       await expect(page.locator('.site-header details[open]'), path).toHaveCount(0);
 
       const hrefs = (name: string) =>
@@ -424,6 +421,27 @@ test.describe('header menu', () => {
     await page.locator('h1').click();
     await expect(converters).toHaveJSProperty('open', false);
 
+    // The language menu of AC-93 behaves the same, both ways.
+    const languages = menu(page, 'Language');
+    await guides.locator('summary').click();
+    await languages.locator('summary').click();
+    await expect(languages).toHaveJSProperty('open', true);
+    await expect(guides).toHaveJSProperty('open', false);
+    await page.keyboard.press('Escape');
+    await expect(languages).toHaveJSProperty('open', false);
+    await expect(languages.locator('summary')).toBeFocused();
+    // By keyboard from the start, as a keyboard user does: Playwright's WebKit does not Tab on from a
+    // menu that a click opened, whichever menu it is.
+    await page.locator('h1').click();
+    await languages.locator('summary').focus();
+    await page.keyboard.press('Enter');
+    await expect(languages.getByRole('link').first()).toBeVisible();
+    await page.keyboard.press('Tab');
+    await expect(languages.getByRole('link').first()).toBeFocused();
+    await converters.locator('summary').click();
+    await expect(languages).toHaveJSProperty('open', false);
+    await page.locator('h1').click();
+
     await converters.locator('summary').click();
     await converters.getByRole('link', { name: 'JFIF to PNG', exact: true }).click();
     await expect(page).toHaveURL(/\/jfif-to-png$/);
@@ -433,7 +451,7 @@ test.describe('header menu', () => {
     const width = 412;
     await page.setViewportSize({ width, height: 915 });
     await page.goto('/what-is-avif');
-    for (const name of ['Converters', 'Guides']) {
+    for (const name of ['Converters', 'Guides', 'Language']) {
       await menu(page, name).locator('summary').click();
       const links = menu(page, name).getByRole('link');
       const count = await links.count();
@@ -455,17 +473,16 @@ test.describe('header menu', () => {
       test.skip(browserName === 'webkit', AXE_IN_WEBKIT);
       await page.emulateMedia({ colorScheme: scheme, reducedMotion: 'reduce' });
       await page.goto('/avif-to-jpg');
-      await menu(page, 'Converters').locator('summary').click();
-      await expect(menu(page, 'Converters').getByRole('link').first()).toBeVisible();
-      const results = await new AxeBuilder({ page }).analyze();
-      const serious = results.violations.filter(
-        (violation) => violation.impact === 'serious' || violation.impact === 'critical',
-      );
-      expect(
-        serious.map(
-          (violation) => `${violation.id} — ${violation.nodes.map((node) => node.target.join(' ')).join(', ')}`,
-        ),
-      ).toEqual([]);
+      const found: string[] = [];
+      for (const name of ['Converters', 'Language']) {
+        await menu(page, name).locator('summary').click();
+        await expect(menu(page, name).getByRole('link').first()).toBeVisible();
+        const results = await new AxeBuilder({ page }).analyze();
+        for (const violation of results.violations)
+          if (violation.impact === 'serious' || violation.impact === 'critical')
+            found.push(`${name}: ${violation.id} — ${violation.nodes.map((node) => node.target.join(' ')).join(', ')}`);
+      }
+      expect(found).toEqual([]);
     });
   }
 
@@ -484,6 +501,12 @@ test.describe('header menu', () => {
       await expect(converters.locator('a').first()).toBeHidden();
       await guides.locator('summary').click();
       await expect(guides.locator('a').first()).toBeHidden();
+
+      const languages = menu(page, 'Language');
+      await languages.locator('summary').click();
+      await expect(languages.getByRole('link').first()).toBeVisible();
+      await converters.locator('summary').click();
+      await expect(languages.locator('a').first()).toBeHidden();
     });
   });
 });
@@ -687,7 +710,7 @@ test.describe('guide dates', () => {
         match[2],
       ]),
     );
-    expect(lastmod.size).toBe(PAGES.length);
+    expect(lastmod.size).toBe(ALL.length);
 
     for (const path of GUIDES) {
       await page.goto(path);
@@ -728,11 +751,14 @@ async function shiftWithLateFonts(page: Page, path: string): Promise<number> {
   expect(early, `${path}: web fonts arrived before the first paint`).toBe(0);
 
   release();
-  await page.waitForFunction(
-    () =>
+  // The display face sets the headings, except in Japanese, which keeps to the body face (AC-95).
+  await page.waitForFunction(() => {
+    const family = document.documentElement.lang === 'ja' ? 'Atkinson Hyperlegible Next' : 'Big Shoulders';
+    return (
       document.fonts.status === 'loaded' &&
-      [...document.fonts].some((face) => face.family.includes('Big Shoulders') && face.status === 'loaded'),
-  );
+      [...document.fonts].some((face) => face.family.includes(family) && face.status === 'loaded')
+    );
+  });
   await page.unroute('**/*.woff2');
   // Two frames: one lays the text out again in the web font, the next has the shift on record.
   return page.evaluate(
@@ -769,7 +795,9 @@ test.describe('layout stability', () => {
       });
 
       const scores: Record<string, number> = {};
-      for (const path of PAGES) scores[path] = Number((await shiftWithLateFonts(page, path)).toFixed(3));
+      // AC-95: the home pages in Japanese and Spanish too.
+      for (const path of [...PAGES, '/ja', '/es'])
+        scores[path] = Number((await shiftWithLateFonts(page, path)).toFixed(3));
       // 0.1 is the upper bound of a "good" Cumulative Layout Shift in Core Web Vitals.
       const moved = Object.entries(scores).filter(([, score]) => score > 0.1);
       expect(moved, `layout shift per page: ${JSON.stringify(scores)}`).toEqual([]);

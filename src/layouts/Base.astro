@@ -3,38 +3,67 @@ import '@fontsource-variable/big-shoulders-display';
 import '@fontsource-variable/atkinson-hyperlegible-next';
 import '@fontsource-variable/atkinson-hyperlegible-mono';
 import '../styles/global.css';
+import LanguageMenu from '../components/LanguageMenu.astro';
 import Menu from '../components/Menu.astro';
 import { NAV, SITE } from '../content/site';
+import { TEMPLATES } from '../i18n/catalogs';
+import { LANGUAGES, TRANSLATED, localPath, type Lang } from '../i18n/languages';
+import { pageLink } from '../i18n/links';
+import { say } from '../i18n/say';
 
 interface Props {
   title: string;
   description: string;
-  /** Site-relative path of the page, e.g. `/avif-to-png`. */
+  /** Site-relative English path of the page, e.g. `/avif-to-png`; a page in another language is its version. */
   path: string;
+  /** The language of the page. */
+  lang?: Lang;
   jsonLd?: object[];
   noindex?: boolean;
 }
 
-const { title, description, path, jsonLd = [], noindex = false } = Astro.props;
-const canonical = new URL(path, SITE.url).href;
-const formats = [...new Set(NAV.converters.map((link) => link.group))];
+const { title, description, path, lang = 'en', jsonLd = [], noindex = false } = Astro.props;
+const t = TEMPLATES[lang];
+/** Where this page is: its English path, in its language. */
+const own = localPath(lang, path);
+/** A page that is not to be found, the 404, is no page in any language: its language menu leads home. */
+const versionsOf = noindex ? '/' : path;
+const absolute = (href: string) => new URL(href, SITE.url).href;
+const canonical = absolute(own);
+/** The versions of a page that has them, English also as the default (AC-85). */
+const versions = TRANSLATED.includes(path)
+  ? [
+      ...LANGUAGES.map(({ code }) => ({ hreflang: code as string, href: absolute(localPath(code, path)) })),
+      { hreflang: 'x-default', href: absolute(path) },
+    ]
+  : [];
+const link = (href: string) => pageLink(lang, href, t.names);
+const formats = [...new Set(NAV.converters.map((converter) => converter.group))];
 /** The Converters menu lists them under their source format. */
-const byFormat = formats.map((title) => ({ title, links: NAV.converters.filter((link) => link.group === title) }));
+const byFormat = formats.map((group) => ({
+  title: t.groups[group],
+  links: NAV.converters.filter((converter) => converter.group === group).map((converter) => link(converter.href)),
+}));
+const viewer = link(NAV.viewer.href);
+const guides = NAV.guides.map((guide) => link(guide.href));
 const footerGroups = [
-  ['Converters', NAV.converters],
-  ['Guides', [...NAV.guides, NAV.viewer]],
-  ['About', NAV.about],
+  [t.footer.converters, NAV.converters.map((converter) => link(converter.href))],
+  [t.footer.guides, [...guides, viewer]],
+  [t.footer.site, NAV.about.map((page) => link(page.href))],
 ] as const;
 ---
 
 <!doctype html>
-<html lang="en">
+<html lang={lang}>
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <title>{title}</title>
     <meta name="description" content={description} />
     <link rel="canonical" href={canonical} />
+    {versions.map((version) => (
+      <link rel="alternate" hreflang={version.hreflang} href={version.href} />
+    ))}
     {noindex && <meta name="robots" content="noindex" />}
     <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
     <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
@@ -55,7 +84,7 @@ const footerGroups = [
     <div class="tape" aria-hidden="true"></div>
     <header class="site-header">
       <div class="wrap">
-        <a class="brand" href="/" aria-label={`${SITE.name} home`}>
+        <a class="brand" href={localPath(lang, '/')} aria-label={say(lang, t.header.home, { name: SITE.name })}>
           {/* A file with a fixed address, not inline SVG: other sites and crawlers can fetch it. */}
           <picture>
             <source srcset="/logo-dark.svg" media="(prefers-color-scheme: dark)" />
@@ -65,18 +94,21 @@ const footerGroups = [
             AVIF<b>Box</b>
           </span>
         </a>
-        <nav class="site-nav" aria-label="Converters, viewer and guides">
+        <nav class="site-nav" aria-label={t.header.nav}>
           <ul>
             <li>
-              <Menu label="Converters" groups={byFormat} path={path} />
+              <Menu label={t.header.converters} groups={byFormat} path={own} />
             </li>
             <li>
-              <a href={NAV.viewer.href} aria-current={NAV.viewer.href === path ? 'page' : undefined}>
-                {NAV.viewer.label}
+              <a href={viewer.href} aria-current={viewer.href === own ? 'page' : undefined}>
+                {viewer.label}
               </a>
             </li>
             <li>
-              <Menu label="Guides" groups={[{ links: NAV.guides }]} path={path} />
+              <Menu label={t.header.guides} groups={[{ links: guides }]} path={own} />
+            </li>
+            <li>
+              <LanguageMenu lang={lang} path={versionsOf} label={t.header.language} />
             </li>
           </ul>
         </nav>
@@ -91,7 +123,7 @@ const footerGroups = [
       <div class="wrap">
         <div>
           <h2>{SITE.name}</h2>
-          <p>{SITE.tagline}. Your files are converted on your own device and are never uploaded.</p>
+          <p>{t.footer.about}</p>
         </div>
         {footerGroups.map(([heading, links]) => (
           <nav aria-label={heading}>
@@ -99,16 +131,15 @@ const footerGroups = [
             <ul>
               {links.map((link) => (
                 <li>
-                  <a href={link.href}>{link.label}</a>
+                  <a href={link.href} hreflang={link.hreflang} lang={link.lang}>
+                    {link.label}
+                  </a>
                 </li>
               ))}
             </ul>
           </nav>
         ))}
-        <p class="fine">
-          No cookies, no tracking, no ads. AVIF decoding for HDR images uses libavif, © Alliance for Open Media and
-          jSquash contributors.
-        </p>
+        <p class="fine">{t.footer.fine}</p>
       </div>
     </footer>
     <script>

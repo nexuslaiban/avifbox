@@ -1,12 +1,21 @@
 import type { Sample } from '../ui/Converter';
 
+/** A sample button, by its English label; a translation names each of them. */
+export type SampleButtonLabel = 'Photo' | 'Transparent' | 'Animated' | 'HDR';
+
 /** Sample files offered in the drop zone of the AVIF converters. */
-export const SAMPLE_BUTTONS: Sample[] = [
+export const SAMPLE_BUTTONS: (Sample & { label: SampleButtonLabel })[] = [
   { label: 'Photo', url: '/samples/photo.avif' },
   { label: 'Transparent', url: '/samples/transparent.avif' },
   { label: 'Animated', url: '/samples/animated.avif' },
   { label: 'HDR', url: '/samples/hdr.avif' },
 ];
+
+/** What a sample's source becomes; a translation names each of them. */
+export type SampleResultLabel = 'PNG · Truecolor' | 'PNG · Optimized' | 'Animated PNG';
+
+/** A sample shown with its results, by its file; a translation describes each of them. */
+export type SampleSource = 'photo.avif' | 'transparent.avif' | 'animated.avif';
 
 export interface SampleSet {
   title: string;
@@ -14,8 +23,8 @@ export interface SampleSet {
   note: string;
   alt: string;
   /** File names in public/samples/. Results are produced by `pnpm samples`. */
-  source: string;
-  results: { file: string; label: string }[];
+  source: SampleSource;
+  results: { file: string; label: SampleResultLabel }[];
   credit?: string;
 }
 

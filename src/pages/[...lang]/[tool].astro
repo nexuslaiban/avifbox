@@ -1,0 +1,237 @@
+---
+import Base from '../../layouts/Base.astro';
+import Converter from '../../ui/Converter';
+import Samples from '../../components/Samples.astro';
+import Faq from '../../components/Faq.astro';
+import Cards from '../../components/Cards.astro';
+import { COPY } from '../../content/copy';
+import { appSchema, faqSchema, plain } from '../../content/schema';
+import { tools } from '../../content/tools';
+import { SITE } from '../../content/site';
+import { SAMPLE_BUTTONS } from '../../content/samples';
+import type { ToolPage } from '../../content/types';
+import { TEMPLATES, UI } from '../../i18n/catalogs';
+import { LANGUAGES, localPath, type Lang } from '../../i18n/languages';
+import { card, localize } from '../../i18n/links';
+import { say } from '../../i18n/say';
+
+export function getStaticPaths() {
+  return LANGUAGES.flatMap(({ code, prefix }) =>
+    tools.map((tool) => ({
+      params: { lang: prefix.slice(1) || undefined, tool: tool.slug },
+      props: { tool, lang: code },
+    })),
+  );
+}
+
+interface Props {
+  /** What the converter does; its words come from the copy of `lang`. */
+  tool: ToolPage;
+  lang: Lang;
+}
+
+const { tool, lang } = Astro.props;
+const t = TEMPLATES[lang];
+const copy = localize(lang, COPY[lang].tools[tool.slug]);
+const path = `/${tool.slug}`;
+const name = `${SITE.name} ${plain(copy.h1)}`;
+// An English page gives the converter nothing more: it carries the English messages itself.
+const island = lang === 'en' ? {} : { messages: UI[lang] };
+const samples = SAMPLE_BUTTONS.map((sample) => ({ ...sample, label: t.samples.buttons[sample.label] }));
+
+const facts: [string, string][] = [
+  [t.facts.price, t.facts.priceValue],
+  [t.facts.worksIn, t.facts.worksInValue],
+  [t.facts.input, copy.input],
+  [t.facts.output, copy.output],
+  [t.facts.batch, t.facts.batchValue],
+  [t.facts.processing, t.facts.processingValue],
+  [t.facts.metadata, copy.metadata],
+];
+
+const jsonLd = [
+  appSchema({
+    name,
+    path: localPath(lang, path),
+    description: copy.description,
+    features: facts.map(([label, value]) => `${label}: ${value}`),
+    ...t.app,
+  }),
+  faqSchema(copy.faq),
+];
+
+const number = (index: number) => `№ ${String(index).padStart(2, '0')}`;
+// Sections are numbered in reading order: how-to, comparison, the prose sections, then the rest.
+const proseStart = 3;
+let next = proseStart + copy.sections.length;
+const samplesNo = tool.samples ? next++ : 0;
+const faqNo = next++;
+const factsNo = next++;
+---
+
+<Base title={copy.title} description={copy.description} path={path} lang={lang} jsonLd={jsonLd}>
+  <section class="band">
+    <div class="wrap reveal">
+      <p class="label">
+        <span>
+          <small>{t.label.from}</small>
+          <strong>{tool.from}</strong>
+        </span>
+        <span>
+          <small>{t.label.to}</small>
+          <strong>{tool.to}</strong>
+        </span>
+        <span class="label-extra">
+          <small>{t.label.handling}</small>
+          <strong>{t.label.onDevice}</strong>
+        </span>
+        <span class="barcode" aria-hidden="true"></span>
+      </p>
+      <div class="hero-top">
+        <div>
+          <h1 set:html={copy.h1} />
+          <p class="lede">{copy.lede}</p>
+        </div>
+        {tool.sibling && (
+          <nav class="tabs" aria-label={t.tool.outputFormat}>
+            {[
+              { label: tool.target.toUpperCase(), href: undefined },
+              { label: tool.sibling.label, href: localPath(lang, tool.sibling.href) },
+            ]
+              .sort((a, b) => b.label.localeCompare(a.label))
+              .map((tab) =>
+                tab.href ? (
+                  <a href={tab.href}>
+                    <small>{t.tool.convertTo}</small>
+                    {tab.label}
+                  </a>
+                ) : (
+                  <span aria-current="page">
+                    <small>{t.tool.convertTo}</small>
+                    {tab.label}
+                  </span>
+                ),
+              )}
+          </nav>
+        )}
+      </div>
+
+      <div data-tool>
+        <Converter
+          client:load
+          sourceLabel={tool.sourceLabel}
+          accept={tool.accept}
+          target={tool.target}
+          animation={tool.animation}
+          offerKeepJpeg={tool.offerKeepJpeg}
+          samples={tool.sourceLabel === 'AVIF' ? samples : undefined}
+          {...island}
+        />
+        <noscript>
+          <p class="note">{t.noscript.converter}</p>
+        </noscript>
+      </div>
+
+      <ul class="stamps" aria-label={t.stamps.label}>
+        {t.stamps.items.map((stamp) => (
+          <li>
+            {stamp.title}
+            <small>{stamp.note}</small>
+          </li>
+        ))}
+      </ul>
+    </div>
+  </section>
+
+  <article class="doc wrap">
+    <section id="how-to">
+      <div class="sec-head">
+        <span class="sec-no">{number(1)}</span>
+        <h2>{copy.howToTitle}</h2>
+      </div>
+      <ol class="steps">
+        {copy.steps.map((step) => (
+          <li>
+            <h3>{step.title}</h3>
+            <p set:html={step.body} />
+          </li>
+        ))}
+      </ol>
+    </section>
+
+    <section id="compare">
+      <div class="sec-head">
+        <span class="sec-no">{number(2)}</span>
+        <h2>{say(lang, t.tool.versus, { a: copy.comparison.columns[0], b: copy.comparison.columns[1] })}</h2>
+      </div>
+      <div class="slip" tabindex="0" role="region" aria-label={copy.comparison.caption}>
+        <table>
+          <caption>{copy.comparison.caption}</caption>
+          <thead>
+            <tr>
+              <td></td>
+              <th scope="col">{copy.comparison.columns[0]}</th>
+              <th scope="col">{copy.comparison.columns[1]}</th>
+            </tr>
+          </thead>
+          <tbody>
+            {copy.comparison.rows.map(([aspect, left, right]) => (
+              <tr>
+                <th scope="row">{aspect}</th>
+                <td>{left}</td>
+                <td>{right}</td>
+              </tr>
+            ))}
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <section class="split">
+      {copy.sections.map((section, index) => (
+        <section id={section.id}>
+          <div class="sec-head">
+            <span class="sec-no">{number(proseStart + index)}</span>
+            <h2>{section.title}</h2>
+          </div>
+          <div class="prose">
+            {section.body.map((block) =>
+              block.startsWith('<ul') ? <Fragment set:html={block} /> : <p set:html={block} />,
+            )}
+          </div>
+        </section>
+      ))}
+    </section>
+
+    {tool.samples && <Samples number={number(samplesNo)} lang={lang} />}
+
+    <Faq number={number(faqNo)} title={t.faq} entries={copy.faq} />
+
+    <section id="details">
+      <div class="sec-head">
+        <span class="sec-no">{number(factsNo)}</span>
+        <h2>{t.facts.title}</h2>
+      </div>
+      <div class="slip" tabindex="0" role="region" aria-label={t.facts.converter}>
+        <table>
+          <caption>{say(lang, t.facts.caption, { name })}</caption>
+          <tbody>
+            {facts.map(([label, value]) => (
+              <tr>
+                <th scope="row">{label}</th>
+                <td>{value}</td>
+              </tr>
+            ))}
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <Cards
+      id="related"
+      number={number(factsNo + 1)}
+      title={t.more}
+      links={tool.related.map((related) => card(lang, related, t))}
+    />
+  </article>
+</Base>

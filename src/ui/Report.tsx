@@ -1,5 +1,7 @@
 import { SITE } from '../content/identity';
 import type { Failure } from '../engine/errors';
+import { parts, say } from '../i18n/say';
+import { en, type UiMessages } from '../i18n/ui/en';
 import { reportHref } from './report';
 
 /**
@@ -7,12 +9,11 @@ import { reportHref } from './report';
  * way a failure in somebody's browser is ever heard of. The address is spelled out for a visitor whose
  * browser has no mail program to open.
  */
-export function Report({ errors }: { errors: Failure[] }) {
-  return (
-    <p class="cv-note cv-report">
-      Should this have worked?{' '}
-      <a href={reportHref(location.pathname, errors, navigator.userAgent)}>Email {SITE.email}</a> — the draft names the
-      error and your browser, not your file.
-    </p>
+export function Report({ errors, messages: m = en }: { errors: Failure[]; messages?: UiMessages }) {
+  const link = (
+    <a href={reportHref(location.pathname, errors, navigator.userAgent, m)}>
+      {say(m.lang, m.report.link, { email: SITE.email })}
+    </a>
   );
+  return <p class="cv-note cv-report">{parts(m.lang, m.report.line, { link })}</p>;
 }

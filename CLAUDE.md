@@ -4,6 +4,9 @@ Static, pure-frontend image converter (AVIF / JFIF / WebP → PNG / JPG, and JPG
 since `docs/specs/2026-11-23-to-avif.md`). Files are converted in the visitor's browser; there is no
 backend. Spec: `docs/specs/2026-11-11-avifbox-first-batch.md`.
 
+The home page, the ten converters and the viewer also exist in Japanese (`/ja/…`) and Spanish
+(`/es/…`); the guides and About pages are English only. Spec: `docs/specs/2026-11-24-languages-phase-1.md`.
+
 `extension/` is a Chrome extension (Manifest V3) on the same engine: right-click an image, save it as
 PNG or JPG. Spec: `docs/specs/2026-11-21-extension-save-image-as.md`; map: `extension/DESIGN.md`. Not
 published in any store.
@@ -55,7 +58,21 @@ published in any store.
   - `prettier-plugin-astro` drops the space in `{expr} — text`; write a template literal instead.
   - `public/samples/*.png` are produced by the converter itself. After changing the engine run
     `pnpm samples`, or AC-26 fails (it compares bytes).
-  - Tool page copy must stay within 900–1,300 words (AC-23 counts it).
+  - Tool page copy must stay within 900–1,300 words (AC-23 counts it, English pages only).
+  - Languages: the English pages must not change when another language does (AC-96). Check with
+    `node scripts/compare-english.ts <dist built before> dist`. That is why a page hands an island
+    `messages` only when it is not English (`{...island}`): even an `undefined` property changes the
+    serialised props of an English page.
+  - Languages: a new string of the converter or the viewer goes into `src/i18n/ui/en.ts` and into
+    `ja.ts` and `es.ts` (typed by the English one); a new string of a page template into
+    `src/i18n/site/`. `tests/unit/catalogs.test.ts` checks that every language has the same
+    `{placeholders}`. Counting messages use `plural()`; numbers go through `Intl`, never by hand.
+  - Languages: translated copy (`src/content/ja/`, `src/content/es/`) writes internal links with the
+    English address; `localize` (`src/i18n/links.ts`) points them at the page's language, or marks
+    them `hreflang="en"` when the page is English only. `localPath` knows which pages have versions
+    (`TRANSLATED` in `src/i18n/languages.ts`).
+  - Languages: engine failures are codes (`src/engine/errors.ts`), worded by `failureText` with the
+    page's catalog. The extension and the report's `Error:` lines use English.
   - `pnpm fixtures` needs ffmpeg with libaom-av1 and libwebp, and ImageMagick (`magick`); fixtures are
     committed.
   - Playwright is pinned to 1.63.0 to match the browser builds in `~/.cache/ms-playwright`. Its WebKit
@@ -65,6 +82,8 @@ published in any store.
   - The `webkit` project is WebKit, not Safari. This build has `ImageDecoder` (Safari had it in
     Technology Preview only on 2026-11-12) and, on Linux, does not convert a wide-gamut image for an
     sRGB canvas. Safari's codecs and colour can only be checked by hand on a real device.
+  - Playwright's WebKit does not move on by Tab from a header menu that a click opened (Chromium
+    does). A keyboard test focuses the menu's button and opens it by Enter (`site.spec.ts`, AC-34).
   - Tests that only run axe are skipped in the `webkit` project (`AXE_IN_WEBKIT` in
     `tests/e2e/site.spec.ts`): with several browsers running at once, Playwright's WebKit can hang
     inside axe for good. A new axe test needs the same skip, or the deploy will stop on it by chance.

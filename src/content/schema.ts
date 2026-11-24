@@ -29,8 +29,15 @@ export function faqSchema(entries: Faq[]): object {
   };
 }
 
-/** A free converter that runs in the browser, living at `path`. */
-export function appSchema(app: { name: string; path: string; description: string; features: string[] }): object {
+/** A free converter that runs in the browser, living at `path`, described in the language of its page. */
+export function appSchema(app: {
+  name: string;
+  path: string;
+  description: string;
+  features: string[];
+  operatingSystem: string;
+  browserRequirements: string;
+}): object {
   return {
     '@context': 'https://schema.org',
     '@type': 'SoftwareApplication',
@@ -38,8 +45,8 @@ export function appSchema(app: { name: string; path: string; description: string
     url: `${SITE.url}${app.path}`,
     description: app.description,
     applicationCategory: 'MultimediaApplication',
-    operatingSystem: 'Any — runs in the web browser',
-    browserRequirements: 'Requires JavaScript and a current version of Chrome, Edge, Firefox or Safari',
+    operatingSystem: app.operatingSystem,
+    browserRequirements: app.browserRequirements,
     offers: { '@type': 'Offer', price: '0', priceCurrency: 'USD' },
     featureList: app.features,
   };
