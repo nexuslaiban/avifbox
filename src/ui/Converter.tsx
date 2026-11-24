@@ -4,6 +4,7 @@ import { detectCapabilities, isSupportedBrowser } from '../engine/capabilities';
 import { MAX_FILES, MAX_FILE_BYTES } from '../engine/limits';
 import { uniqueNames } from '../engine/names';
 import { Pool } from '../engine/pool';
+import { failureText } from '../i18n/failure';
 import type { Capabilities, ConvertOptions, Target } from '../engine/types';
 import { formatBytes, sizeChange } from './format';
 import { Report } from './Report';
@@ -550,7 +551,7 @@ function Row({ item, canStepFrames, store, fallbackFocus }: RowProps) {
             <span class="cv-badge">{badge}</span>
           ))}
         </p>
-        {item.status === 'error' && <p class="cv-error">{item.error}</p>}
+        {item.error && <p class="cv-error">{failureText(item.error)}</p>}
       </div>
       <p class="cv-size">
         {item.status === 'pending' && <span class="cv-working">Converting…</span>}

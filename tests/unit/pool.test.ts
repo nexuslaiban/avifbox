@@ -2,6 +2,7 @@ import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 import { Pool, type JobHandlers } from '../../src/engine/pool';
 import type { JobReply, JobRequest } from '../../src/engine/protocol';
 import type { ConvertOptions } from '../../src/engine/types';
+import { failureText } from '../../src/i18n/failure';
 
 const OPTIONS = { target: 'png' } as ConvertOptions;
 
@@ -38,7 +39,7 @@ function handlers() {
   const h: JobHandlers = {
     onEvent: (event) => log.push(event.type),
     onDone: () => log.push('done'),
-    onError: (message) => log.push(`error: ${message}`),
+    onError: (failure) => log.push(`error: ${failureText(failure)}`),
   };
   return { h, log };
 }
@@ -113,15 +114,31 @@ describe('Pool', () => {
     const first = handlers();
     pool.submit(blob, OPTIONS, first.h);
     FakeWorker.created[0].onerror?.({});
-    expect(first.log).toHaveLength(1);
-    expect(first.log[0]).toMatch(/could not load/i);
+    expect(first.log).toEqual([
+      'error: The converter could not load. Check your connection, reload the page and try again.',
+    ]);
 
     const second = handlers();
     pool.submit(blob, OPTIONS, second.h);
     const worker = live()[0];
     worker.reply({ ready: true });
     worker.onerror?.({});
-    expect(second.log).toEqual([expect.stringMatching(/memory/i)]);
+    expect(second.log).toEqual([
+      'error: The converter stopped on this file. It probably needs more memory than this device has free.',
+    ]);
+  });
+
+  it('passes on the failure a worker reports, and frees the worker for the next job', async () => {
+    const pool = new Pool();
+    const first = handlers();
+    const second = handlers();
+    pool.submit(blob, OPTIONS, first.h);
+    const worker = FakeWorker.created[0];
+    worker.reply({ ready: true });
+    worker.reply({ job: worker.job, error: { code: 'unsupported' } });
+    expect(first.log).toEqual(['error: Not a supported image. AVIFBox reads AVIF, WebP, JPG/JFIF and PNG.']);
+    pool.submit(blob, OPTIONS, second.h);
+    expect(worker.job).toBe(2);
   });
 
   it('replaces a crashed worker so queued jobs still run', () => {

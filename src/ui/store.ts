@@ -1,4 +1,5 @@
 import { useEffect, useState } from 'preact/hooks';
+import type { Failure } from '../engine/errors';
 import { MAX_FILES, MAX_FILE_BYTES, admit } from '../engine/limits';
 import { outputName, stem, uniqueStem } from '../engine/names';
 import type { JobRunner } from '../engine/pool';
@@ -32,7 +33,7 @@ export interface Item {
   /** Output name without extension, unique within the list. */
   base: string;
   status: 'pending' | 'done' | 'error';
-  error: string | null;
+  error: Failure | null;
   detail: Detail | null;
   outputs: OutputItem[];
 }

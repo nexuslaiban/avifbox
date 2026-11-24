@@ -1,8 +1,10 @@
 import { useEffect, useMemo, useRef, useState } from 'preact/hooks';
 import { outputName } from '../engine/names';
+import type { Failure } from '../engine/errors';
 import { Pool, type JobRunner } from '../engine/pool';
 import { probe } from '../engine/probe';
 import type { ImageInfo } from '../engine/types';
+import { failureText } from '../i18n/failure';
 import { formatBytes } from './format';
 import { Report } from './Report';
 import { saveAs } from './save';
@@ -104,7 +106,7 @@ function Opened({ item, runner }: { item: Item; runner: JobRunner }) {
   const [chosen, setChosen] = useState<number | null>(null);
   /** A "Save as JPG" job is running, and why the last one failed. */
   const [saving, setSaving] = useState(false);
-  const [problem, setProblem] = useState<string | null>(null);
+  const [problem, setProblem] = useState<Failure | null>(null);
   const jpgJob = useRef<number | null>(null);
 
   // The file as it is, for the browser to draw: it plays an animation and renders HDR its own way.
@@ -134,7 +136,7 @@ function Opened({ item, runner }: { item: Item; runner: JobRunner }) {
     if (!target) return;
     const { frame } = target;
     const name = outputName(item.base, 'jpg', frame === null ? undefined : { frame, of: frameCount });
-    const finish = (error: string | null) => {
+    const finish = (error: Failure | null) => {
       jpgJob.current = null;
       setSaving(false);
       setProblem(error);
@@ -183,7 +185,7 @@ function Opened({ item, runner }: { item: Item; runner: JobRunner }) {
             onError={() => setUndrawable(true)}
           />
         ) : (
-          <p class="vw-status">{failure ?? 'Decoding…'}</p>
+          <p class="vw-status">{failure ? failureText(failure) : 'Decoding…'}</p>
         )}
       </figure>
       <div class="vw-facts">
@@ -211,7 +213,7 @@ function Opened({ item, runner }: { item: Item; runner: JobRunner }) {
                 Save as JPG
               </button>
             </p>
-            {problem && <p class="cv-error">{problem}</p>}
+            {problem && <p class="cv-error">{failureText(problem)}</p>}
             {frameCount > 1 && (
               <p class="cv-note">
                 Saves frame {(chosen ?? 0) + 1} of {frameCount}. Choose another one below.

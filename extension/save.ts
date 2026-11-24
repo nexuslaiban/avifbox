@@ -6,6 +6,7 @@ import { stem } from '../src/engine/names';
 import { defaultOptions } from '../src/engine/options';
 import type { JobRunner } from '../src/engine/pool';
 import type { Target } from '../src/engine/types';
+import { failureText } from '../src/i18n/failure';
 import { TRY_AGAIN, type Job, type Result } from './protocol';
 
 /** What fetching needs from `fetch`. */
@@ -113,7 +114,7 @@ export function firstFile(runner: JobRunner, file: Blob, target: Target): Promis
         resolve(event.output.blob);
       },
       onDone: () => reject(new Failure(TRY_AGAIN)),
-      onError: (message) => reject(new Failure(message)),
+      onError: (failure) => reject(new Failure(failureText(failure))),
     });
   });
 }

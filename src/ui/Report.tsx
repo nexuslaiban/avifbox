@@ -1,4 +1,5 @@
 import { SITE } from '../content/identity';
+import type { Failure } from '../engine/errors';
 import { reportHref } from './report';
 
 /**
@@ -6,7 +7,7 @@ import { reportHref } from './report';
  * way a failure in somebody's browser is ever heard of. The address is spelled out for a visitor whose
  * browser has no mail program to open.
  */
-export function Report({ errors }: { errors: string[] }) {
+export function Report({ errors }: { errors: Failure[] }) {
   return (
     <p class="cv-note cv-report">
       Should this have worked?{' '}

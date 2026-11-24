@@ -44,9 +44,7 @@ export async function encodeJpeg(
     if (context.getImageData(width >> 1, height >> 1, 1, 1).data[3] !== 255) throw new Error('canvas kept no pixels');
     blob = await canvas.convertToBlob({ type: 'image/jpeg', quality: quality / 100 });
   } catch {
-    throw new ConvertError(
-      `This browser cannot make a JPG of ${width}×${height} pixels. PNG output has no such limit.`,
-    );
+    throw new ConvertError({ code: 'jpgTooLarge', values: { width, height } });
   }
   if (!icc) return blob;
   const tagged = embedIcc(new Uint8Array(await blob.arrayBuffer()), icc);

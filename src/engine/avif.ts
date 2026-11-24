@@ -17,14 +17,14 @@ export async function encodeAvif(
   quality: number,
 ): Promise<Blob> {
   const encode = await wasmEncoder().catch(() => {
-    throw new ConvertError('The AVIF encoder could not load. Check your connection, reload the page and try again.');
+    throw new ConvertError({ code: 'encoderNotLoaded' });
   });
   let bytes: ArrayBuffer;
   try {
     bytes = await encode(new ImageData(rgba as Uint8ClampedArray<ArrayBuffer>, width, height), { quality });
   } catch (error) {
     if (error instanceof RangeError) throw error; // reported as out of memory by the worker
-    throw new ConvertError(`Could not encode this ${width}×${height} image as AVIF.`);
+    throw new ConvertError({ code: 'avifNotEncoded', values: { width, height } });
   }
   return new Blob([bytes], { type: 'image/avif' });
 }

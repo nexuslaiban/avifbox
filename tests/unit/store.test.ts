@@ -119,10 +119,10 @@ describe('ConverterStore', () => {
   it('keeps a failure on its own item', () => {
     const { runner, store } = setup();
     store.add([file('bad.avif'), file('good.avif')]);
-    runner.jobs.get(1)!.handlers.onError('Could not decode this file.');
+    runner.jobs.get(1)!.handlers.onError({ code: 'undecodable' });
     runner.finish(2);
     expect(store.getState().items.map((i) => [i.status, i.error])).toEqual([
-      ['error', 'Could not decode this file.'],
+      ['error', { code: 'undecodable' }],
       ['done', null],
     ]);
   });

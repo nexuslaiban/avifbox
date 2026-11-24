@@ -1,10 +1,11 @@
+import type { Failure } from './errors';
 import type { JobReply, JobRequest } from './protocol';
 import type { ConvertEvent, ConvertOptions } from './types';
 
 export interface JobHandlers {
   onEvent(event: ConvertEvent): void;
   onDone(): void;
-  onError(message: string): void;
+  onError(failure: Failure): void;
 }
 
 export interface JobRunner {
@@ -21,8 +22,8 @@ interface Slot {
   ready: boolean;
 }
 
-const CRASHED = 'The converter stopped on this file. It probably needs more memory than this device has free.';
-const NOT_LOADED = 'The converter could not load. Check your connection, reload the page and try again.';
+const CRASHED: Failure = { code: 'crashed' };
+const NOT_LOADED: Failure = { code: 'notLoaded' };
 
 function defaultSize(): number {
   const cores = navigator.hardwareConcurrency || 2;

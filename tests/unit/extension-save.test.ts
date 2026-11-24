@@ -173,7 +173,7 @@ describe('AC-68 converting', () => {
 
     // Whatever a runner still sends is not used.
     jobs[0].handlers.onEvent(output(second, 1));
-    jobs[0].handlers.onError('too late');
+    jobs[0].handlers.onError({ code: 'undecodable' });
     jobs[0].handlers.onDone();
     await expect(result).resolves.toBe(first);
   });
@@ -187,7 +187,7 @@ describe('AC-68 converting', () => {
   it("fails in the engine's words when the engine reports an error", async () => {
     const { fake, jobs } = runner();
     const result = firstFile(fake, new Blob(), 'png');
-    jobs[0].handlers.onError('Not a supported image. AVIFBox reads AVIF, WebP, JPG/JFIF and PNG.');
+    jobs[0].handlers.onError({ code: 'unsupported' });
     await expect(result).rejects.toThrow('Not a supported image. AVIFBox reads AVIF, WebP, JPG/JFIF and PNG.');
   });
 
@@ -272,7 +272,7 @@ describe('the hidden document', () => {
     answers.forEach((answer) => answer(new Response(null)));
     await vi.advanceTimersByTimeAsync(0);
     expect(jobs.map((job) => job.file.size)).toEqual([0, 0]); // an empty body goes to the engine, which names it
-    jobs[0].handlers.onError('Not a supported image. AVIFBox reads AVIF, WebP, JPG/JFIF and PNG.');
+    jobs[0].handlers.onError({ code: 'unsupported' });
     jobs[1].handlers.onEvent(output(new Blob(['out'])));
     await vi.advanceTimersByTimeAsync(0);
     expect(reported).toEqual([

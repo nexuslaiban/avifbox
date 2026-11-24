@@ -16,7 +16,7 @@ import type { ConvertEvent, ConvertOptions } from './types';
 export async function* convert(file: Blob, options: ConvertOptions, decoders: Decoders): AsyncGenerator<ConvertEvent> {
   const bytes = new Uint8Array(await file.arrayBuffer());
   const info = probe(bytes);
-  if (!info) throw new ConvertError('Not a supported image. AVIFBox reads AVIF, WebP, JPG/JFIF and PNG.');
+  if (!info) throw new ConvertError({ code: 'unsupported' });
 
   // A JFIF file already is a JPEG: handing back the same bytes is the only lossless "conversion".
   if (options.target === 'jpg' && options.keepJpeg && info.format === 'jpeg') {
