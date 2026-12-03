@@ -106,3 +106,6 @@ Approved by the owner on 2026-12-03: parts 1 and 2, and the GitHub description b
 - 2026-12-03: the GitHub description now reads "Image converters that run in your browser: AVIF, JFIF
   and WebP to PNG or JPG, and JPG, PNG and WebP to AVIF. In English, Japanese and Spanish. Nothing is
   uploaded."
+- 2026-12-03: deployed with `pnpm run deploy` from commit `1350ae5`: type check 0 errors, 303 unit
+  tests, E2E 252 passed and 16 skipped, Cloudflare version `931ea1cb-dc5c-43c7-9edd-d2069d8dd336`,
+  live check "89 files and 513 headers compared with dist/ — ok", IndexNow told of 40 pages (200).
