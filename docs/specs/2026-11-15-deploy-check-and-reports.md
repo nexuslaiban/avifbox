@@ -122,7 +122,7 @@ offline use, dependency updates.
   the 134 px of "1.63 KB → 519 B" lie under the button and the file name is left 64 px; at 360 px it
   is 84 px and 34 px. Seen in a screenshot taken for part 3 and then measured. It has been so since
   the first batch. Mending it means deciding how a row is laid out on a narrow screen, which is a
-  spec of its own.
+  spec of its own. Fixed on 2026-12-03 by `2026-12-03-phone-rows-and-tap-targets.md` (AC-99).
 
 ## Approval
 

@@ -593,9 +593,11 @@
   padding: 0.2rem 0.3rem;
 }
 
+/* A phone: the sizes, then the buttons, each on a line of their own beside the thumbnail, so that
+   nothing lies under a button however wide its label is in the page's language (AC-99). */
 @media (max-width: 640px) {
   .cv-row {
-    grid-template-columns: 3.25rem minmax(0, 1fr) auto;
+    grid-template-columns: 3.25rem minmax(0, 1fr);
   }
   .cv-thumb {
     width: 3.25rem;
@@ -607,8 +609,7 @@
     text-align: left;
   }
   .cv-actions {
-    grid-column: 3;
-    grid-row: 1 / span 2;
+    grid-column: 2;
   }
   .cv-facts li {
     border-right: 0;

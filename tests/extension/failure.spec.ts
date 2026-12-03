@@ -1,5 +1,5 @@
-import AxeBuilder from '@axe-core/playwright';
 import type { Page } from '@playwright/test';
+import { axe } from '../e2e/helpers';
 import { expect, test } from './fixture';
 
 /**
@@ -61,7 +61,7 @@ test('AC-70 the failure window says what happened and what can still be done', a
   await expect(close).toBeFocused();
   // The button has the focus, so a screen reader starts there: it reads the failure with it.
   await expect(close).toHaveAccessibleDescription('Could not fetch this image: the site answered 404.');
-  expect((await new AxeBuilder({ page: window }).analyze()).violations).toEqual([]);
+  expect((await axe(window).analyze()).violations).toEqual([]);
 
   await closes(window, () => close.click());
 });

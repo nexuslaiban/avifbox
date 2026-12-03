@@ -1,4 +1,3 @@
-import AxeBuilder from '@axe-core/playwright';
 import { expect, test, type Page } from '@playwright/test';
 import { existsSync, readFileSync, statSync } from 'node:fs';
 import { dirname, join } from 'node:path';
@@ -8,7 +7,9 @@ import { TRANSLATED, localPath, type Lang } from '../../src/i18n/languages';
 import { PNG } from 'pngjs';
 import { formatBytes } from '../../src/ui/format';
 import {
+  AXE_IN_WEBKIT,
   addFiles,
+  axe,
   downloadNamed,
   expectFaqData,
   expectFreeApp,
@@ -49,11 +50,6 @@ const englishOf = (path: string): string => path.replace(/^\/(ja|es)(?=\/|$)/, '
 /** How long a description may be, by language (AC-22, AC-86): Japanese says more in fewer characters. */
 const DESCRIPTION: Record<Lang, [number, number]> = { en: [70, 160], ja: [50, 120], es: [70, 160] };
 const ORGANIZATION = `${ORIGIN}/#organization`;
-// Found on 2026-11-15: with several browsers running at once, Playwright's WebKit can stop for good
-// inside axe — every thread of the page asleep, waiting on the compositor. Not with one browser, not
-// in Chromium, and not in WebKit tests without axe. What axe checks is markup, names and colours.
-const AXE_IN_WEBKIT =
-  'axe can hang Playwright’s WebKit when tests run in parallel; its rules do not depend on the engine';
 
 /** Words of body copy: everything in <main> except the interactive tool. */
 async function bodyWords(page: Page): Promise<number> {
@@ -477,7 +473,7 @@ test.describe('header menu', () => {
       for (const name of ['Converters', 'Language']) {
         await menu(page, name).locator('summary').click();
         await expect(menu(page, name).getByRole('link').first()).toBeVisible();
-        const results = await new AxeBuilder({ page }).analyze();
+        const results = await axe(page).analyze();
         for (const violation of results.violations)
           if (violation.impact === 'serious' || violation.impact === 'critical')
             found.push(`${name}: ${violation.id} — ${violation.nodes.map((node) => node.target.join(' ')).join(', ')}`);
@@ -812,7 +808,7 @@ test.describe('accessibility', () => {
       await page.emulateMedia({ colorScheme: scheme, reducedMotion: 'reduce' });
       for (const path of PAGES) {
         await page.goto(path);
-        const results = await new AxeBuilder({ page }).analyze();
+        const results = await axe(page).analyze();
         const serious = results.violations.filter(
           (violation) => violation.impact === 'serious' || violation.impact === 'critical',
         );
@@ -832,7 +828,7 @@ test.describe('accessibility', () => {
     await page.goto('/avif-to-png');
     await addFiles(page, 'anim.avif', 'hdr-pq.avif', 'corrupt.avif');
     await settled(page, 3);
-    const results = await new AxeBuilder({ page }).include('[data-tool]').analyze();
+    const results = await axe(page).include('[data-tool]').analyze();
     const serious = results.violations.filter(
       (violation) => violation.impact === 'serious' || violation.impact === 'critical',
     );
@@ -856,7 +852,7 @@ test.describe('accessibility', () => {
       await expect(frames.getByRole('button')).toHaveCount(5);
       await frames.getByRole('button', { name: 'Frame 3', exact: true }).click();
       await expect(page.getByRole('button', { name: 'Save as PNG', exact: true })).toBeEnabled();
-      const results = await new AxeBuilder({ page }).include('[data-tool]').analyze();
+      const results = await axe(page).include('[data-tool]').analyze();
       const serious = results.violations.filter(
         (violation) => violation.impact === 'serious' || violation.impact === 'critical',
       );

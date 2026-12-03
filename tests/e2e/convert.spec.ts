@@ -1,8 +1,10 @@
-import { expect, test } from '@playwright/test';
+import { expect, test, type Locator, type Page } from '@playwright/test';
 import { PNG } from 'pngjs';
 import { SDR_WHITE, toneMap } from '../../src/engine/hdr';
 import {
+  AXE_IN_WEBKIT,
   addFiles,
+  axe,
   download,
   downloadLink,
   downloadNamed,
@@ -476,4 +478,69 @@ test.describe('to AVIF', () => {
     await settled(page, 1);
     expect(isAvif(await downloadNamed(page, 'lossless.avif'))).toBe(true);
   });
+});
+
+test.describe('a converted file on a phone', () => {
+  const PATHS = ['/avif-to-png', '/ja/avif-to-png', '/es/avif-to-png'];
+  type Box = { x: number; y: number; width: number; height: number };
+  const overlaps = (a: Box, b: Box) =>
+    a.x < b.x + b.width && b.x < a.x + a.width && a.y < b.y + b.height && b.y < a.y + a.height;
+
+  async function converted(page: Page, path: string, width: number): Promise<Locator> {
+    await page.setViewportSize({ width, height: 844 });
+    await page.goto(path);
+    await addFiles(page, 'photo.avif');
+    const row = page.locator('.cv-list > li');
+    await expect(row).toHaveAttribute('data-status', 'done', { timeout: 30_000 });
+    return row;
+  }
+
+  for (const width of [360, 390])
+    for (const path of PATHS)
+      test(`AC-99 nothing in its row lies under its buttons or off the screen (${path}, ${width} px)`, async ({
+        page,
+      }) => {
+        const row = await converted(page, path, width);
+        const name = row.locator('.cv-name');
+        await expect(name).toHaveText('photo.avif');
+        expect(await name.evaluate((element) => element.scrollWidth <= element.clientWidth), 'name cut short').toBe(
+          true,
+        );
+        const { texts, buttons } = await row.evaluate((li) => {
+          const box = (element: Element) => {
+            const { x, y, width, height } = element.getBoundingClientRect();
+            return { x, y, width, height };
+          };
+          return {
+            texts: [...li.querySelectorAll('.cv-name, .cv-meta > *, .cv-size > *')].map((element) => ({
+              text: element.textContent ?? '',
+              ...box(element),
+            })),
+            buttons: [...li.querySelectorAll('.cv-actions > *')].map(box),
+          };
+        });
+        expect(texts.length).toBeGreaterThanOrEqual(4);
+        expect(buttons).toHaveLength(2);
+        for (const text of texts) {
+          expect(text.x, `${text.text}: left edge`).toBeGreaterThanOrEqual(0);
+          expect(text.x + text.width, `${text.text}: right edge`).toBeLessThanOrEqual(width);
+          for (const button of buttons) expect(overlaps(text, button), `${text.text} under a button`).toBe(false);
+        }
+      });
+
+  for (const path of PATHS)
+    test(`AC-99 its row has no serious axe violation, target size included (${path}, 360 px)`, async ({
+      page,
+      browserName,
+    }) => {
+      test.skip(browserName === 'webkit', AXE_IN_WEBKIT);
+      await page.emulateMedia({ reducedMotion: 'reduce' });
+      await converted(page, path, 360);
+      const results = await axe(page).include('[data-tool]').analyze();
+      expect(
+        results.violations
+          .filter((violation) => violation.impact === 'serious' || violation.impact === 'critical')
+          .map((violation) => `${violation.id} — ${violation.nodes.map((node) => node.target.join(' ')).join(', ')}`),
+      ).toEqual([]);
+    });
 });

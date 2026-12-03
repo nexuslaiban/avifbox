@@ -1,3 +1,4 @@
+import AxeBuilder from '@axe-core/playwright';
 import { expect, type Locator, type Page } from '@playwright/test';
 import { readFileSync } from 'node:fs';
 import { dirname, join } from 'node:path';
@@ -8,6 +9,16 @@ import { PNG } from 'pngjs';
 import type { HdrImage } from '../../src/engine/hdr';
 
 const FIXTURES = join(dirname(fileURLToPath(import.meta.url)), '..', 'fixtures');
+
+// Found on 2026-11-15: with several browsers running at once, Playwright's WebKit can stop for good
+// inside axe — every thread of the page asleep, waiting on the compositor. Not with one browser, not
+// in Chromium, and not in WebKit tests without axe. What axe checks is markup, names and colours.
+export const AXE_IN_WEBKIT =
+  'axe can hang Playwright’s WebKit when tests run in parallel; its rules do not depend on the engine';
+
+/** axe with its rule `target-size` (WCAG 2.5.8) switched on: axe ships it off (AC-98). */
+export const axe = (page: Page): AxeBuilder =>
+  new AxeBuilder({ page }).options({ rules: { 'target-size': { enabled: true } } });
 
 const MIME: Record<string, string> = {
   avif: 'image/avif',

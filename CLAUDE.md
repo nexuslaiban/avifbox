@@ -85,8 +85,10 @@ published in any store.
   - Playwright's WebKit does not move on by Tab from a header menu that a click opened (Chromium
     does). A keyboard test focuses the menu's button and opens it by Enter (`site.spec.ts`, AC-34).
   - Tests that only run axe are skipped in the `webkit` project (`AXE_IN_WEBKIT` in
-    `tests/e2e/site.spec.ts`): with several browsers running at once, Playwright's WebKit can hang
+    `tests/e2e/helpers.ts`): with several browsers running at once, Playwright's WebKit can hang
     inside axe for good. A new axe test needs the same skip, or the deploy will stop on it by chance.
+  - Run axe through `axe(page)` (`tests/e2e/helpers.ts`), not `new AxeBuilder`: axe ships its rule
+    `target-size` (WCAG 2.5.8, targets of 24 px) switched off, and the helper switches it on (AC-98).
   - Compare whole files and images with `expectSameBytes` / `expectSamePixels`
     (`tests/e2e/helpers.ts`), never `toEqual`: when large buffers differ it hangs the worker for
     minutes instead of failing.

@@ -1,4 +1,3 @@
-import AxeBuilder from '@axe-core/playwright';
 import { expect, test, type Locator, type Page } from '@playwright/test';
 import { readFileSync } from 'node:fs';
 import { dirname, join } from 'node:path';
@@ -8,7 +7,17 @@ import { NAV } from '../../src/content/site';
 import { TEMPLATES, UI } from '../../src/i18n/catalogs';
 import { LANGUAGES, TRANSLATED, localPath, type Lang } from '../../src/i18n/languages';
 import { say } from '../../src/i18n/say';
-import { addFiles, download, expectFaqData, expectFreeApp, jsonLd, upload, type Upload } from './helpers';
+import {
+  AXE_IN_WEBKIT,
+  addFiles,
+  axe,
+  download,
+  expectFaqData,
+  expectFreeApp,
+  jsonLd,
+  upload,
+  type Upload,
+} from './helpers';
 
 const ROOT = join(dirname(fileURLToPath(import.meta.url)), '..', '..');
 const ORIGIN = 'https://avifbox.com';
@@ -19,8 +28,6 @@ const ENGLISH_ONLY: Record<string, string> = Object.fromEntries(
   [...NAV.guides, ...NAV.about].map((link) => [link.href, link.label]),
 );
 const LANGUAGE_WORD: Record<Lang, string> = { en: 'Language', ja: '言語', es: 'Idioma' };
-const AXE_IN_WEBKIT =
-  'axe can hang Playwright’s WebKit when tests run in parallel; its rules do not depend on the engine';
 
 const absolute = (path: string) => (path === '/' ? `${ORIGIN}/` : `${ORIGIN}${path}`);
 const languageOf = (path: string): Lang => (/^\/(ja|es)(?=\/|$)/.exec(path)?.[1] as Lang | undefined) ?? 'en';
@@ -546,7 +553,7 @@ test.describe('pages in another language on a phone and to assistive technology'
       for (const path of TOOL_PAGES) {
         for (const withResult of [false, true]) {
           await show(page, path, withResult);
-          const results = await new AxeBuilder({ page }).analyze();
+          const results = await axe(page).analyze();
           for (const violation of results.violations)
             if (violation.impact === 'serious' || violation.impact === 'critical')
               found.push(
