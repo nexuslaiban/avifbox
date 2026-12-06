@@ -606,14 +606,20 @@ test.describe('who runs the site', () => {
       const footer = await page
         .locator('footer a')
         .evaluateAll((links) => links.map((link) => link.getAttribute('href')));
-      for (const target of INFO) expect(footer, `${path}: footer link to ${target}`).toContain(target);
+      for (const target of [...INFO, SOURCES.sourceCode])
+        expect(footer, `${path}: footer link to ${target}`).toContain(target);
     }
 
     for (const path of ['/', '/about']) {
       await page.goto(path);
       const organization = (await jsonLd(page)).find((block) => block['@type'] === 'Organization');
       expect(organization, `${path}: Organization data`).toBeTruthy();
-      expect(organization).toMatchObject({ '@id': ORGANIZATION, name: 'AVIFBox', url: ORIGIN });
+      expect(organization).toMatchObject({
+        '@id': ORGANIZATION,
+        name: 'AVIFBox',
+        url: ORIGIN,
+        sameAs: [SOURCES.sourceCode],
+      });
 
       // Search engines ask for a logo they can fetch, at least 112 px on each side.
       expect(organization!.logo, path).toMatch(new RegExp(`^${ORIGIN}/[^/]+\\.png$`));
@@ -647,6 +653,20 @@ test.describe('who runs the site', () => {
     ];
     expect(claims.filter((claim) => !claim.test(text)).map(String), '/privacy: statements missing').toEqual([]);
     expect(await externalLinks(page)).toContain('https://www.cloudflare.com/privacypolicy/');
+
+    const extensionText = ((await page.locator('#extension').textContent()) ?? '').replace(/\s+/g, ' ');
+    const extensionClaims = [
+      /AVIFBox – Save image as PNG or JPG/,
+      /no personal data/i,
+      /saves nothing in browser storage/i,
+      /right-click an image/i,
+      /<all_urls>/,
+      /does not run in private windows/i,
+    ];
+    expect(
+      extensionClaims.filter((claim) => !claim.test(extensionText)).map(String),
+      '/privacy#extension: statements missing',
+    ).toEqual([]);
   });
 
   test('AC-51 /about says where the source code is, and under which licence', async ({ page }) => {

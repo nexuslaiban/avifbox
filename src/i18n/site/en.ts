@@ -48,6 +48,7 @@ export const en = {
     converters: 'Converters',
     guides: 'Guides',
     site: 'About',
+    source: 'Source code (GitHub)',
     fine: 'No cookies, no tracking, no ads. AVIF decoding for HDR images uses libavif, © Alliance for Open Media and jSquash contributors.',
   },
   /** The shipping label at the top of a tool. */

@@ -47,6 +47,7 @@ export const es: SiteMessages = {
     converters: 'Convertidores',
     guides: 'Guías',
     site: 'Acerca de',
+    source: 'Código fuente (GitHub)',
     fine: 'Sin cookies, sin rastreo, sin anuncios. La decodificación AVIF de las imágenes HDR usa libavif, © Alliance for Open Media y los colaboradores de jSquash.',
   },
   label: { from: 'Origen', to: 'Destino', handling: 'Procesado', onDevice: 'En tu dispositivo' },

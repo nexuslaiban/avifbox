@@ -70,6 +70,6 @@ test.describe('reporting a failure', () => {
     ];
 
     expect(claims.filter((claim) => !claim.test(text)).map(String), '/privacy: statements missing').toEqual([]);
-    await expect(page.locator('.dateline time')).toHaveAttribute('datetime', '2026-11-15');
+    await expect(page.locator('.dateline time')).toHaveAttribute('datetime', '2026-12-06');
   });
 });

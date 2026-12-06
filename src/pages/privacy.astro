@@ -7,9 +7,9 @@ import { SOURCES } from '../content/sources';
 
 const title = 'Privacy Policy — Your Images Never Leave Your Device | AVIFBox';
 const description =
-  'AVIFBox converts images in your browser: files are never uploaded, and there are no cookies, analytics or ads. What the site and its host, Cloudflare, can see.';
+  'AVIFBox converts images on your device — on the site and in its browser extension. No uploads, no cookies, no analytics and no ads.';
 /** The day this policy last changed. */
-const updated = '2026-11-15';
+const updated = '2026-12-06';
 ---
 
 <Base title={title} description={description} path="/privacy">
@@ -30,8 +30,8 @@ const updated = '2026-11-15';
         Privacy <em>policy</em>
       </h1>
       <p class="lede">
-        The short version: your images are converted on your own device and are never uploaded. There are no cookies, no
-        analytics and no ads.
+        The short version: your images are converted on your own device and are never uploaded — on the site and in the
+        browser extension. There are no cookies, no analytics and no ads.
       </p>
       <p class="dateline">
         Updated <time datetime={updated}>{longDate(updated)}</time>
@@ -114,32 +114,81 @@ const updated = '2026-11-15';
         </div>
       </section>
 
-      <section id="contact">
+      <section id="extension">
         <div class="sec-head">
           <span class="sec-no">№ 04</span>
-          <h2>If you write in</h2>
+          <h2>The browser extension</h2>
         </div>
         <div class="prose">
           <p>
-            If you email <a href={`mailto:${SITE.email}`}>{SITE.email}</a>, your address and your message are used to
-            answer you, and for nothing else.
+            The AVIFBox browser extension (<strong>AVIFBox – Save image as PNG or JPG</strong>) follows the same rule:
+            it collects, stores, sells and transmits no personal data, no browsing history and no analytics. It sets no
+            cookies, saves nothing in browser storage and injects no content scripts into web pages.
           </p>
           <p>
-            When a file fails, the tool offers a link that opens a draft in your own mail program, with the page, the
-            error message and your browser’s user-agent already written. Nothing is sent unless you send it, and your
-            file is not attached.
+            The extension acts only when you right-click an image and choose <strong>Save image as PNG or JPG</strong>.
+            It fetches that image once directly from its own address — carrying your browser’s cookies for that site, so
+            images that require being signed in can still be saved — decodes and converts it in memory on your device,
+            and hands the result to your browser’s download manager. Nothing is sent to avifbox.com or any third party;
+            its temporary worker document and the converted file’s in-memory address are cleared after 60 seconds, and
+            the extension does not run in private windows.
           </p>
+          <p>Why it asks for its browser permissions:</p>
+          <ul>
+            <li>
+              <strong>
+                Access to websites you visit (<code>&lt;all_urls&gt;</code>).
+              </strong>{' '}
+              Images on a page are usually hosted on another domain (such as an image CDN), so reading the image you
+              clicked requires host permission for its origin. The extension never reads page content or visits any
+              other address.
+            </li>
+            <li>
+              <strong>Context menus.</strong> Adds the right-click menu item on images.
+            </li>
+            <li>
+              <strong>Downloads.</strong> Passes the converted PNG or JPG to your browser’s download manager under its
+              filename.
+            </li>
+            <li>
+              <strong>Offscreen document.</strong> Runs the local image decoder and encoder in a hidden document,
+              because a Manifest V3 service worker cannot run Web Workers or <code>ImageDecoder</code>.
+            </li>
+          </ul>
           <p>
-            What AVIFBox is and how it works is on the <a href="/about">About page</a>. When this policy changes, the
-            date at the top changes with it.
+            If an image cannot be fetched or converted, a small local window explains why and links to avifbox.com; no
+            error report is sent automatically. The extension’s code is public in the same{' '}
+            <a href={SOURCES.sourceCode}>GitHub repository</a>.
           </p>
         </div>
       </section>
     </section>
 
+    <section id="contact">
+      <div class="sec-head">
+        <span class="sec-no">№ 05</span>
+        <h2>If you write in</h2>
+      </div>
+      <div class="prose">
+        <p>
+          If you email <a href={`mailto:${SITE.email}`}>{SITE.email}</a>, your address and your message are used to
+          answer you, and for nothing else.
+        </p>
+        <p>
+          When a file fails, the tool offers a link that opens a draft in your own mail program, with the page, the
+          error message and your browser’s user-agent already written. Nothing is sent unless you send it, and your file
+          is not attached.
+        </p>
+        <p>
+          What AVIFBox is and how it works is on the <a href="/about">About page</a>. When this policy changes, the date
+          at the top changes with it.
+        </p>
+      </div>
+    </section>
+
     <Cards
       id="related"
-      number="№ 05"
+      number="№ 06"
       title="More from the box"
       links={[RELATED.avifToJpg, RELATED.viewer, RELATED.jfifToJpg]}
     />

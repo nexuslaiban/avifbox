@@ -46,6 +46,7 @@ export const ja: SiteMessages = {
     converters: '変換ツール',
     guides: 'ガイド',
     site: 'サイトについて',
+    source: 'ソースコード（GitHub）',
     fine: 'Cookie、トラッキング、広告は一切ありません。HDR画像のAVIFデコードにはlibavifを使用しています（© Alliance for Open Media、jSquashコントリビューター）。',
   },
   label: { from: '変換元', to: '変換先', handling: '取扱い', onDevice: 'お使いの端末で' },

@@ -1,4 +1,5 @@
 import { SITE } from './site';
+import { SOURCES } from './sources';
 import type { Faq } from './types';
 
 const plain = (html: string): string => html.replace(/<[^>]+>/g, '');
@@ -15,6 +16,7 @@ export const ORGANIZATION: object = {
   '@context': 'https://schema.org',
   ...publisher,
   logo: `${SITE.url}/logo.png`,
+  sameAs: [SOURCES.sourceCode],
 };
 
 export function faqSchema(entries: Faq[]): object {
