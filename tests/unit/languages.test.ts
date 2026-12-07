@@ -68,6 +68,12 @@ describe('a link in the copy of a page', () => {
     expect(localHtml('en', html)).toBe(html);
   });
 
+  it('AC-89 takes the address from the href of the link, not from an attribute whose name ends in href', () => {
+    expect(localHtml('es', '<a href="/avif-to-jpg" data-href="/about">JPG</a>')).toBe(
+      '<a href="/es/avif-to-jpg" data-href="/about">JPG</a>',
+    );
+  });
+
   it('AC-89 is rewritten in every string of the copy, wherever it sits', () => {
     const copy = { title: 'Inicio', steps: [{ title: 'Uno', body: 'Ve a <a href="/">la portada</a>.' }], count: 3 };
     expect(localize('ja', copy)).toEqual({

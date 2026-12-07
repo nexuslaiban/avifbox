@@ -49,6 +49,9 @@ published in any store.
     which leaves a console error on every page: keep it disabled in the dashboard (Web Analytics →
     Manage RUM Settings). Local E2E cannot see what the edge injects; `pnpm verify:live` can, and
     every deploy ends with it.
+  - `public/_headers`: each path once, and under it only indented `Name: value` lines. The live check
+    stops at anything else, naming the line (a header without its colon, `! Name`, a path named a
+    second time), and `pnpm test` reads the file the same way, so it fails first.
   - `astro dev` / `astro preview` detach into the background when started by a coding agent. Use
     `--ignore-lock` for a foreground server (the Playwright config does); stop a detached one with
     `pnpm exec astro preview stop`.
@@ -57,7 +60,8 @@ published in any store.
   - The generated CSP blocks inline `style="…"` attributes. Use classes.
   - `prettier-plugin-astro` drops the space in `{expr} — text`; write a template literal instead.
   - `public/samples/*.png` are produced by the converter itself. After changing the engine run
-    `pnpm samples`, or AC-26 fails (it compares bytes).
+    `pnpm samples`, or AC-26 fails (it compares bytes). If `photo-optimized.png` then differs, the
+    quantizer's output has changed (AC-100 says so first): that needs a reason, not a new sample.
   - Tool page copy must stay within 900–1,300 words (AC-23 counts it, English pages only).
   - Languages: the English pages must not change when another language does (AC-96). Check with
     `node scripts/compare-english.ts <dist built before> dist`. That is why a page hands an island
@@ -102,6 +106,9 @@ published in any store.
     engine runs in the hidden (offscreen) document; do not move it.
   - Extension: `chrome` is typed by `extension/api.ts`, not `@types/chrome`, which would make it a
     global of the engine too. A new API call is added to that interface first.
+  - Extension: its build has no AVIF encoder. `extension/vite.config.ts` puts `no-avif-encode.ts` in
+    the place of `src/engine/avif.ts` by an alias on the import as written (`./avif`), so another
+    module imported as `./avif` would be swapped too. AC-109 holds the build to one decoder, no encoder.
   - Extension tests (`tests/extension/fixture.ts`) run against `dist-extension/`. Playwright only
     builds it when it starts its own server: with a preview server already on port 4322, run
     `pnpm build:extension` first or the tests see the old build.
