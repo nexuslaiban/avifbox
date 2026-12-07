@@ -16,6 +16,8 @@ export const TRANSLATED: readonly string[] = [
   '/',
   '/avif-to-png',
   '/avif-to-jpg',
+  '/avif-to-webp',
+  '/avif-to-gif',
   '/avif-to-apng',
   '/jfif-to-jpg',
   '/jfif-to-png',
@@ -25,8 +27,11 @@ export const TRANSLATED: readonly string[] = [
   '/png-to-avif',
   '/webp-to-avif',
   '/avif-viewer',
+  '/extension',
   '/what-is-avif',
   '/how-to-open-avif-file',
+  '/why-images-save-as-avif',
+  '/avif-vs-webp',
 ];
 
 /**

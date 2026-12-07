@@ -13,6 +13,8 @@ export const home: HomeCopy = {
   blurbs: {
     'avif-to-png': 'Lossless PNG with transparency. Animated AVIF frame by frame, HDR tone-mapped.',
     'avif-to-jpg': 'Small, universal JPG with a quality slider and a background colour for transparency.',
+    'avif-to-webp': 'Small web-ready WebP with full transparency kept and HDR tone-mapped.',
+    'avif-to-gif': 'Turn animated or still AVIF into a looping GIF that plays everywhere.',
     'avif-to-apng': 'An animated AVIF as one animated PNG: every frame, its timing and its transparency.',
     'jfif-to-jpg': 'A lossless rename: the .jfif you saved becomes a .jpg, byte for byte.',
     'jfif-to-png': 'JFIF to PNG for editing and for tools that only take PNG.',
@@ -62,6 +64,8 @@ export const home: HomeCopy = {
   keeps: {
     'avif-to-png': ['Lossless', 'Kept', 'Every frame, or one animated PNG'],
     'avif-to-jpg': ['Lossy, quality 1–100', 'Filled with a colour you choose', 'One JPG per frame'],
+    'avif-to-webp': ['Lossy, quality 1–100', 'Kept', 'One WebP per frame'],
+    'avif-to-gif': ['256-colour palette', '1-bit kept, or filled', 'One animated GIF'],
     'avif-to-apng': ['Lossless', 'Kept', 'One animated PNG'],
     'jfif-to-jpg': ['Identical: a rename', 'JPEG has none', 'JPEG has none'],
     'jfif-to-png': ['Lossless', 'JPEG has none', 'JPEG has none'],

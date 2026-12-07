@@ -14,6 +14,8 @@ export const home: HomeCopy = {
     'avif-to-png': 'PNG sin pérdida y con transparencia. AVIF animado fotograma a fotograma, y HDR con mapeo de tonos.',
     'avif-to-jpg':
       'JPG ligero que se abre en todas partes, con control deslizante de calidad y un color de fondo para la transparencia.',
+    'avif-to-webp': 'WebP ligero para la web con transparencia intacta y mapeo de tonos HDR.',
+    'avif-to-gif': 'Convierte AVIF animados o fijos en un GIF en bucle que se reproduce en todas partes.',
     'avif-to-apng':
       'Un AVIF animado convertido en un solo PNG animado: todos los fotogramas, con sus tiempos y su transparencia.',
     'jfif-to-jpg': 'Un cambio de nombre sin pérdida: el .jfif que guardaste pasa a ser un .jpg, idéntico byte a byte.',
@@ -64,6 +66,8 @@ export const home: HomeCopy = {
   keeps: {
     'avif-to-png': ['Sin pérdida', 'Se conserva', 'Cada fotograma, o un PNG animado'],
     'avif-to-jpg': ['Con pérdida, calidad 1–100', 'Se rellena con el color que elijas', 'Un JPG por fotograma'],
+    'avif-to-webp': ['Con pérdida, calidad 1–100', 'Se conserva', 'Un WebP por fotograma'],
+    'avif-to-gif': ['Paleta de 256 colores', '1 bit o rellena', 'Un GIF animado'],
     'avif-to-apng': ['Sin pérdida', 'Se conserva', 'Un PNG animado'],
     'jfif-to-jpg': ['Idéntica: solo cambia el nombre', 'JPEG no la tiene', 'JPEG no la tiene'],
     'jfif-to-png': ['Sin pérdida', 'JPEG no la tiene', 'JPEG no la tiene'],

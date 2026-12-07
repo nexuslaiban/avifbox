@@ -331,6 +331,9 @@ function Settings(props: {
 
   const isPng = options.target === 'png';
   const isAvif = options.target === 'avif';
+  const isWebp = options.target === 'webp';
+  const isGif = options.target === 'gif';
+  const srgbOnly = isAvif || isWebp || isGif;
   const keepChoice = options.target === 'jpg' && (props.props.offerKeepJpeg || hasJpegInput);
   const fill = options.background ?? '#ffffff';
 
@@ -423,6 +426,23 @@ function Settings(props: {
             </fieldset>
             {transparency}
           </>
+        ) : isWebp ? (
+          <>
+            <fieldset class="cv-choice">
+              <legend>{t.webpOutput}</legend>
+              {qualitySlider}
+              <small>{t.webpHint}</small>
+            </fieldset>
+            {transparency}
+          </>
+        ) : isGif ? (
+          <>
+            <fieldset class="cv-choice">
+              <legend>{t.gifOutput}</legend>
+              <small>{t.gifHint}</small>
+            </fieldset>
+            {transparency}
+          </>
         ) : (
           <>
             {keepChoice && (
@@ -475,7 +495,17 @@ function Settings(props: {
           ) : (
             <fieldset class="cv-choice">
               <legend>{t.animation}</legend>
-              <p class="cv-note">{isAvif ? t.avifStill : t.jpgStill}</p>
+              <p class="cv-note">
+                {isGif
+                  ? capabilities && !capabilities.frames
+                    ? t.noFrames
+                    : t.gifAnimated
+                  : isAvif
+                    ? t.avifStill
+                    : isWebp
+                      ? t.webpStill
+                      : t.jpgStill}
+              </p>
             </fieldset>
           )}
           <Choice
@@ -495,8 +525,18 @@ function Settings(props: {
               { value: 'display-p3', label: 'Display P3', hint: t.p3Hint },
             ]}
             onChange={(gamut) => onChange({ gamut })}
-            disabled={isAvif || (capabilities !== null && !capabilities.p3)}
-            note={isAvif ? t.avifSrgb : capabilities && !capabilities.p3 ? t.noP3 : undefined}
+            disabled={srgbOnly || (capabilities !== null && !capabilities.p3)}
+            note={
+              isAvif
+                ? t.avifSrgb
+                : isWebp
+                  ? t.webpSrgb
+                  : isGif
+                    ? t.gifSrgb
+                    : capabilities && !capabilities.p3
+                      ? t.noP3
+                      : undefined
+            }
           />
         </div>
       </details>

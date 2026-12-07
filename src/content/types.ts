@@ -32,7 +32,7 @@ export interface Related {
   href: string;
   label: string;
   note: string;
-  kind: 'Converter' | 'Guide' | 'Viewer';
+  kind: 'Converter' | 'Guide' | 'Viewer' | 'Extension';
 }
 
 export interface ToolPage {
@@ -190,13 +190,83 @@ export interface HowToOpenAvifCopy {
   faq: Faq[];
 }
 
+/** The words of the browser extension page (`/extension`). */
+export interface ExtensionCopy {
+  title: string;
+  description: string;
+  /** HTML; wrap the word to highlight in <em>. */
+  h1: string;
+  lede: string;
+  label: { kind: string; name: string; platform: string };
+  statusTitle: string;
+  /** HTML paragraphs */
+  statusBody: string[];
+  howToTitle: string;
+  steps: Step[];
+  installTitle: string;
+  installSteps: Step[];
+  permissionsTitle: string;
+  permissionsLabel: string;
+  permissionsCaption: string;
+  permissionsColumns: [string, string];
+  permissions: [string, string][];
+  sections: Section[];
+  faq: Faq[];
+  facts: [string, string][];
+  appName: string;
+}
+
+/** The words of the "Why images save as AVIF" troubleshooting guide. */
+export interface WhySaveAsAvifCopy {
+  title: string;
+  description: string;
+  /** HTML; wrap the word to highlight in <em>. */
+  h1: string;
+  headline: string;
+  lede: string;
+  converterNoscript: string;
+  appsTitle: string;
+  appsLabel: string;
+  appsCaption: string;
+  appsColumns: [string, string];
+  apps: [string, string, string][];
+  sections: Section[];
+  faq: Faq[];
+}
+
+/** The words of the "AVIF vs WebP" comparison guide. */
+export interface AvifVsWebpCopy {
+  title: string;
+  description: string;
+  /** HTML; wrap the word to highlight in <em>. */
+  h1: string;
+  headline: string;
+  lede: string;
+  shortAnswerTitle: string;
+  /** HTML paragraphs */
+  shortAnswer: string[];
+  tableTitle: string;
+  tableLabel: string;
+  tableCaption: string;
+  tableColumns: [string, string];
+  rows: [string, string, string][];
+  sections: Section[];
+  pictureTitle: string;
+  pictureIntro: string;
+  pictureNote: string;
+  faq: Faq[];
+}
+
 /** Everything a language says on the pages that have versions. */
 export interface PageCopy {
   home: HomeCopy;
   viewer: ViewerCopy;
+  extension: ExtensionCopy;
   guides: {
     whatIsAvif: WhatIsAvifCopy;
     howToOpenAvif: HowToOpenAvifCopy;
+    whySaveAsAvif: WhySaveAsAvifCopy;
+    avifVsWebp: AvifVsWebpCopy;
   };
   /** By slug. */
   tools: Record<string, ToolCopy>;

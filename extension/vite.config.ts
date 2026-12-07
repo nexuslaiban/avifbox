@@ -10,10 +10,13 @@ export default defineConfig({
   // An extension is served from chrome-extension://<id>/, so every address in it stays relative.
   base: './',
   resolve: {
-    // The extension only writes PNG and JPG: the engine's AVIF encoder (src/engine/avif.ts, 7 MB of
-    // WebAssembly) is left out of its build. An alias sees the import as written, `./avif`, whoever
-    // writes it; today that is src/engine/convert.ts alone. AC-109 holds the build to having no encoder.
-    alias: [{ find: /^\.\/avif$/, replacement: resolve(here, 'no-avif-encode.ts') }],
+    // The extension only writes PNG and JPG: the engine's AVIF and WebP WASM encoders stay out of its
+    // build. An alias sees the import as written (`./avif`, `./webp`), whoever writes it; today that is
+    // src/engine/convert.ts alone. AC-109 holds the build to having only the single AVIF decoder WASM.
+    alias: [
+      { find: /^\.\/avif$/, replacement: resolve(here, 'no-avif-encode.ts') },
+      { find: /^\.\/webp$/, replacement: resolve(here, 'no-webp-encode.ts') },
+    ],
   },
   build: {
     outDir: resolve(here, '../dist-extension'),

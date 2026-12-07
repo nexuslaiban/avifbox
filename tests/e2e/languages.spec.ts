@@ -25,7 +25,7 @@ const OTHERS = ['ja', 'es'] as const;
 type Other = (typeof OTHERS)[number];
 /** The pages that stay in English in this phase, and the names they are listed under. */
 const ENGLISH_ONLY: Record<string, string> = Object.fromEntries(NAV.about.map((link) => [link.href, link.label]));
-const GUIDES = new Set(['/what-is-avif', '/how-to-open-avif-file']);
+const GUIDES = new Set(['/what-is-avif', '/how-to-open-avif-file', '/why-images-save-as-avif', '/avif-vs-webp']);
 const LANGUAGE_WORD: Record<Lang, string> = { en: 'Language', ja: '言語', es: 'Idioma' };
 
 const absolute = (path: string) => (path === '/' ? `${ORIGIN}/` : `${ORIGIN}${path}`);
@@ -102,8 +102,12 @@ const NAMES = [
   'JPG',
   'JFIF',
   'WebP',
+  'GIF',
+  'GIF89a',
+  'GIF (GIF89a)',
   'APNG',
   'HDR',
+  'HDR (PQ / HLG)',
   'Truecolor',
   'PNG · Truecolor',
   'sRGB',
@@ -112,12 +116,24 @@ const NAMES = [
   'jSquash',
   'image/jpeg',
   'image/avif',
+  'image/webp',
   'Linux',
+  'iOS 16',
   'Photoshop',
+  'Photoshop 26.8',
+  'Chrome',
+  'Chrome MV3',
+  'Manifest V3',
+  'GitHub',
+  'GitHub Releases',
+  'Microsoft Word / PowerPoint',
   'Android 12',
   'AV1 Image File Format',
   'Alliance for Open Media',
   'AV1 Video Extension',
+  'ImageDecoder',
+  'Content-Security-Policy',
+  'Core Web Vitals',
   'Ctrl',
   'V',
   'English',
@@ -128,8 +144,8 @@ const SAME: Record<Other, Set<string>> = {
   ja: new Set(NAMES),
   es: new Set([...NAMES, 'Error', 'JPEG File Interchange Format', 'JFIF / JPEG']),
 };
-/** A block made of file extensions only, such as the shipping label's ".AVIF → .PNG". */
-const EXTENSIONS = /^(?:(?:\.[A-Za-z]+|APNG|→)\s?)+$/;
+/** A block made of file extensions only, such as the shipping label's ".AVIF → .PNG" or ".AVIF / .WEBP". */
+const EXTENSIONS = /^(?:(?:\.[A-Za-z]+|APNG|→|\/)\s?)+$/;
 
 const words = (text: string) => text.split(' ').filter((word) => /[\p{L}\p{N}]/u.test(word));
 
@@ -162,6 +178,7 @@ function latinRuns(translated: Block[]): string[] {
     /\p{Script=Latin}/u.test(word) && !/[\p{Script=Han}\p{Script=Hiragana}\p{Script=Katakana}　-ヿ＀-￯]/u.test(word);
   const runs: string[] = [];
   for (const block of translated) {
+    if (block.code) continue;
     let run: string[] = [];
     for (const word of [...words(block.text), '']) {
       if (latin(word)) run.push(word);
@@ -349,6 +366,7 @@ test.describe('versions of a page', () => {
 
 test.describe('the language menu', () => {
   test('AC-93 is in every header, closed, names the page’s language and leads to each version', async ({ page }) => {
+    test.slow();
     const pages = [
       ...TRANSLATED.flatMap((path) => LANGUAGES.map(({ code }) => localPath(code, path))),
       ...Object.keys(ENGLISH_ONLY),
@@ -567,18 +585,29 @@ test.describe('pages in another language on a phone and to assistive technology'
     '/es',
     '/ja/avif-to-png',
     '/es/avif-to-png',
+    '/ja/avif-to-webp',
+    '/es/avif-to-webp',
+    '/ja/avif-to-gif',
+    '/es/avif-to-gif',
     '/ja/avif-viewer',
     '/es/avif-viewer',
+    '/ja/extension',
+    '/es/extension',
     '/ja/what-is-avif',
     '/es/what-is-avif',
     '/ja/how-to-open-avif-file',
     '/es/how-to-open-avif-file',
+    '/ja/why-images-save-as-avif',
+    '/es/why-images-save-as-avif',
+    '/ja/avif-vs-webp',
+    '/es/avif-vs-webp',
   ];
 
   /** Opens `path` and, with `withResult`, puts a result on screen: a converted file, or an animation in the viewer. */
   async function show(page: Page, path: string, withResult: boolean): Promise<void> {
     await page.goto(path);
-    if (!withResult || path.endsWith('/what-is-avif')) return;
+    if (!withResult || path.endsWith('/what-is-avif') || path.endsWith('/avif-vs-webp') || path.endsWith('/extension'))
+      return;
     if (path.endsWith('/avif-viewer') || path.endsWith('/how-to-open-avif-file')) {
       await addFiles(page, ANIMATED);
       await expect(page.locator('.vw-frames ul button')).toHaveCount(24, { timeout: 30_000 });
@@ -591,6 +620,7 @@ test.describe('pages in another language on a phone and to assistive technology'
   for (const scheme of ['light', 'dark'] as const) {
     test(`AC-94 have no serious axe violation (${scheme})`, async ({ page, browserName }) => {
       test.skip(browserName === 'webkit', AXE_IN_WEBKIT);
+      test.slow();
       await page.emulateMedia({ colorScheme: scheme, reducedMotion: 'reduce' });
       const found: string[] = [];
       for (const path of TOOL_PAGES) {
@@ -648,7 +678,18 @@ test.describe('pages in another language on a phone and to assistive technology'
   test('AC-97 Japanese headings leave room between their lines and break them between phrases', async ({ page }) => {
     await page.setViewportSize({ width: 1280, height: 900 });
     const found: string[] = [];
-    for (const path of ['/ja', '/ja/avif-to-png', '/ja/avif-viewer', '/ja/what-is-avif', '/ja/how-to-open-avif-file']) {
+    for (const path of [
+      '/ja',
+      '/ja/avif-to-png',
+      '/ja/avif-to-webp',
+      '/ja/avif-to-gif',
+      '/ja/avif-viewer',
+      '/ja/extension',
+      '/ja/what-is-avif',
+      '/ja/how-to-open-avif-file',
+      '/ja/why-images-save-as-avif',
+      '/ja/avif-vs-webp',
+    ]) {
       await page.goto(path);
       const wrong = await page.evaluate(() => {
         const phrases = CSS.supports('word-break', 'auto-phrase');

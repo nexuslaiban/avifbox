@@ -3,8 +3,18 @@
  * language, so they are chosen where the failure is shown (`src/i18n/failure.ts`), not here.
  */
 export type Failure =
-  | { code: 'unsupported' | 'undecodable' | 'memory' | 'crashed' | 'notLoaded' | 'encoderNotLoaded'; values?: never }
-  | { code: 'avifNotEncoded' | 'jpgTooLarge'; values: { width: number; height: number } };
+  | {
+      code:
+        | 'unsupported'
+        | 'undecodable'
+        | 'memory'
+        | 'crashed'
+        | 'notLoaded'
+        | 'encoderNotLoaded'
+        | 'webpEncoderNotLoaded';
+      values?: never;
+    }
+  | { code: 'avifNotEncoded' | 'webpNotEncoded' | 'jpgTooLarge'; values: { width: number; height: number } };
 
 /** An error that names a failure the person converting the file is told about. */
 export class ConvertError extends Error {

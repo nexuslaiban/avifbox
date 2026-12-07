@@ -1037,6 +1037,23 @@ noscript .note {
   border-left-color: var(--accent);
 }
 
+.code-sample {
+  border: 2px solid var(--ink);
+  background: var(--card);
+  box-shadow: var(--shadow);
+  padding: 1rem 1.25rem;
+  margin: 1rem 0;
+  max-width: var(--measure);
+  overflow-x: auto;
+  font: 0.88rem/1.6 var(--font-mono);
+}
+
+.code-sample code {
+  background: transparent;
+  padding: 0;
+  border: 0;
+}
+
 /* page-load reveal */
 
 @media (prefers-reduced-motion: no-preference) {

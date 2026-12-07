@@ -29,6 +29,9 @@ importers:
       '@jsquash/avif':
         specifier: ^2.1.1
         version: 2.1.1
+      '@jsquash/webp':
+        specifier: ^1.5.0
+        version: 1.5.0
       astro:
         specifier: ^7.4.10
         version: 7.4.10(@types/node@26.6.6)(esbuild@0.28.2)(yaml@2.9.1)
@@ -820,6 +823,9 @@ packages:
 
   '@jsquash/avif@2.1.1':
     resolution: {integrity: sha512-LMRxd0fMgfCLtobDh0/sFYJMMiRJTNYSEEWvRDKXlAeZ08t3gI5V+1thIT0XjXJ+SVG7Zug9B0XPyx0Ti5VRNA==}
+
+  '@jsquash/webp@1.5.0':
+    resolution: {integrity: sha512-KggLoj2MnRSfIqTeKe1EmbljTX2vuV7mh79k89PCL1pyqiDULcPM1L47twxXt0hkb68F70bXiL31MxsuoZtKFw==}
 
   '@napi-rs/wasm-runtime@1.2.4':
     resolution: {integrity: sha512-AJxoUD2/15ESHbvpcyjU274nsAPLuOtPHCk0vKJM5pj//Fg/B1FXNWjPnXTT9PymCYYiHo4zPj0ZomXBKhoy7g==}
@@ -3050,6 +3056,10 @@ snapshots:
       '@jridgewell/sourcemap-codec': 1.6.0
 
   '@jsquash/avif@2.1.1':
+    dependencies:
+      wasm-feature-detect: 1.10.0
+
+  '@jsquash/webp@1.5.0':
     dependencies:
       wasm-feature-detect: 1.10.0
 

@@ -66,12 +66,13 @@ const byFormat = formats.map((group) => ({
   links: NAV.converters.filter((converter) => converter.group === group).map((converter) => link(converter.href)),
 }));
 const viewer = link(NAV.viewer.href);
+const extension = link(NAV.extension.href);
 const guides = NAV.guides.map((guide) => link(guide.href));
 const sourceLink: PageLink = { href: SOURCES.sourceCode, label: t.footer.source };
 const footerGroups = [
   [t.footer.converters, NAV.converters.map((converter) => link(converter.href))],
   [t.footer.guides, [...guides, viewer]],
-  [t.footer.site, [...NAV.about.map((page) => link(page.href)), sourceLink]],
+  [t.footer.site, [extension, ...NAV.about.map((page) => link(page.href)), sourceLink]],
 ] as const;
 ---
 

@@ -38,7 +38,8 @@ test('AC-109 the build holds the AVIF decoder and no AVIF encoder', () => {
   const names = files.map((entry) => entry.name);
   expect(names.filter((name) => /^avif_dec.*\.wasm$/.test(name))).toHaveLength(1);
   expect(names.filter((name) => name.includes('avif_enc'))).toEqual([]);
-  // The encoder is 7 MB of WebAssembly; the whole build without it is 1.2 MB.
+  expect(names.filter((name) => name.includes('webp_enc'))).toEqual([]);
+  // The encoders are megabytes of WebAssembly; the whole build without them is ~1.2 MB.
   const bytes = files.reduce((sum, entry) => sum + statSync(join(entry.parentPath, entry.name)).size, 0);
   expect(bytes).toBeLessThan(2_000_000);
 });

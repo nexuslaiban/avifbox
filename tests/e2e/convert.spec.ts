@@ -480,6 +480,87 @@ test.describe('to AVIF', () => {
   });
 });
 
+test.describe('AVIF to WebP and AVIF to GIF', () => {
+  test('AC-119 /avif-to-webp encodes valid WebP keeping transparency and responding to quality', async ({ page }) => {
+    await page.goto('/avif-to-webp');
+    await expect(page.getByRole('slider', { name: 'Quality' })).toHaveValue('85');
+    await addFiles(page, 'alpha.avif');
+    await settled(page, 1);
+    const webp = await downloadNamed(page, 'alpha.webp');
+    expect(webp.subarray(0, 4).toString('ascii')).toBe('RIFF');
+    expect(webp.subarray(8, 12).toString('ascii')).toBe('WEBP');
+
+    // Decode the produced WebP in the browser and verify dimensions and alpha channel survived.
+    const check = await page.evaluate(
+      async (bytes) => {
+        const bitmap = await createImageBitmap(new Blob([new Uint8Array(bytes)], { type: 'image/webp' }));
+        const c = new OffscreenCanvas(bitmap.width, bitmap.height);
+        const ctx = c.getContext('2d')!;
+        ctx.drawImage(bitmap, 0, 0);
+        const red = [...ctx.getImageData(5, 5, 1, 1).data];
+        const clear = [...ctx.getImageData(40, 40, 1, 1).data];
+        bitmap.close();
+        return { width: c.width, height: c.height, red, clear };
+      },
+      [...webp],
+    );
+    expect([check.width, check.height]).toEqual([64, 48]);
+    expect(check.red[0]).toBeGreaterThan(200);
+    expect(check.red[3]).toBe(255);
+    expect(check.clear[3]).toBeLessThan(15);
+
+    await setRange(page.getByRole('slider', { name: 'Quality' }), 20);
+    await settled(page, 1);
+    const smaller = await downloadNamed(page, 'alpha.webp');
+    expect(smaller.subarray(8, 12).toString('ascii')).toBe('WEBP');
+  });
+
+  test('AC-120 /avif-to-gif encodes still and animated AVIF into browser-decodable GIF89a', async ({ page }) => {
+    await page.goto('/avif-to-gif');
+    await addFiles(page, 'still.avif');
+    await settled(page, 1);
+    const stillGif = await downloadNamed(page, 'still.gif');
+    expect(stillGif.subarray(0, 6).toString('ascii')).toBe('GIF89a');
+    expect(stillGif[stillGif.length - 1]).toBe(0x3b);
+    const stillSize = await page.evaluate(
+      async (bytes) => {
+        const bitmap = await createImageBitmap(new Blob([new Uint8Array(bytes)], { type: 'image/gif' }));
+        const size = [bitmap.width, bitmap.height];
+        bitmap.close();
+        return size;
+      },
+      [...stillGif],
+    );
+    expect(stillSize).toEqual([64, 48]);
+
+    await page.getByRole('button', { name: 'Clear all' }).click();
+    await addFiles(page, 'anim.avif');
+    await settled(page, 1);
+    const animGif = await downloadNamed(page, 'anim.gif');
+    expect(animGif.subarray(0, 6).toString('ascii')).toBe('GIF89a');
+    expect(animGif.toString('latin1')).toContain('NETSCAPE2.0');
+
+    // Decode every frame of the animated GIF back through ImageDecoder in the real browser.
+    const frames = await page.evaluate(
+      async (bytes) => {
+        const dec = new ImageDecoder({ data: new Uint8Array(bytes), type: 'image/gif' });
+        await dec.tracks.ready;
+        await dec.completed;
+        const count = dec.tracks.selectedTrack?.frameCount ?? 0;
+        const f0 = (await dec.decode({ frameIndex: 0 })).image;
+        const f4 = (await dec.decode({ frameIndex: count - 1 })).image;
+        const info = { count, w: f0.displayWidth, h: f0.displayHeight, wLast: f4.displayWidth };
+        f0.close();
+        f4.close();
+        dec.close();
+        return info;
+      },
+      [...animGif],
+    );
+    expect(frames).toEqual({ count: 5, w: 64, h: 48, wLast: 64 });
+  });
+});
+
 test.describe('a converted file on a phone', () => {
   const PATHS = ['/avif-to-png', '/ja/avif-to-png', '/es/avif-to-png'];
   type Box = { x: number; y: number; width: number; height: number };

@@ -7,7 +7,7 @@
 - **Client-side only**: Uses browser-native decoders (`createImageBitmap`, `ImageDecoder`) plus lazy-loaded WebAssembly (`libavif` via `jSquash`) for AVIF encoding, HDR decoding and fallback decoding.
 - **Batch processing**: Up to 50 files per batch, 50 MB per file, downloadable as a single ZIP, with no daily quota or watermark.
 - **HDR & wide colour**: Tone-maps 10-bit and 12-bit HDR AVIF (PQ and HLG) to 8-bit SDR (Keep brightness or Keep colour) and optionally embeds Display P3 ICC profiles.
-- **Animated AVIF & WebP**: Extracts every frame individually with thumbnail selection or exports a single lossless animated PNG (APNG).
+- **Animated AVIF & WebP**: Extracts every frame individually with thumbnail selection, or exports a single animated PNG (APNG) or animated GIF (GIF89a).
 - **Lossless JFIF rename**: Converts `.jfif` to `.jpg` byte-for-byte without re-encoding by default.
 - **Languages**: Available in English (`/`), Japanese (`/ja`) and Spanish (`/es`).
 
@@ -16,6 +16,8 @@
 - [AVIF Converter (Home)](https://avifbox.com/): Convert AVIF, JFIF, WebP, JPG and PNG to PNG, JPG or AVIF in your browser.
 - [AVIF to PNG](https://avifbox.com/avif-to-png): Lossless Truecolor or 256-colour Optimized PNG with alpha transparency, frame extraction, APNG and HDR tone-mapping.
 - [AVIF to JPG](https://avifbox.com/avif-to-jpg): Universal JPEG output with quality slider (1–100), background matte for transparency and HDR tone-mapping.
+- [AVIF to WebP](https://avifbox.com/avif-to-webp): Lightweight WebP output preserving alpha transparency, quality slider (1–100) and HDR tone-mapping.
+- [AVIF to GIF](https://avifbox.com/avif-to-gif): Pure client-side GIF89a conversion turning animated or still AVIF into a looping GIF with frame timing preserved.
 - [AVIF to APNG](https://avifbox.com/avif-to-apng): Convert animated AVIF into a single lossless animated PNG preserving frame delays and transparency.
 - [JFIF to JPG](https://avifbox.com/jfif-to-jpg): Lossless byte-for-byte rename from `.jfif` to `.jpg`, with optional re-encoding.
 - [JFIF to PNG](https://avifbox.com/jfif-to-png): Convert `.jfif` images to Truecolor or Optimized PNG.
@@ -28,16 +30,19 @@
 - [PNG to AVIF](https://avifbox.com/png-to-avif): Encode PNG graphics and photos to AVIF while preserving alpha transparency.
 - [WebP to AVIF](https://avifbox.com/webp-to-avif): Convert WebP images to smaller AVIF files in the browser.
 
-## Viewer & Guides
+## Viewer, Extension & Guides
 
 - [AVIF Viewer](https://avifbox.com/avif-viewer): Inspect AVIF dimensions, file size, bit depth (8/10/12-bit), HDR transfer/primaries, and step through animation frames; save as PNG or JPG.
+- [Chrome Extension](https://avifbox.com/extension): Right-click any AVIF, WebP or JFIF image on a webpage and save it locally as PNG or JPG (Manifest V3, no content scripts, zero uploads).
 - [How to Open an AVIF File](https://avifbox.com/how-to-open-avif-file): Step-by-step instructions for Windows 10/11, macOS, iPhone/iPad, Android, Linux, Photoshop (26.8+), GIMP and web browsers, with an embedded viewer.
+- [Why Images Save as AVIF](https://avifbox.com/why-images-save-as-avif): Why Chrome saves `.avif` files from `.jpg` links (HTTP Accept negotiation), app compatibility fixes and an embedded AVIF to JPG converter.
+- [AVIF vs WebP](https://avifbox.com/avif-vs-webp): Technical comparison of AVIF and WebP across size, quality, HDR, lossless mode, browser support and `<picture>` delivery.
 - [What Is AVIF?](https://avifbox.com/what-is-avif): Technical overview of the AV1 Image File Format, browser/OS support and comparison with JPG, PNG and WebP.
 
 ## International Editions
 
-- [AVIFBox 日本語 (Japanese)](https://avifbox.com/ja): Japanese converters, viewer and guides (`/ja/what-is-avif`, `/ja/how-to-open-avif-file`).
-- [AVIFBox Español (Spanish)](https://avifbox.com/es): Spanish converters, viewer and guides (`/es/what-is-avif`, `/es/how-to-open-avif-file`).
+- [AVIFBox 日本語 (Japanese)](https://avifbox.com/ja): Japanese converters, viewer, extension page and guides (`/ja/what-is-avif`, `/ja/how-to-open-avif-file`, `/ja/why-images-save-as-avif`, `/ja/avif-vs-webp`).
+- [AVIFBox Español (Spanish)](https://avifbox.com/es): Spanish converters, viewer, extension page and guides (`/es/what-is-avif`, `/es/how-to-open-avif-file`, `/es/why-images-save-as-avif`, `/es/avif-vs-webp`).
 
 ## Project & Policies
 

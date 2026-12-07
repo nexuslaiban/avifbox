@@ -21,6 +21,12 @@ export const SOURCES = {
   /** ITU-T T.871, the JPEG File Interchange Format as a standard. */
   jfif: 'https://www.itu.int/rec/T-REC-T.871',
   webp: 'https://developers.google.com/speed/webp',
+  /** WebP browser support across Chrome, Firefox, Safari and Edge. */
+  caniuseWebp: 'https://caniuse.com/webp',
+  /** The GIF89a specification (CompuServe, 1990). */
+  gif89a: 'https://www.w3.org/Graphics/GIF/spec-gif89a.txt',
+  /** HTTP Accept header reference explaining content negotiation (e.g. Accept: image/avif). */
+  httpAccept: 'https://developer.mozilla.org/en-US/docs/Web/HTTP/Reference/Headers/Accept',
   /** The API that gives a page the frames of an animation; its table shows Safari without it. */
   imageDecoder: 'https://developer.mozilla.org/en-US/docs/Web/API/ImageDecoder',
   /** The PNG specification (editor's draft): APNG extends the static format; software without it shows the static image. */
@@ -34,6 +40,8 @@ export const SOURCES = {
   cloudflareNel: 'https://developers.cloudflare.com/network-error-logging/',
   /** The repository this site is built from: public since 2026-11-16, AGPL-3.0-only. */
   sourceCode: 'https://github.com/nexuslaiban/avifbox',
+  /** GitHub Releases hosting the built browser extension zip archives. */
+  extensionReleases: 'https://github.com/nexuslaiban/avifbox/releases',
 } as const;
 
 export type Source = keyof typeof SOURCES;

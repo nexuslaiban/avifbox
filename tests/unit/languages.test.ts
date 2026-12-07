@@ -12,9 +12,18 @@ describe('the languages of the site', () => {
     ]);
   });
 
-  it('AC-83 have versions of the home page, the tool pages, the viewer and the guides, and of nothing else', () => {
+  it('AC-83 have versions of the home page, the tool pages, the viewer, the extension page and the guides', () => {
     expect([...TRANSLATED].sort()).toEqual(
-      ['/', ...tools.map((tool) => `/${tool.slug}`), '/avif-viewer', '/what-is-avif', '/how-to-open-avif-file'].sort(),
+      [
+        '/',
+        ...tools.map((tool) => `/${tool.slug}`),
+        '/avif-viewer',
+        '/extension',
+        '/what-is-avif',
+        '/how-to-open-avif-file',
+        '/why-images-save-as-avif',
+        '/avif-vs-webp',
+      ].sort(),
     );
   });
 });

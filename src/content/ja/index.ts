@@ -1,9 +1,14 @@
 import type { PageCopy } from '../types';
+import { extension } from './extension';
+import { avifVsWebp } from './guides/avif-vs-webp';
 import { howToOpenAvif } from './guides/how-to-open-avif-file';
 import { whatIsAvif } from './guides/what-is-avif';
+import { whySaveAsAvif } from './guides/why-images-save-as-avif';
 import { home } from './home';
 import { avifToPng } from './tools/avif-to-png';
 import { avifToJpg } from './tools/avif-to-jpg';
+import { avifToWebp } from './tools/avif-to-webp';
+import { avifToGif } from './tools/avif-to-gif';
 import { avifToApng } from './tools/avif-to-apng';
 import { jfifToJpg } from './tools/jfif-to-jpg';
 import { jfifToPng } from './tools/jfif-to-png';
@@ -18,10 +23,13 @@ import { viewer } from './viewer';
 export const ja: PageCopy = {
   home,
   viewer,
-  guides: { whatIsAvif, howToOpenAvif },
+  extension,
+  guides: { whatIsAvif, howToOpenAvif, whySaveAsAvif, avifVsWebp },
   tools: {
     'avif-to-png': avifToPng,
     'avif-to-jpg': avifToJpg,
+    'avif-to-webp': avifToWebp,
+    'avif-to-gif': avifToGif,
     'avif-to-apng': avifToApng,
     'jfif-to-jpg': jfifToJpg,
     'jfif-to-png': jfifToPng,

@@ -6,6 +6,8 @@
 export const GUIDE_DATES: Record<string, { published: string; updated: string }> = {
   '/what-is-avif': { published: '2026-11-11', updated: '2026-12-07' },
   '/how-to-open-avif-file': { published: '2026-11-11', updated: '2026-12-07' },
+  '/why-images-save-as-avif': { published: '2026-12-07', updated: '2026-12-07' },
+  '/avif-vs-webp': { published: '2026-12-07', updated: '2026-12-07' },
 };
 
 /** The day `/privacy` last changed. */
@@ -19,6 +21,8 @@ export const PAGE_DATES: Record<string, string> = {
   '/': '2026-12-07',
   '/avif-to-png': '2026-12-07',
   '/avif-to-jpg': '2026-12-07',
+  '/avif-to-webp': '2026-12-07',
+  '/avif-to-gif': '2026-12-07',
   '/avif-to-apng': '2026-11-24',
   '/jfif-to-jpg': '2026-12-07',
   '/jfif-to-png': '2026-11-24',
@@ -28,8 +32,11 @@ export const PAGE_DATES: Record<string, string> = {
   '/png-to-avif': '2026-11-24',
   '/webp-to-avif': '2026-11-24',
   '/avif-viewer': '2026-12-07',
+  '/extension': '2026-12-07',
   '/what-is-avif': GUIDE_DATES['/what-is-avif'].updated,
   '/how-to-open-avif-file': GUIDE_DATES['/how-to-open-avif-file'].updated,
+  '/why-images-save-as-avif': GUIDE_DATES['/why-images-save-as-avif'].updated,
+  '/avif-vs-webp': GUIDE_DATES['/avif-vs-webp'].updated,
   '/about': '2026-12-07',
   '/privacy': PRIVACY_UPDATED,
 };

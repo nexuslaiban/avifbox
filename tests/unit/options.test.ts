@@ -14,5 +14,8 @@ it('the settings a page starts with belong to the engine, and the store still ex
     keepJpeg: true,
   });
   expect(defaultOptions('png', 'apng').animation).toBe('apng');
+  expect(defaultOptions('avif').quality).toBe(60);
+  expect(defaultOptions('webp').quality).toBe(85);
+  expect(defaultOptions('gif').target).toBe('gif');
   expect(fromStore).toBe(defaultOptions);
 });

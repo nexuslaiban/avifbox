@@ -15,7 +15,10 @@ export const es: UiMessages = {
       'No se pudo cargar el convertidor. Comprueba tu conexión, vuelve a cargar la página e inténtalo de nuevo.',
     encoderNotLoaded:
       'No se pudo cargar el codificador AVIF. Comprueba tu conexión, vuelve a cargar la página e inténtalo de nuevo.',
+    webpEncoderNotLoaded:
+      'No se pudo cargar el codificador WebP. Comprueba tu conexión, vuelve a cargar la página e inténtalo de nuevo.',
     avifNotEncoded: 'No se pudo codificar como AVIF esta imagen de {width}×{height}.',
+    webpNotEncoded: 'No se pudo codificar como WebP esta imagen de {width}×{height}.',
     jpgTooLarge: 'Este navegador no puede crear un JPG de {width}×{height} píxeles. La salida PNG no tiene ese límite.',
   },
   size: {
@@ -83,6 +86,11 @@ export const es: UiMessages = {
     avifOutput: 'Salida AVIF',
     avifHint:
       'La escala de AVIF no es la de JPG: 60 va bien para la mayoría de las fotos. El primer archivo carga el codificador (3,5 MB) una sola vez.',
+    webpOutput: 'Salida WebP',
+    webpHint: '85 va bien para la mayoría de fotos y gráficos web, y conserva la transparencia salvo que la rellenes.',
+    gifOutput: 'Salida GIF',
+    gifHint:
+      'Hasta 256 colores por fotograma (GIF89a). Un AVIF animado sale como un solo GIF animado; una imagen fija, como un GIF de un fotograma.',
     jpegInput: 'Entrada JPG y JFIF',
     keep: 'Conservar el original',
     keepHint: 'Sin pérdida: los mismos datos de imagen, guardados como .jpg.',
@@ -100,6 +108,9 @@ export const es: UiMessages = {
     noFrames: 'Este navegador no puede recorrer los fotogramas de una animación, así que solo se convierte el primero.',
     avifStill:
       'Aquí la salida AVIF es una imagen fija: cada fotograma pasa a ser un archivo independiente, y tú eliges los que quieres conservar.',
+    webpStill:
+      'Aquí la salida WebP es una imagen fija: cada fotograma pasa a ser un archivo independiente, y tú eliges los que quieres conservar.',
+    gifAnimated: 'Las imágenes animadas se exportan como un solo GIF animado con sus tiempos y repeticiones.',
     jpgStill:
       'Un JPG no puede moverse: cada fotograma pasa a ser un archivo independiente, y tú eliges los que quieres conservar.',
     tone: 'Mapeo de tonos HDR',
@@ -111,6 +122,8 @@ export const es: UiMessages = {
     srgbHint: 'Se ve bien en todas partes.',
     p3Hint: 'Conserva el color de gama amplia; el perfil va incrustado.',
     avifSrgb: 'La salida AVIF se escribe en sRGB.',
+    webpSrgb: 'La salida WebP se escribe en sRGB.',
+    gifSrgb: 'La salida GIF usa una paleta sRGB de 256 colores.',
     noP3: 'Este navegador no puede leer imágenes en Display P3, así que la salida es sRGB.',
   },
   badges: {

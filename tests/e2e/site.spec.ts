@@ -29,6 +29,8 @@ const ORIGIN = 'https://avifbox.com';
 const TOOLS = [
   '/avif-to-png',
   '/avif-to-jpg',
+  '/avif-to-webp',
+  '/avif-to-gif',
   '/avif-to-apng',
   '/jfif-to-jpg',
   '/jfif-to-png',
@@ -39,9 +41,10 @@ const TOOLS = [
   '/webp-to-avif',
 ];
 const VIEWER = '/avif-viewer';
-const GUIDES = ['/what-is-avif', '/how-to-open-avif-file'];
+const EXTENSION = '/extension';
+const GUIDES = ['/what-is-avif', '/how-to-open-avif-file', '/why-images-save-as-avif', '/avif-vs-webp'];
 const INFO = ['/about', '/privacy'];
-const PAGES = ['/', ...TOOLS, VIEWER, ...GUIDES, ...INFO];
+const PAGES = ['/', ...TOOLS, VIEWER, EXTENSION, ...GUIDES, ...INFO];
 /** The Japanese and Spanish versions of the pages that have them (AC-84). */
 const VERSIONS = (['ja', 'es'] as const).flatMap((lang) => TRANSLATED.map((path) => localPath(lang, path)));
 /** Every page of the site: the English ones and their versions. */
@@ -85,8 +88,10 @@ async function externalLinks(page: Page): Promise<string[]> {
 }
 
 test.describe('site structure', () => {
-  test('AC-21 AC-84 every route is built, listed in the sitemap, and robots.txt points at it', async ({ request }) => {
-    expect(ALL).toHaveLength(44);
+  test('AC-21 AC-84 AC-123 every route is built, listed in the sitemap, and robots.txt points at it', async ({
+    request,
+  }) => {
+    expect(ALL).toHaveLength(59);
     for (const path of ALL) expect((await request.get(path)).status(), path).toBe(200);
     expect(existsSync(join(ROOT, 'dist', '404.html'))).toBe(true);
     expect((await request.get('/no-such-page')).status()).toBe(404);
@@ -193,8 +198,8 @@ test.describe('site structure', () => {
 
     const words = await bodyWords(page);
     expect(words, 'home page body copy').toBeGreaterThanOrEqual(500);
-    // Every converter has a card and a table row here; ten converters need more room than seven.
-    expect(words, 'home page body copy').toBeLessThanOrEqual(1000);
+    // Twelve converters each have a card and a table row here.
+    expect(words, 'home page body copy').toBeLessThanOrEqual(1100);
   });
 
   test('AC-38 the viewer page carries free-application and FAQ data, 500–900 words, and links onward', async ({
@@ -240,7 +245,15 @@ test.describe('site structure', () => {
   test('AC-44 the pages about AVIF link to the viewer from their body: the home page in a card, the others in a sentence', async ({
     page,
   }) => {
-    for (const path of ['/', '/avif-to-png', '/avif-to-jpg', '/avif-to-apng', ...GUIDES]) {
+    for (const path of [
+      '/',
+      '/avif-to-png',
+      '/avif-to-jpg',
+      '/avif-to-webp',
+      '/avif-to-gif',
+      '/avif-to-apng',
+      ...GUIDES,
+    ]) {
       await page.goto(path);
       // One entry per link to the viewer outside the tool: whether it sits in a paragraph.
       const inParagraph = await page.evaluate(
@@ -262,6 +275,8 @@ test.describe('site structure', () => {
     const required: Record<string, string[]> = {
       '/avif-to-png': ['/avif-to-jpg', '/what-is-avif'],
       '/avif-to-jpg': ['/avif-to-png', '/how-to-open-avif-file'],
+      '/avif-to-webp': ['/avif-vs-webp', '/webp-to-avif', '/avif-to-png'],
+      '/avif-to-gif': ['/avif-to-apng', '/avif-to-png', '/avif-viewer'],
       '/jfif-to-png': ['/jfif-to-jpg'],
       '/jfif-to-jpg': ['/jfif-to-png'],
       '/webp-to-png': ['/avif-to-png', '/webp-to-jpg'],
@@ -271,8 +286,11 @@ test.describe('site structure', () => {
       '/webp-to-avif': ['/jpg-to-avif', '/png-to-avif'],
       '/avif-to-apng': ['/avif-to-png'],
       '/avif-viewer': ['/avif-to-png', '/avif-to-jpg', '/how-to-open-avif-file'],
+      '/extension': ['/privacy', '/why-images-save-as-avif', '/avif-to-jpg'],
       '/what-is-avif': ['/avif-to-png', '/avif-to-jpg'],
       '/how-to-open-avif-file': ['/avif-to-png', '/avif-to-jpg'],
+      '/why-images-save-as-avif': ['/extension', '/avif-to-jpg', '/avif-to-png'],
+      '/avif-vs-webp': ['/avif-to-webp', '/webp-to-avif', '/avif-viewer'],
       '/': TOOLS,
       '/about': ['/privacy'],
       '/privacy': ['/about'],
@@ -370,6 +388,34 @@ test.describe('site structure', () => {
       const target = new URL(url).pathname;
       expect((await request.get(target)).status(), url).toBe(200);
     }
+  });
+
+  test('AC-121 /extension documents install status, permissions and structured data across languages', async ({
+    page,
+  }) => {
+    await page.goto(EXTENSION);
+    const data = await jsonLd(page);
+    expectFreeApp(data, `${ORIGIN}${EXTENSION}`);
+    await expectFaqData(page, data, 5);
+    await expect(page.locator('#permissions tbody tr')).toHaveCount(6);
+    expect(await externalLinks(page)).toContain(SOURCES.extensionReleases);
+    await expect(page.locator('main a[href="/privacy#extension"]').first()).toBeVisible();
+    await expect(page.locator(`footer a[href="${EXTENSION}"]:not(.footer-langs a)`)).toHaveCount(1);
+  });
+
+  test('AC-122 /why-images-save-as-avif embeds a working AVIF to JPG converter and /avif-vs-webp includes a picture example', async ({
+    page,
+  }) => {
+    await page.goto('/why-images-save-as-avif');
+    await addFiles(page, 'still.avif');
+    await settled(page, 1);
+    const jpg = await downloadNamed(page, 'still.jpg');
+    expect([...jpg.subarray(0, 3)]).toEqual([0xff, 0xd8, 0xff]);
+
+    await page.goto('/avif-vs-webp');
+    await expect(page.locator('#picture-element pre.code-sample')).toContainText('type="image/avif"');
+    await expect(page.locator('#picture-element pre.code-sample')).toContainText('type="image/webp"');
+    await expect(page.locator('#compared tbody tr')).toHaveCount(9);
   });
 
   test('AC-26 sample sizes on the page are the real file sizes, and the results come from this converter', async ({
@@ -494,7 +540,7 @@ test.describe('header menu', () => {
     await page.keyboard.press('Tab');
     await expect(converters.getByRole('link').first()).toBeFocused();
 
-    await page.locator('h1').click();
+    await page.locator('h1').click({ position: { x: 10, y: 10 } });
     await expect(converters).toHaveJSProperty('open', false);
 
     // The language menu of AC-93 behaves the same, both ways.
@@ -508,7 +554,7 @@ test.describe('header menu', () => {
     await expect(languages.locator('summary')).toBeFocused();
     // By keyboard from the start, as a keyboard user does: Playwright's WebKit does not Tab on from a
     // menu that a click opened, whichever menu it is.
-    await page.locator('h1').click();
+    await page.locator('h1').click({ position: { x: 10, y: 10 } });
     await languages.locator('summary').focus();
     await page.keyboard.press('Enter');
     await expect(languages.getByRole('link').first()).toBeVisible();
@@ -516,7 +562,7 @@ test.describe('header menu', () => {
     await expect(languages.getByRole('link').first()).toBeFocused();
     await converters.locator('summary').click();
     await expect(languages).toHaveJSProperty('open', false);
-    await page.locator('h1').click();
+    await page.locator('h1').click({ position: { x: 10, y: 10 } });
 
     await converters.locator('summary').click();
     await converters.getByRole('link', { name: 'JFIF to PNG', exact: true }).click();

@@ -1,5 +1,5 @@
 export type Format = 'avif' | 'webp' | 'jpeg' | 'png';
-export type Target = 'png' | 'jpg' | 'avif';
+export type Target = 'png' | 'jpg' | 'avif' | 'webp' | 'gif';
 export type Gamut = 'srgb' | 'display-p3';
 export type ToneMode = 'brightness' | 'colour';
 export type Pixels = Uint8Array | Uint8ClampedArray;

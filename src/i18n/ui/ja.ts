@@ -13,7 +13,10 @@ export const ja: UiMessages = {
     notLoaded: '変換ツールを読み込めませんでした。接続を確認し、ページを再読み込みしてもう一度お試しください。',
     encoderNotLoaded:
       'AVIFエンコーダーを読み込めませんでした。接続を確認し、ページを再読み込みしてもう一度お試しください。',
+    webpEncoderNotLoaded:
+      'WebPエンコーダーを読み込めませんでした。接続を確認し、ページを再読み込みしてもう一度お試しください。',
     avifNotEncoded: 'この{width}×{height}の画像をAVIFにエンコードできませんでした。',
+    webpNotEncoded: 'この{width}×{height}の画像をWebPにエンコードできませんでした。',
     jpgTooLarge: 'このブラウザでは{width}×{height}ピクセルのJPGを作成できません。PNG出力にはこの制限はありません。',
   },
   size: {
@@ -80,6 +83,11 @@ export const ja: UiMessages = {
     avifOutput: 'AVIF出力',
     avifHint:
       'AVIFの画質の目盛りはJPGとは違い、ほとんどの写真には60が適しています。最初のファイルで、エンコーダー（3.5 MB）を一度だけ読み込みます。',
+    webpOutput: 'WebP出力',
+    webpHint: 'ほとんどの写真やWebグラフィックには85が適しており、塗りつぶさない限り透過も保たれます。',
+    gifOutput: 'GIF出力',
+    gifHint:
+      'フレームごとに最大256色（GIF89a）。アニメーションAVIFは1つの動くGIFに、静止画は1フレームのGIFになります。',
     jpegInput: 'JPG・JFIFの入力',
     keep: '元のデータのまま',
     keepHint: '劣化なし。同じ画像データを.jpgとして保存。',
@@ -96,6 +104,8 @@ export const ja: UiMessages = {
     apngHint: '動きを保った1つの.png（APNG）。常にTruecolor。',
     noFrames: 'このブラウザはアニメーションのフレームを1枚ずつ読み出せないため、最初のフレームだけを変換します。',
     avifStill: 'ここでのAVIF出力は静止画です。各フレームが個別のファイルになり、残すものを選べます。',
+    webpStill: 'ここでのWebP出力は静止画です。各フレームが個別のファイルになり、残すものを選べます。',
+    gifAnimated: 'アニメーション画像は、フレームの間隔とループ回数を保った1つのアニメーションGIFになります。',
     jpgStill: 'JPGは動きません。各フレームが個別のファイルになり、残すものを選べます。',
     tone: 'HDRトーンマッピング',
     brightness: '明るさを優先',
@@ -106,6 +116,8 @@ export const ja: UiMessages = {
     srgbHint: 'どこでも正しく表示されます。',
     p3Hint: '広色域の色を保ち、プロファイルを埋め込みます。',
     avifSrgb: 'AVIF出力はsRGBで書き出されます。',
+    webpSrgb: 'WebP出力はsRGBで書き出されます。',
+    gifSrgb: 'GIF出力は256色のsRGBパレットで書き出されます。',
     noP3: 'このブラウザはDisplay P3の画像を読み取れないため、出力はsRGBになります。',
   },
   badges: {

@@ -12,7 +12,10 @@ import type { Lang } from '../languages';
 
 /** The English address of a page that has a version in every language, other than the home page. */
 export type NamedPage =
-  (typeof NAV.converters)[number]['href'] | typeof NAV.viewer.href | (typeof NAV.guides)[number]['href'];
+  | (typeof NAV.converters)[number]['href']
+  | typeof NAV.viewer.href
+  | typeof NAV.extension.href
+  | (typeof NAV.guides)[number]['href'];
 /** The English address of a page a card can lead to. */
 export type CardTarget = (typeof RELATED)[keyof typeof RELATED]['href'];
 /** A heading of the Converters menu. */
@@ -35,14 +38,19 @@ export const en = {
   groups: { AVIF: 'AVIF', JFIF: 'JFIF', WebP: 'WebP', 'To AVIF': 'To AVIF' } satisfies Record<Group, string>,
   /** The names of the pages that have versions, as menus and cards list them. */
   names: Object.fromEntries(
-    [...NAV.converters, NAV.viewer, ...NAV.guides].map((link) => [link.href, link.label]),
+    [...NAV.converters, NAV.viewer, NAV.extension, ...NAV.guides].map((link) => [link.href, link.label]),
   ) as Record<NamedPage, string>,
   /** What a card says about the page it leads to. */
   notes: Object.fromEntries(Object.values(RELATED).map((related) => [related.href, related.note])) as Record<
     CardTarget,
     string
   >,
-  kinds: { Converter: 'Converter', Guide: 'Guide', Viewer: 'Viewer' } satisfies Record<Related['kind'], string>,
+  kinds: {
+    Converter: 'Converter',
+    Guide: 'Guide',
+    Viewer: 'Viewer',
+    Extension: 'Extension',
+  } satisfies Record<Related['kind'], string>,
   footer: {
     about: `${SITE.tagline}. Your files are converted on your own device and are never uploaded.`,
     converters: 'Converters',
@@ -93,6 +101,8 @@ export const en = {
     subject: 'Subject',
     whatIsLabel: 'File formats',
     howToLabel: 'How to',
+    troubleshootLabel: 'Troubleshooting',
+    compareLabel: 'Comparison',
   },
   samples: {
     title: 'Sample files, measured',

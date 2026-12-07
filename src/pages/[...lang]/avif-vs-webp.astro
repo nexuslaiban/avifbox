@@ -1,0 +1,158 @@
+---
+import Base from '../../layouts/Base.astro';
+import Faq from '../../components/Faq.astro';
+import Cards from '../../components/Cards.astro';
+import { COPY } from '../../content/copy';
+import { GUIDE_DATES, longDate } from '../../content/dates';
+import { articleSchema, faqSchema } from '../../content/schema';
+import { RELATED } from '../../content/site';
+import { TEMPLATES } from '../../i18n/catalogs';
+import { LANGUAGES, localPath, type Lang } from '../../i18n/languages';
+import { card, localize } from '../../i18n/links';
+
+export function getStaticPaths() {
+  return LANGUAGES.map(({ code, prefix }) => ({
+    params: { lang: prefix.slice(1) || undefined },
+    props: { lang: code },
+  }));
+}
+
+interface Props {
+  lang: Lang;
+}
+
+const { lang } = Astro.props;
+const path = '/avif-vs-webp';
+const t = TEMPLATES[lang];
+const copy = localize(lang, COPY[lang].guides.avifVsWebp);
+const dates = GUIDE_DATES[path];
+
+const pictureSnippet = `<picture>
+  <source srcset="hero.avif" type="image/avif" />
+  <source srcset="hero.webp" type="image/webp" />
+  <img src="hero.jpg" alt="Product photo" width="1200" height="800" />
+</picture>`;
+
+const jsonLd = [
+  articleSchema({
+    path: localPath(lang, path),
+    headline: copy.headline,
+    description: copy.description,
+    inLanguage: lang,
+    ...dates,
+  }),
+  faqSchema(copy.faq),
+];
+---
+
+<Base
+  title={copy.title}
+  description={copy.description}
+  path={path}
+  lang={lang}
+  breadcrumb={copy.headline}
+  jsonLd={jsonLd}
+>
+  <section class="band">
+    <div class="wrap reveal">
+      <p class="label">
+        <span>
+          <small>{t.guide.guideKind}</small>
+          <strong>{t.guide.compareLabel}</strong>
+        </span>
+        <span>
+          <small>{t.guide.subject}</small>
+          <strong>.AVIF / .WEBP</strong>
+        </span>
+        <span class="barcode" aria-hidden="true"></span>
+      </p>
+      <h1 set:html={copy.h1} />
+      <p class="lede">{copy.lede}</p>
+      <p class="dateline">
+        {t.guide.updated} <time datetime={dates.updated}>{longDate(dates.updated, lang)}</time>
+      </p>
+    </div>
+  </section>
+
+  <article class="doc wrap">
+    <section id="short-answer">
+      <div class="sec-head">
+        <span class="sec-no">№ 01</span>
+        <h2>{copy.shortAnswerTitle}</h2>
+      </div>
+      <div class="prose">
+        {copy.shortAnswer.map((paragraph) => (
+          <p set:html={paragraph} />
+        ))}
+      </div>
+    </section>
+
+    <section id="compared">
+      <div class="sec-head">
+        <span class="sec-no">№ 02</span>
+        <h2>{copy.tableTitle}</h2>
+      </div>
+      <div class="slip" tabindex="0" role="region" aria-label={copy.tableLabel}>
+        <table>
+          <caption>{copy.tableCaption}</caption>
+          <thead>
+            <tr>
+              <td></td>
+              <th scope="col">{copy.tableColumns[0]}</th>
+              <th scope="col">{copy.tableColumns[1]}</th>
+            </tr>
+          </thead>
+          <tbody>
+            {copy.rows.map(([aspect, left, right]) => (
+              <tr>
+                <th scope="row">{aspect}</th>
+                <td>{left}</td>
+                <td>{right}</td>
+              </tr>
+            ))}
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <section class="split">
+      {copy.sections.map((section, index) => (
+        <section id={section.id}>
+          <div class="sec-head">
+            <span class="sec-no">№ {String(index + 3).padStart(2, '0')}</span>
+            <h2>{section.title}</h2>
+          </div>
+          <div class="prose">
+            {section.body.map((block) =>
+              block.startsWith('<ul') ? <Fragment set:html={block} /> : <p set:html={block} />,
+            )}
+          </div>
+        </section>
+      ))}
+    </section>
+
+    <section id="picture-element">
+      <div class="sec-head">
+        <span class="sec-no">№ {String(copy.sections.length + 3).padStart(2, '0')}</span>
+        <h2>{copy.pictureTitle}</h2>
+      </div>
+      <div class="prose">
+        <p set:html={copy.pictureIntro} />
+      </div>
+      <pre class="code-sample" tabindex="0"><code>{pictureSnippet}</code></pre>
+      <div class="prose">
+        <p>{copy.pictureNote}</p>
+      </div>
+    </section>
+
+    <Faq number={`№ ${String(copy.sections.length + 4).padStart(2, '0')}`} title={t.faq} entries={copy.faq} />
+    <Cards
+      id="related"
+      number={`№ ${String(copy.sections.length + 5).padStart(2, '0')}`}
+      title={t.more}
+      links={[RELATED.avifToWebp, RELATED.webpToAvif, RELATED.avifToGif, RELATED.whatIsAvif].map((related) =>
+        card(lang, related, t),
+      )}
+    />
+  </article>
+</Base>

@@ -1,0 +1,143 @@
+---
+import Base from '../../layouts/Base.astro';
+import Faq from '../../components/Faq.astro';
+import Cards from '../../components/Cards.astro';
+import Converter from '../../ui/Converter';
+import { COPY } from '../../content/copy';
+import { GUIDE_DATES, longDate } from '../../content/dates';
+import { SAMPLE_BUTTONS } from '../../content/samples';
+import { articleSchema, faqSchema } from '../../content/schema';
+import { RELATED } from '../../content/site';
+import { TEMPLATES, UI } from '../../i18n/catalogs';
+import { LANGUAGES, localPath, type Lang } from '../../i18n/languages';
+import { card, localize } from '../../i18n/links';
+
+export function getStaticPaths() {
+  return LANGUAGES.map(({ code, prefix }) => ({
+    params: { lang: prefix.slice(1) || undefined },
+    props: { lang: code },
+  }));
+}
+
+interface Props {
+  lang: Lang;
+}
+
+const { lang } = Astro.props;
+const path = '/why-images-save-as-avif';
+const t = TEMPLATES[lang];
+const copy = localize(lang, COPY[lang].guides.whySaveAsAvif);
+const dates = GUIDE_DATES[path];
+const island = lang === 'en' ? {} : { messages: UI[lang] };
+const samples = SAMPLE_BUTTONS.map((sample) => ({ ...sample, label: t.samples.buttons[sample.label] }));
+
+const jsonLd = [
+  articleSchema({
+    path: localPath(lang, path),
+    headline: copy.headline,
+    description: copy.description,
+    inLanguage: lang,
+    ...dates,
+  }),
+  faqSchema(copy.faq),
+];
+---
+
+<Base
+  title={copy.title}
+  description={copy.description}
+  path={path}
+  lang={lang}
+  breadcrumb={copy.headline}
+  jsonLd={jsonLd}
+>
+  <section class="band">
+    <div class="wrap reveal">
+      <p class="label">
+        <span>
+          <small>{t.guide.guideKind}</small>
+          <strong>{t.guide.troubleshootLabel}</strong>
+        </span>
+        <span>
+          <small>{t.guide.subject}</small>
+          <strong>.AVIF</strong>
+        </span>
+        <span class="barcode" aria-hidden="true"></span>
+      </p>
+      <h1 set:html={copy.h1} />
+      <p class="lede">{copy.lede}</p>
+      <p class="dateline">
+        {t.guide.updated} <time datetime={dates.updated}>{longDate(dates.updated, lang)}</time>
+      </p>
+      <div data-tool class="tool-gap">
+        <Converter
+          client:load
+          sourceLabel="AVIF"
+          accept=".avif,image/avif"
+          target="jpg"
+          samples={samples}
+          {...island}
+        />
+        <noscript>
+          <p class="note">{copy.converterNoscript}</p>
+        </noscript>
+      </div>
+    </div>
+  </section>
+
+  <article class="doc wrap">
+    <section id="apps">
+      <div class="sec-head">
+        <span class="sec-no">№ 01</span>
+        <h2>{copy.appsTitle}</h2>
+      </div>
+      <div class="slip" tabindex="0" role="region" aria-label={copy.appsLabel}>
+        <table>
+          <caption>{copy.appsCaption}</caption>
+          <thead>
+            <tr>
+              <td></td>
+              <th scope="col">{copy.appsColumns[0]}</th>
+              <th scope="col">{copy.appsColumns[1]}</th>
+            </tr>
+          </thead>
+          <tbody>
+            {copy.apps.map(([app, reason, fix]) => (
+              <tr>
+                <th scope="row">{app}</th>
+                <td>{reason}</td>
+                <td>{fix}</td>
+              </tr>
+            ))}
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <section class="split">
+      {copy.sections.map((section, index) => (
+        <section id={section.id}>
+          <div class="sec-head">
+            <span class="sec-no">№ {String(index + 2).padStart(2, '0')}</span>
+            <h2>{section.title}</h2>
+          </div>
+          <div class="prose">
+            {section.body.map((paragraph) => (
+              <p set:html={paragraph} />
+            ))}
+          </div>
+        </section>
+      ))}
+    </section>
+
+    <Faq number={`№ ${String(copy.sections.length + 2).padStart(2, '0')}`} title={t.faq} entries={copy.faq} />
+    <Cards
+      id="related"
+      number={`№ ${String(copy.sections.length + 3).padStart(2, '0')}`}
+      title={t.more}
+      links={[RELATED.extension, RELATED.avifToJpg, RELATED.avifToPng, RELATED.openAvif].map((related) =>
+        card(lang, related, t),
+      )}
+    />
+  </article>
+</Base>

@@ -10,6 +10,8 @@ export const NAV = {
   converters: [
     { href: '/avif-to-png', label: 'AVIF to PNG', group: 'AVIF' },
     { href: '/avif-to-jpg', label: 'AVIF to JPG', group: 'AVIF' },
+    { href: '/avif-to-webp', label: 'AVIF to WebP', group: 'AVIF' },
+    { href: '/avif-to-gif', label: 'AVIF to GIF', group: 'AVIF' },
     { href: '/avif-to-apng', label: 'AVIF to APNG', group: 'AVIF' },
     { href: '/jfif-to-jpg', label: 'JFIF to JPG', group: 'JFIF' },
     { href: '/jfif-to-png', label: 'JFIF to PNG', group: 'JFIF' },
@@ -20,9 +22,12 @@ export const NAV = {
     { href: '/webp-to-avif', label: 'WebP to AVIF', group: 'To AVIF' },
   ],
   viewer: { href: '/avif-viewer', label: 'AVIF viewer' },
+  extension: { href: '/extension', label: 'Chrome extension' },
   guides: [
     { href: '/what-is-avif', label: 'What is AVIF?' },
     { href: '/how-to-open-avif-file', label: 'Open an AVIF file' },
+    { href: '/why-images-save-as-avif', label: 'Why images save as AVIF' },
+    { href: '/avif-vs-webp', label: 'AVIF vs WebP' },
   ],
   about: [
     { href: '/about', label: 'About AVIFBox' },
@@ -55,6 +60,18 @@ export const RELATED = {
     href: '/avif-to-apng',
     label: 'AVIF to APNG',
     note: 'An animated AVIF as one PNG that still moves.',
+    kind: 'Converter',
+  },
+  avifToWebp: {
+    href: '/avif-to-webp',
+    label: 'AVIF to WebP',
+    note: 'Small web-ready WebP files with transparency kept.',
+    kind: 'Converter',
+  },
+  avifToGif: {
+    href: '/avif-to-gif',
+    label: 'AVIF to GIF',
+    note: 'Turn animated or still AVIF into a universal GIF.',
     kind: 'Converter',
   },
   jfifToJpg: {
@@ -110,6 +127,24 @@ export const RELATED = {
     label: 'Open an AVIF file',
     note: 'Windows, Mac, iPhone, Android, Photoshop — and a viewer.',
     kind: 'Guide',
+  },
+  whySaveAsAvif: {
+    href: '/why-images-save-as-avif',
+    label: 'Why images save as AVIF',
+    note: 'Why Chrome saves .avif files and how to save PNG or JPG instead.',
+    kind: 'Guide',
+  },
+  avifVsWebp: {
+    href: '/avif-vs-webp',
+    label: 'AVIF vs WebP',
+    note: 'Size, quality, animation, HDR and when to use each format.',
+    kind: 'Guide',
+  },
+  extension: {
+    href: '/extension',
+    label: 'Chrome extension',
+    note: 'Right-click any image on the web and save it as PNG or JPG locally.',
+    kind: 'Extension',
   },
   viewer: {
     href: NAV.viewer.href,

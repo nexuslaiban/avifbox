@@ -1,0 +1,187 @@
+---
+import Base from '../../layouts/Base.astro';
+import Faq from '../../components/Faq.astro';
+import Cards from '../../components/Cards.astro';
+import { COPY } from '../../content/copy';
+import { appSchema, faqSchema } from '../../content/schema';
+import { RELATED, SITE } from '../../content/site';
+import { TEMPLATES } from '../../i18n/catalogs';
+import { LANGUAGES, localPath, type Lang } from '../../i18n/languages';
+import { card, localize } from '../../i18n/links';
+import { say } from '../../i18n/say';
+
+export function getStaticPaths() {
+  return LANGUAGES.map(({ code, prefix }) => ({
+    params: { lang: prefix.slice(1) || undefined },
+    props: { lang: code },
+  }));
+}
+
+interface Props {
+  lang: Lang;
+}
+
+const { lang } = Astro.props;
+const path = '/extension';
+const t = TEMPLATES[lang];
+const copy = localize(lang, COPY[lang].extension);
+const name = `${SITE.name} ${copy.appName}`;
+
+const jsonLd = [
+  appSchema({
+    name,
+    path: localPath(lang, path),
+    description: copy.description,
+    features: copy.facts.map(([label, value]) => `${label}: ${value}`),
+    ...t.app,
+  }),
+  faqSchema(copy.faq),
+];
+---
+
+<Base title={copy.title} description={copy.description} path={path} lang={lang} jsonLd={jsonLd}>
+  <section class="band">
+    <div class="wrap reveal">
+      <p class="label">
+        <span>
+          <small>{copy.label.kind}</small>
+          <strong>{copy.label.name}</strong>
+        </span>
+        <span class="label-extra">
+          <small>{t.label.handling}</small>
+          <strong>{copy.label.platform}</strong>
+        </span>
+        <span class="barcode" aria-hidden="true"></span>
+      </p>
+      <h1 set:html={copy.h1} />
+      <p class="lede">{copy.lede}</p>
+      <ul class="stamps" aria-label={t.stamps.label}>
+        {t.stamps.items.map((stamp) => (
+          <li>
+            {stamp.title}
+            <small>{stamp.note}</small>
+          </li>
+        ))}
+      </ul>
+    </div>
+  </section>
+
+  <article class="doc wrap">
+    <section id="status">
+      <div class="sec-head">
+        <span class="sec-no">№ 01</span>
+        <h2>{copy.statusTitle}</h2>
+      </div>
+      <div class="prose">
+        {copy.statusBody.map((paragraph) => (
+          <p set:html={paragraph} />
+        ))}
+      </div>
+    </section>
+
+    <section id="how-to">
+      <div class="sec-head">
+        <span class="sec-no">№ 02</span>
+        <h2>{copy.howToTitle}</h2>
+      </div>
+      <ol class="steps">
+        {copy.steps.map((step) => (
+          <li>
+            <h3>{step.title}</h3>
+            <p set:html={step.body} />
+          </li>
+        ))}
+      </ol>
+    </section>
+
+    <section id="install">
+      <div class="sec-head">
+        <span class="sec-no">№ 03</span>
+        <h2>{copy.installTitle}</h2>
+      </div>
+      <ol class="steps">
+        {copy.installSteps.map((step) => (
+          <li>
+            <h3>{step.title}</h3>
+            <p set:html={step.body} />
+          </li>
+        ))}
+      </ol>
+    </section>
+
+    <section id="permissions">
+      <div class="sec-head">
+        <span class="sec-no">№ 04</span>
+        <h2>{copy.permissionsTitle}</h2>
+      </div>
+      <div class="slip" tabindex="0" role="region" aria-label={copy.permissionsLabel}>
+        <table>
+          <caption>{copy.permissionsCaption}</caption>
+          <thead>
+            <tr>
+              <th scope="col">{copy.permissionsColumns[0]}</th>
+              <th scope="col">{copy.permissionsColumns[1]}</th>
+            </tr>
+          </thead>
+          <tbody>
+            {copy.permissions.map(([entry, reason]) => (
+              <tr>
+                <th scope="row">
+                  <code>{entry}</code>
+                </th>
+                <td>{reason}</td>
+              </tr>
+            ))}
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <section class="split">
+      {copy.sections.map((section, index) => (
+        <section id={section.id}>
+          <div class="sec-head">
+            <span class="sec-no">№ {String(index + 5).padStart(2, '0')}</span>
+            <h2>{section.title}</h2>
+          </div>
+          <div class="prose">
+            {section.body.map((paragraph) => (
+              <p set:html={paragraph} />
+            ))}
+          </div>
+        </section>
+      ))}
+    </section>
+
+    <Faq number="№ 07" title={t.faq} entries={copy.faq} />
+
+    <section id="details">
+      <div class="sec-head">
+        <span class="sec-no">№ 08</span>
+        <h2>{t.facts.title}</h2>
+      </div>
+      <div class="slip" tabindex="0" role="region" aria-label={t.facts.converter}>
+        <table>
+          <caption>{say(lang, t.facts.caption, { name })}</caption>
+          <tbody>
+            {copy.facts.map(([label, value]) => (
+              <tr>
+                <th scope="row">{label}</th>
+                <td>{value}</td>
+              </tr>
+            ))}
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <Cards
+      id="related"
+      number="№ 09"
+      title={t.more}
+      links={[RELATED.whySaveAsAvif, RELATED.avifToJpg, RELATED.avifToPng, RELATED.avifToWebp].map((related) =>
+        card(lang, related, t),
+      )}
+    />
+  </article>
+</Base>

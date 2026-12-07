@@ -18,7 +18,12 @@ const ENGLISH: [Failure, string][] = [
     { code: 'encoderNotLoaded' },
     'The AVIF encoder could not load. Check your connection, reload the page and try again.',
   ],
+  [
+    { code: 'webpEncoderNotLoaded' },
+    'The WebP encoder could not load. Check your connection, reload the page and try again.',
+  ],
   [{ code: 'avifNotEncoded', values: { width: 8000, height: 6000 } }, 'Could not encode this 8000×6000 image as AVIF.'],
+  [{ code: 'webpNotEncoded', values: { width: 8000, height: 6000 } }, 'Could not encode this 8000×6000 image as WebP.'],
   [
     { code: 'jpgTooLarge', values: { width: 40000, height: 30000 } },
     'This browser cannot make a JPG of 40000×30000 pixels. PNG output has no such limit.',
@@ -51,6 +56,7 @@ async function reported(promise: Promise<unknown>): Promise<Failure> {
 afterEach(() => {
   vi.unstubAllGlobals();
   vi.doUnmock('@jsquash/avif/encode.js');
+  vi.doUnmock('@jsquash/webp/encode.js');
   vi.resetModules();
 });
 
@@ -130,5 +136,30 @@ describe('the engine', () => {
       code: 'jpgTooLarge',
       values: { width: 40000, height: 30000 },
     });
+  });
+
+  it('AC-119 falls back to WASM WebP encoder when OffscreenCanvas cannot encode WebP, and reports failures', async () => {
+    vi.stubGlobal('ImageData', FakeImageData);
+    vi.stubGlobal(
+      'OffscreenCanvas',
+      class {
+        getContext() {
+          return {
+            putImageData() {},
+          };
+        }
+        convertToBlob() {
+          return Promise.resolve(new Blob(['not-webp'], { type: 'image/png' }));
+        }
+      },
+    );
+    vi.doMock('@jsquash/webp/encode.js', () => ({
+      default: () =>
+        Promise.resolve(Uint8Array.from([0x52, 0x49, 0x46, 0x46, 0, 0, 0, 0, 0x57, 0x45, 0x50, 0x46]).buffer),
+    }));
+    const { encodeWebp } = await import('../../src/engine/webp');
+    const blob = await encodeWebp(new Uint8ClampedArray(4), 1, 1, 85);
+    expect(blob.type).toBe('image/webp');
+    expect(new Uint8Array(await blob.arrayBuffer()).subarray(0, 4)).toEqual(Uint8Array.from([0x52, 0x49, 0x46, 0x46]));
   });
 });
