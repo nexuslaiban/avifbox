@@ -9,6 +9,12 @@ export default defineConfig({
   root: here,
   // An extension is served from chrome-extension://<id>/, so every address in it stays relative.
   base: './',
+  resolve: {
+    // The extension only writes PNG and JPG: the engine's AVIF encoder (src/engine/avif.ts, 7 MB of
+    // WebAssembly) is left out of its build. An alias sees the import as written, `./avif`, whoever
+    // writes it; today that is src/engine/convert.ts alone. AC-109 holds the build to having no encoder.
+    alias: [{ find: /^\.\/avif$/, replacement: resolve(here, 'no-avif-encode.ts') }],
+  },
   build: {
     outDir: resolve(here, '../dist-extension'),
     emptyOutDir: true,

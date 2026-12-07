@@ -211,7 +211,7 @@ Or tag a release (`git tag extension-v0.1.0 && git push origin extension-v0.1.0`
 
 ### Known Issues / Limitations
 
-- **Package size (~8.1 MB unpacked, ~3 MB ZIP)**: Because the extension shares `src/engine/` with the website, `dist-extension/assets/` currently includes the site’s AVIF encoder WASM modules (`avif_enc*.wasm`, ~7 MB) even though the extension only outputs PNG and JPG. Well within the 2 GB CWS limit and does not affect runtime memory (never loaded), but worth tree-shaking out in a future v0.1.1 release.
+- **Package size (~1.2 MB unpacked, ~370 KB ZIP)**: `extension/vite.config.ts` aliases out the site’s AVIF encoder (`extension/no-avif-encode.ts`), so only the 1.17 MB `libavif` decoder WASM (`assets/avif_dec-*.wasm`) is shipped.
 - **Broad host permission (`<all_urls>`)**: Expected to trigger manual human review (typically 1–5 business days on first submission). The permissions justification above explicitly addresses why `activeTab` is insufficient for cross-origin CDN images and confirms zero content scripts and user-click-only fetching.
 - **No toolbar popup**: The extension intentionally exposes a right-click image context menu only (no `action` popup). If reviewers ask how to test it, direct them to right-click any image on `https://avifbox.com/avif-to-png` (e.g. a sample AVIF) or any web page and pick **Save image as PNG or JPG → PNG / JPG**.
 

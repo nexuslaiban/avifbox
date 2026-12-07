@@ -43,16 +43,17 @@ makes is the one for the image that was clicked.
 ## Layout
 
 ```
-background.ts    service worker: hands Chrome to menus.ts
-menus.ts         the menu, a click as a job, a result as a download or the failure window
-offscreen.html   hidden document
-offscreen.ts     hands fetch, the engine's pool and the document's functions to save.ts
-save.ts          fetch → convert → result; the file's name; the document's lifetime
-notice.html      the failure window (notice.ts, notice.css)
-protocol.ts      the two messages: Job and Result
-api.ts           the part of Chrome's extension API that is called, as an interface
-public/          manifest.json and the icons, copied into the build as they are
-vite.config.ts   the build
+background.ts      service worker: hands Chrome to menus.ts
+menus.ts           the menu, a click as a job, a result as a download or the failure window
+offscreen.html     hidden document
+offscreen.ts       hands fetch, the engine's pool and the document's functions to save.ts
+save.ts            fetch → convert → result; the file's name; the document's lifetime
+notice.html        the failure window (notice.ts, notice.css)
+protocol.ts        the two messages: Job and Result
+api.ts             the part of Chrome's extension API that is called, as an interface
+public/            manifest.json and the icons, copied into the build as they are
+vite.config.ts     the build
+no-avif-encode.ts  takes the place of the engine's AVIF encoder in the build: the extension never writes AVIF
 ```
 
 The icons are rendered from `../public/favicon.svg` by `node scripts/make-og.mjs`.

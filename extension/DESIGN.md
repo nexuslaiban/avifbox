@@ -53,14 +53,15 @@ as one that could not be delivered does. A job is therefore never lost without a
 
 ## Decisions and trade-offs
 
-| Decision                                   | Instead of                    | Because                                                                     |
-| ------------------------------------------ | ----------------------------- | --------------------------------------------------------------------------- |
-| access to every site, asked for at install | a prompt at first use         | the same warning either way; a prompt cannot be tested by machine           |
-| the request carries the site's cookies     | `credentials: 'omit'`         | some images are only there for a signed-in visitor                          |
-| `chrome.downloads`                         | a hidden link with `download` | it is the documented way and follows "Ask where to save each file"          |
-| two names per file, the browser picks      | a list of forbidden names     | Chrome refuses more names than a list could keep up with                    |
-| a window for a failure                     | a notification                | no extra permission, and it cannot be silenced by the operating system      |
-| an interface of our own for Chrome's API   | `@types/chrome`               | that would make `chrome` a global of the whole project, the engine included |
+| Decision                                   | Instead of                    | Because                                                                                              |
+| ------------------------------------------ | ----------------------------- | ---------------------------------------------------------------------------------------------------- |
+| access to every site, asked for at install | a prompt at first use         | the same warning either way; a prompt cannot be tested by machine                                    |
+| the request carries the site's cookies     | `credentials: 'omit'`         | some images are only there for a signed-in visitor                                                   |
+| `chrome.downloads`                         | a hidden link with `download` | it is the documented way and follows "Ask where to save each file"                                   |
+| two names per file, the browser picks      | a list of forbidden names     | Chrome refuses more names than a list could keep up with                                             |
+| a window for a failure                     | a notification                | no extra permission, and it cannot be silenced by the operating system                               |
+| an interface of our own for Chrome's API   | `@types/chrome`               | that would make `chrome` a global of the whole project, the engine included                          |
+| the engine without its AVIF encoder        | the engine whole              | the extension never writes AVIF, and the encoder is 7 MB of the build's 8.3 MB (`no-avif-encode.ts`) |
 
 Known limits: images a page made itself (`blob:` addresses) cannot be fetched; a site that checks the
 `Referer` refuses the request; pictures that are not image elements have no menu item.
