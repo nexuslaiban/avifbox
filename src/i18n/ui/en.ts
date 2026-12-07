@@ -112,7 +112,8 @@ export const en = {
     noFrames: 'This browser cannot step through animation frames, so only the first frame is converted.',
     avifStill: 'AVIF output here is a still image: each frame becomes its own file, and you pick the ones to keep.',
     webpStill: 'WebP output here is a still image: each frame becomes its own file, and you pick the ones to keep.',
-    gifAnimated: 'Animated images become one animated GIF, keeping frame timing and repeat count.',
+    gifAnimated:
+      'Animated images become one animated GIF with the same repeat count, and frame timing to the nearest 10 ms.',
     jpgStill: 'JPG cannot move: each frame becomes its own file, and you pick the ones to keep.',
     tone: 'HDR tone mapping',
     brightness: 'Keep brightness',

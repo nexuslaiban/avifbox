@@ -4,7 +4,7 @@ import { dirname, join } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { lastmodOf } from '../../src/content/dates';
 import { SOURCES } from '../../src/content/sources';
-import { TEMPLATES } from '../../src/i18n/catalogs';
+import { TEMPLATES, UI } from '../../src/i18n/catalogs';
 import { TRANSLATED, localPath, type Lang } from '../../src/i18n/languages';
 import { PNG } from 'pngjs';
 import { formatBytes } from '../../src/ui/format';
@@ -346,12 +346,32 @@ test.describe('site structure', () => {
 
     await group.getByRole('radio', { name: 'JPG' }).check();
     await expect(page.getByRole('slider', { name: 'Quality' })).toHaveValue('90');
+
+    // The same three outputs, and the same two scales of quality, on the home page of the other languages.
+    for (const lang of ['ja', 'es'] as const) {
+      await page.goto(localPath(lang, '/'));
+      const { convertTo, quality } = UI[lang].settings;
+      const choice = page.getByRole('group', { name: convertTo });
+      await expect(choice.getByRole('radio'), lang).toHaveCount(3);
+      await expect(choice.getByRole('radio', { name: 'PNG' }), lang).toBeChecked();
+      await choice.getByRole('radio', { name: 'AVIF' }).check();
+      await expect(page.getByRole('slider', { name: quality }), lang).toHaveValue('60');
+      await choice.getByRole('radio', { name: 'JPG' }).check();
+      await expect(page.getByRole('slider', { name: quality }), lang).toHaveValue('90');
+    }
+
+    // Both pages that say what the site is say that it makes AVIF files too.
+    for (const path of ['/', '/about']) {
+      await page.goto(path);
+      await expect(page.locator('main .lede, .lede').first(), path).toContainText(/\b(encode|create)\b[^.]*\bAVIF\b/);
+    }
   });
 
   test('AC-117 every non-home page carries valid BreadcrumbList structured data', async ({ page }) => {
     for (const path of ALL) {
       await page.goto(path);
-      const crumbs = (await jsonLd(page)).filter((block) => block['@type'] === 'BreadcrumbList');
+      const blocks = await jsonLd(page);
+      const crumbs = blocks.filter((block) => block['@type'] === 'BreadcrumbList');
       if (englishOf(path) === '/') {
         expect(crumbs, path).toHaveLength(0);
         continue;
@@ -366,12 +386,16 @@ test.describe('site structure', () => {
         name: TEMPLATES[lang].guide.home,
         item: lang === 'en' ? `${ORIGIN}/` : `${ORIGIN}${localPath(lang, '/')}`,
       });
-      expect(items[1]).toMatchObject({
+      // A guide under its headline, any other page under the name the menus list it by; the two pages
+      // about the site name themselves.
+      const headline = blocks.find((block) => block['@type'] === 'Article')?.headline as string | undefined;
+      const listed = (TEMPLATES[lang].names as Record<string, string>)[englishOf(path)];
+      expect(items[1], path).toEqual({
         '@type': 'ListItem',
         position: 2,
+        name: headline ?? listed ?? { '/about': 'About AVIFBox', '/privacy': 'Privacy Policy' }[path],
         item: `${ORIGIN}${path}`,
       });
-      expect(items[1].name.length, path).toBeGreaterThan(2);
     }
   });
 
@@ -393,14 +417,18 @@ test.describe('site structure', () => {
   test('AC-121 /extension documents install status, permissions and structured data across languages', async ({
     page,
   }) => {
-    await page.goto(EXTENSION);
-    const data = await jsonLd(page);
-    expectFreeApp(data, `${ORIGIN}${EXTENSION}`);
-    await expectFaqData(page, data, 5);
-    await expect(page.locator('#permissions tbody tr')).toHaveCount(6);
-    expect(await externalLinks(page)).toContain(SOURCES.extensionReleases);
-    await expect(page.locator('main a[href="/privacy#extension"]').first()).toBeVisible();
-    await expect(page.locator(`footer a[href="${EXTENSION}"]:not(.footer-langs a)`)).toHaveCount(1);
+    for (const lang of ['en', 'ja', 'es'] as const) {
+      const own = localPath(lang, EXTENSION);
+      await page.goto(own);
+      const data = await jsonLd(page);
+      expectFreeApp(data, `${ORIGIN}${own}`);
+      await expectFaqData(page, data, 5);
+      await expect(page.locator('#permissions tbody tr'), own).toHaveCount(6);
+      expect(await externalLinks(page), own).toContain(SOURCES.extensionReleases);
+      // The privacy policy is English only, so every language is sent to the same address.
+      await expect(page.locator('main a[href="/privacy#extension"]').first(), own).toBeVisible();
+      await expect(page.locator(`footer a[href="${own}"]:not(.footer-langs a)`), own).toHaveCount(1);
+    }
   });
 
   test('AC-122 /why-images-save-as-avif embeds a working AVIF to JPG converter and /avif-vs-webp includes a picture example', async ({

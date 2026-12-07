@@ -12,7 +12,7 @@ export const extension: ExtensionCopy = {
   statusTitle: 'Install the extension',
   statusBody: [
     '<strong>AVIFBox – Save image as PNG or JPG</strong> has been submitted to the Chrome Web Store and is currently waiting for store review.',
-    `While review is pending, you can install the signed-off build right now from ${cite('extensionReleases', 'GitHub Releases')} (unpacked zip, Manifest V3, Chrome 116+) or audit every line of code in the ${cite('sourceCode', 'AGPL-3.0 repository')}.`,
+    `While review is pending, you can install it right now from ${cite('extensionReleases', 'GitHub Releases')} (unpacked zip, Manifest V3, Chrome 116+) or audit every line of code in the ${cite('sourceCode', 'AGPL-3.0 repository')}.`,
   ],
   howToTitle: 'How it works once installed',
   steps: [

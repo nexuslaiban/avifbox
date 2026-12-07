@@ -15,8 +15,8 @@ To respect Googlebot's low crawl budget during the sandbox phase, all five Engli
 
 ## Acceptance criteria
 
-- **AC-119** (U, E) The engine encodes WebP (`target: 'webp'`, `src/engine/webp.ts`): uses native `OffscreenCanvas.convertToBlob({ type: 'image/webp' })` when the browser outputs valid `RIFF….WEBP` bytes, and falls back lazily to `@jsquash/webp/encode.js` otherwise. Transparency is kept unless filled; quality is 1–100 (default 85); output is 8-bit sRGB; HDR is tone-mapped; animated inputs export per frame. `/avif-to-webp` (and `/ja/avif-to-webp`, `/es/avif-to-webp`) uses this target. The extension build excludes the WebP WASM encoder (`extension/no-webp-encode.ts`), preserving AC-109.
-- **AC-120** (U, E) The engine encodes GIF89a (`target: 'gif'`, `src/engine/gif.ts`) in pure TypeScript with zero WASM dependencies, reusing `src/engine/quantize.ts`: binary alpha thresholding (`a < 128` transparent), Local Color Table, LZW compression with Clear Code reset at 4096, Graphic Control Extension frame delays and disposal, NETSCAPE2.0 looping, and streaming `GifWriter` so animated AVIF becomes one animated `.gif` (and still AVIF becomes one `.gif`). `/avif-to-gif` (and `/ja/avif-to-gif`, `/es/avif-to-gif`) uses this target.
+- **AC-119** (U, E) The engine encodes WebP (`target: 'webp'`, `src/engine/webp.ts`): uses native `OffscreenCanvas.convertToBlob({ type: 'image/webp' })` when the browser outputs valid `RIFF….WEBP` bytes, and falls back lazily to `@jsquash/webp/encode.js` otherwise. Transparency is kept unless filled; quality is 1–100 (default 85); output is 8-bit sRGB; HDR is tone-mapped; animated inputs export per frame. `/avif-to-webp` (and `/ja/avif-to-webp`, `/es/avif-to-webp`) uses this target. A lower quality makes a photo's file smaller. The fallback is checked in a real browser, by handing the conversion worker a canvas that answers `image/png` as Safari's does: the WebP then comes from the WASM encoder, with its size and transparency. The extension build excludes the WebP WASM encoder (`extension/no-webp-encode.ts`), preserving AC-109.
+- **AC-120** (U, E) The engine encodes GIF89a (`target: 'gif'`, `src/engine/gif.ts`) in pure TypeScript with zero WASM dependencies, reusing `src/engine/quantize.ts`: binary alpha thresholding (`a < 128` transparent), Local Color Table, LZW compression with Clear Code reset at 4096, Graphic Control Extension frame delays and disposal, NETSCAPE2.0 looping, and streaming `GifWriter` so animated AVIF becomes one animated `.gif` (and still AVIF becomes one `.gif`). Every frame covers the whole picture and is cleared before the next (disposal 2), so a see-through pixel never shows the frame before it. A delay is written in hundredths of a second, the only unit a GIF has: the nearest one, and no fewer than two (20 ms). The GIF plays as often as its source: no NETSCAPE2.0 block for one play, the block with one repeat fewer than the plays for more, and 0 for ever. A browser's `ImageDecoder` reads back the same frames, delays and repeats as from the AVIF, and the pages say "to the nearest 10 ms", not "copied". `/avif-to-gif` (and `/ja/avif-to-gif`, `/es/avif-to-gif`) uses this target.
 - **AC-121** (E) `/extension` (and `/ja/extension`, `/es/extension`) presents the Manifest V3 Chrome extension ("AVIFBox – Save image as PNG or JPG"): right-click workflow, current Chrome Web Store review status and GitHub Releases unpacked install instructions (`SOURCES.extensionReleases`), full manifest permissions table linking `/privacy#extension`, `SoftwareApplication` + `FAQPage` + `BreadcrumbList` JSON-LD, linked from the footer (`NAV.extension`) and relevant guides/converters.
 - **AC-122** (E) Two new guides exist in English, Japanese and Spanish and appear in `NAV.guides`:
   - `/why-images-save-as-avif` (embeds the live AVIF → JPG converter above the fold; explains HTTP `Accept: image/avif` content negotiation; links to `/extension` and AVIF converters; covers app compatibility including Photoshop 26.8; ≥4 registered `SOURCES`; `Article` + `FAQPage` + `BreadcrumbList` JSON-LD).
@@ -24,6 +24,45 @@ To respect Googlebot's low crawl budget during the sandbox phase, all five Engli
 - **AC-123** (E) `TRANSLATED` holds 19 paths, giving 59 total built and sitemapped URLs (`19 × 3 + 2`). Every route has a truthful `<lastmod>` in `src/content/dates.ts`, valid bidirectional `hreflang`, entry in `public/llms.txt`, and zero broken internal links. Home `#formats` and `#converters` include all 12 converters.
 - **AC-124** (U, E) All existing invariants (AC-01 through AC-118) continue to pass across Chromium, Firefox, WebKit and the extension build, including AC-23 (900–1,300 words on all 12 English tool pages), AC-29 (CLS ≤ 0.1 desktop and phone), AC-88 (no untranslated English in JA/ES), and AC-94 (no 412 px overflow or serious axe violation).
 - **AC-125** (L) All Phase 2 Wave 1 changes ship in one batched production deploy (`pnpm run deploy`) verified live with `pnpm verify:live` and submitted via IndexNow.
+
+## Existing behaviour changed
+
+Not written down when this wave shipped (commit `16cc454`); added with the corrections below.
+
+- **Routes and sitemap**: 44 → 59 pages; `TRANSLATED` 14 → 19 (AC-21, AC-83, AC-84 and the criteria that
+  walk every page cover the 59).
+- **AC-96**: English pages change in this wave on purpose: every footer gains a link to `/extension`, the
+  guides menu gains two guides, the home page gains two converters.
+- **AC-32 is amended**: the home page's body copy may be 500–1,100 words (was 1,000): twelve converters
+  each have a card and a table row there.
+- **AC-88 is amended**: a block of code (`<pre>`) is not read as copy, a block made of file extensions may
+  hold a `/`, and sixteen more names are known as names (`GIF89a`, `Photoshop 26.8`, `GitHub Releases`, …).
+- **AC-109 is amended**: the extension's build holds no WebP encoder either (`./webp` is aliased as
+  `./avif` is).
+- **Engine**: `Target` gains `webp` and `gif`; `defaultOptions('webp').quality` is 85; AVIF, WebP and GIF
+  output is read in sRGB.
+
+## Corrections
+
+- 2026-12-07, after a review of `16cc454`. Two faults of the GIF writer, both against AC-120 as it was
+  meant, each reproduced in Chromium before the change:
+  - a frame without see-through pixels was left in place (disposal 1), so the see-through pixels of the
+    frame after it showed it. Every frame is now cleared (disposal 2);
+  - an animation that plays once was written with one repeat, and played twice. It is now written without
+    the NETSCAPE2.0 block.
+- The pages, the converter's note and `llms.txt` said that frame delays are copied. They are rounded to
+  the 10 ms a GIF counts in (33 ms becomes 30 ms): the copy says so, in the three languages. Also
+  corrected: AV1 is of 2018 (2019 is AVIF), LZW is of the 1980s (1989 is GIF89a), and the build offered on
+  `/extension` is not called "signed-off": it is an unpacked zip, and nothing signs it.
+- Tests that were too weak to see the above, strengthened: AC-120 reads pixels, delays and repeats back
+  through the browser's decoder; AC-119 compares the sizes at two qualities and reaches the WASM encoder
+  in a browser; AC-121 visits the three languages. Of the phase before: AC-115 covers `/ja` and `/es` and
+  what `/` and `/about` say, AC-117 names each page.
+- The extension's release `extension-v0.1.0` was zipped from a working tree ahead of its tag. Version
+  0.1.1 is released from its own tagged commit.
+- Seen on the way and left as it is, older than this wave: in Playwright's WebKit the first frame an
+  `ImageDecoder` hands over on a page is an empty picture, so the first animation converted there has an
+  empty first frame, in every output. AC-120 leaves that one frame out in that browser (CLAUDE.md).
 
 ## Observed
 

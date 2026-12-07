@@ -162,8 +162,9 @@ function encodeFrame(rgba: Pixels, width: number, height: number, delayMs: numbe
 
   // Browsers normalize animated GIF delays below 20 ms up to 100 ms; keep 20 ms as the floor.
   const delayCs = animated ? Math.max(2, Math.round(delayMs / 10)) : 0;
-  const disposal = transparent >= 0 ? 2 : 1; // restore to background when transparent so frames don't smear
-  const gcePacked = (disposal << 2) | (transparent >= 0 ? 1 : 0);
+  // Every frame is cleared before the next (disposal 2). Each one covers the whole picture, so nothing is
+  // lost by it, and a frame left in place would show through the see-through pixels of the one after it.
+  const gcePacked = (2 << 2) | (transparent >= 0 ? 1 : 0);
   const [delayLo, delayHi] = u16(delayCs);
   const gce = Uint8Array.from([0x21, 0xf9, 0x04, gcePacked, delayLo, delayHi, transparent >= 0 ? transparent : 0, 0]);
 
@@ -193,10 +194,11 @@ export class GifWriter {
     // Logical Screen Descriptor: no global colour table (each frame carries its own local palette).
     const lsd = Uint8Array.from([wLo, wHi, hLo, hHi, 0x70, 0, 0]);
     this.parts.push(HEADER, lsd);
-    if (this.animated) {
-      const loops = options.loops ?? 0;
-      const netscapeLoops = loops === 0 ? 0 : Math.max(1, loops - 1);
-      const [lLo, lHi] = u16(netscapeLoops);
+    // `loops` counts the plays, 0 for ever. The NETSCAPE2.0 block counts the repeats after the first play,
+    // 0 for ever too, and a GIF without the block plays once.
+    const loops = options.loops ?? 0;
+    if (this.animated && loops !== 1) {
+      const [lLo, lHi] = u16(loops === 0 ? 0 : loops - 1);
       this.parts.push(NETSCAPE, Uint8Array.from([lLo, lHi, 0]));
     }
   }

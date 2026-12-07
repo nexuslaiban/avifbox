@@ -1,5 +1,6 @@
 import { expect, test, type Locator, type Page } from '@playwright/test';
 import { PNG } from 'pngjs';
+import { GifWriter } from '../../src/engine/gif';
 import { SDR_WHITE, toneMap } from '../../src/engine/hdr';
 import {
   AXE_IN_WEBKIT,
@@ -481,6 +482,69 @@ test.describe('to AVIF', () => {
 });
 
 test.describe('AVIF to WebP and AVIF to GIF', () => {
+  type Rgba = [number, number, number, number];
+
+  /** A still image as the browser the test runs in decodes it: its size, and the pixels asked for. */
+  async function decoded(page: Page, bytes: Buffer, type: string, points: [number, number][]) {
+    return page.evaluate(
+      async ({ data, type, points }) => {
+        const bitmap = await createImageBitmap(new Blob([new Uint8Array(data)], { type }));
+        const canvas = new OffscreenCanvas(bitmap.width, bitmap.height);
+        const context = canvas.getContext('2d')!;
+        context.drawImage(bitmap, 0, 0);
+        bitmap.close();
+        return {
+          size: [canvas.width, canvas.height],
+          pixels: points.map(([x, y]) => [...context.getImageData(x, y, 1, 1).data] as Rgba),
+        };
+      },
+      { data: [...bytes], type, points },
+    );
+  }
+
+  /**
+   * An animation as the browser's ImageDecoder plays it: how often it repeats, and of each frame how long
+   * it stays and the pixels asked for, drawn over what the frames before it left. Each frame is decoded once.
+   */
+  async function played(page: Page, bytes: Buffer | Uint8Array, type: string, points: [number, number][] = []) {
+    return page.evaluate(
+      async ({ data, type, points }) => {
+        // Playwright's WebKit hands over an empty picture as the first frame a page asks an ImageDecoder
+        // for, whatever the file: one frame is asked for and thrown away first.
+        const first = new ImageDecoder({ data: new Uint8Array(data), type });
+        (await first.decode({ frameIndex: 0 })).image.close();
+        first.close();
+
+        const decoder = new ImageDecoder({ data: new Uint8Array(data), type });
+        await decoder.tracks.ready;
+        await decoder.completed;
+        const track = decoder.tracks.selectedTrack!;
+        const frames = [];
+        for (let index = 0; index < track.frameCount; index++) {
+          const { image } = await decoder.decode({ frameIndex: index });
+          const canvas = new OffscreenCanvas(image.displayWidth, image.displayHeight);
+          const context = canvas.getContext('2d')!;
+          context.drawImage(image, 0, 0);
+          frames.push({
+            size: [image.displayWidth, image.displayHeight],
+            ms: (image.duration ?? 0) / 1000,
+            pixels: points.map(([x, y]) => [...context.getImageData(x, y, 1, 1).data] as Rgba),
+          });
+          image.close();
+        }
+        const repeats = track.repetitionCount;
+        decoder.close();
+        return { repeats, frames };
+      },
+      { data: [...bytes], type, points },
+    );
+  }
+
+  /** alpha.avif: opaque red on the left, see-through bottom right. */
+  const RED: [number, number] = [5, 5];
+  const HALF_BLUE: [number, number] = [40, 10];
+  const CLEAR: [number, number] = [40, 40];
+
   test('AC-119 /avif-to-webp encodes valid WebP keeping transparency and responding to quality', async ({ page }) => {
     await page.goto('/avif-to-webp');
     await expect(page.getByRole('slider', { name: 'Quality' })).toHaveValue('85');
@@ -491,73 +555,147 @@ test.describe('AVIF to WebP and AVIF to GIF', () => {
     expect(webp.subarray(8, 12).toString('ascii')).toBe('WEBP');
 
     // Decode the produced WebP in the browser and verify dimensions and alpha channel survived.
-    const check = await page.evaluate(
-      async (bytes) => {
-        const bitmap = await createImageBitmap(new Blob([new Uint8Array(bytes)], { type: 'image/webp' }));
-        const c = new OffscreenCanvas(bitmap.width, bitmap.height);
-        const ctx = c.getContext('2d')!;
-        ctx.drawImage(bitmap, 0, 0);
-        const red = [...ctx.getImageData(5, 5, 1, 1).data];
-        const clear = [...ctx.getImageData(40, 40, 1, 1).data];
-        bitmap.close();
-        return { width: c.width, height: c.height, red, clear };
-      },
-      [...webp],
-    );
-    expect([check.width, check.height]).toEqual([64, 48]);
-    expect(check.red[0]).toBeGreaterThan(200);
-    expect(check.red[3]).toBe(255);
-    expect(check.clear[3]).toBeLessThan(15);
+    const check = await decoded(page, webp, 'image/webp', [RED, CLEAR]);
+    expect(check.size).toEqual([64, 48]);
+    expect(check.pixels[0][0]).toBeGreaterThan(200);
+    expect(check.pixels[0][3]).toBe(255);
+    expect(check.pixels[1][3]).toBeLessThan(15);
 
+    // A photo, where the quality shows in the size.
+    await page.getByRole('button', { name: 'Clear all' }).click();
+    await addFiles(page, 'photo.avif');
+    await settled(page, 1);
+    const preset = await downloadNamed(page, 'photo.webp');
     await setRange(page.getByRole('slider', { name: 'Quality' }), 20);
     await settled(page, 1);
-    const smaller = await downloadNamed(page, 'alpha.webp');
-    expect(smaller.subarray(8, 12).toString('ascii')).toBe('WEBP');
+    const low = await downloadNamed(page, 'photo.webp');
+    expect(low.subarray(8, 12).toString('ascii')).toBe('WEBP');
+    expect(low.length).toBeLessThan(preset.length);
   });
 
-  test('AC-120 /avif-to-gif encodes still and animated AVIF into browser-decodable GIF89a', async ({ page }) => {
+  test('AC-119 a browser whose canvas cannot write WebP gets it from the WebAssembly encoder', async ({ page }) => {
+    // Every browser the tests run in writes WebP from a canvas; Safari does not, and answers a type it
+    // cannot write with a PNG. The conversion worker is given a canvas that answers that way, so a WebP
+    // can only come from the encoder that is loaded on demand.
+    let workers = 0;
+    await page.route('**/_astro/worker-*.js', async (route) => {
+      const response = await route.fetch();
+      workers++;
+      await route.fulfill({
+        response,
+        body: `OffscreenCanvas.prototype.convertToBlob = () => Promise.resolve(new Blob(['x'], { type: 'image/png' }));\n${await response.text()}`,
+      });
+    });
+    await page.goto('/avif-to-webp');
+    await addFiles(page, 'alpha.avif');
+    await settled(page, 1);
+    expect(workers, 'conversion workers given the canvas without WebP').toBeGreaterThan(0);
+
+    const webp = await downloadNamed(page, 'alpha.webp');
+    expect(webp.subarray(0, 4).toString('ascii')).toBe('RIFF');
+    expect(webp.subarray(8, 12).toString('ascii')).toBe('WEBP');
+    const check = await decoded(page, webp, 'image/webp', [RED, CLEAR]);
+    expect(check.size).toEqual([64, 48]);
+    expect(check.pixels[0][0]).toBeGreaterThan(200);
+    expect(check.pixels[0][3]).toBe(255);
+    expect(check.pixels[1][3]).toBeLessThan(15);
+  });
+
+  test('AC-120 /avif-to-gif encodes still and animated AVIF into browser-decodable GIF89a', async ({
+    page,
+    browserName,
+  }) => {
     await page.goto('/avif-to-gif');
     await addFiles(page, 'still.avif');
     await settled(page, 1);
     const stillGif = await downloadNamed(page, 'still.gif');
     expect(stillGif.subarray(0, 6).toString('ascii')).toBe('GIF89a');
     expect(stillGif[stillGif.length - 1]).toBe(0x3b);
-    const stillSize = await page.evaluate(
-      async (bytes) => {
-        const bitmap = await createImageBitmap(new Blob([new Uint8Array(bytes)], { type: 'image/gif' }));
-        const size = [bitmap.width, bitmap.height];
-        bitmap.close();
-        return size;
-      },
-      [...stillGif],
-    );
-    expect(stillSize).toEqual([64, 48]);
+    expect((await decoded(page, stillGif, 'image/gif', [])).size).toEqual([64, 48]);
+
+    // Transparency is on or off in a GIF: what was at least half opaque is opaque, the rest is see-through.
+    await page.getByRole('button', { name: 'Clear all' }).click();
+    await addFiles(page, 'alpha.avif');
+    await settled(page, 1);
+    const alphaGif = await decoded(page, await downloadNamed(page, 'alpha.gif'), 'image/gif', [RED, HALF_BLUE, CLEAR]);
+    expect(alphaGif).toEqual({
+      size: [64, 48],
+      pixels: [
+        [255, 0, 0, 255],
+        [0, 0, 255, 255],
+        [0, 0, 0, 0],
+      ],
+    });
 
     await page.getByRole('button', { name: 'Clear all' }).click();
     await addFiles(page, 'anim.avif');
     await settled(page, 1);
     const animGif = await downloadNamed(page, 'anim.gif');
     expect(animGif.subarray(0, 6).toString('ascii')).toBe('GIF89a');
-    expect(animGif.toString('latin1')).toContain('NETSCAPE2.0');
 
-    // Decode every frame of the animated GIF back through ImageDecoder in the real browser.
-    const frames = await page.evaluate(
-      async (bytes) => {
-        const dec = new ImageDecoder({ data: new Uint8Array(bytes), type: 'image/gif' });
-        await dec.tracks.ready;
-        await dec.completed;
-        const count = dec.tracks.selectedTrack?.frameCount ?? 0;
-        const f0 = (await dec.decode({ frameIndex: 0 })).image;
-        const f4 = (await dec.decode({ frameIndex: count - 1 })).image;
-        const info = { count, w: f0.displayWidth, h: f0.displayHeight, wLast: f4.displayWidth };
-        f0.close();
-        f4.close();
-        dec.close();
-        return info;
-      },
-      [...animGif],
-    );
-    expect(frames).toEqual({ count: 5, w: 64, h: 48, wLast: 64 });
+    // The GIF plays as the AVIF does in this browser: as many frames, each as long, repeated as often.
+    // The fixture's 200 ms a frame is a whole number of the hundredths of a second a GIF counts in.
+    const source = await played(page, fixtureBytes('anim.avif'), 'image/avif', [[32, 24]]);
+    const gif = await played(page, animGif, 'image/gif', [[32, 24]]);
+    expect(source.frames.map((frame) => frame.ms)).toEqual([200, 200, 200, 200, 200]);
+    expect(gif.frames.map((frame) => frame.ms)).toEqual(source.frames.map((frame) => frame.ms));
+    expect(gif.frames.map((frame) => frame.size)).toEqual(source.frames.map(() => [64, 48]));
+    expect(gif.repeats).toBe(source.repeats);
+    // Every frame holds its own picture: opaque, and within what 256 colours and dithering cost of the AVIF's.
+    for (const [index, frame] of gif.frames.entries()) {
+      // Not the first frame in Playwright's WebKit: the first frame a page's first ImageDecoder hands the
+      // engine there is an empty picture, whatever the output (CLAUDE.md), and the GIF holds what it was given.
+      if (browserName === 'webkit' && index === 0) continue;
+      const [mine, theirs] = [frame.pixels[0], source.frames[index].pixels[0]];
+      expect(mine[3], `frame ${index}: opaque`).toBe(255);
+      for (const channel of [0, 1, 2])
+        expect(Math.abs(mine[channel] - theirs[channel]), `frame ${index}: ${mine} for ${theirs}`).toBeLessThan(48);
+    }
+  });
+
+  test('AC-120 a browser plays the GIF of an animation as often as its source, and shows nothing of the frame before through a see-through pixel', async ({
+    page,
+    browserName,
+  }) => {
+    const SIDE = 4;
+    const solid = (colour: Rgba) => Uint8ClampedArray.from({ length: SIDE * SIDE * 4 }, (_, i) => colour[i % 4]);
+    // An opaque red frame, then a blue one whose first pixel is see-through.
+    const holed = solid([0, 0, 255, 255]);
+    holed.set([0, 0, 0, 0], 0);
+    const animation = async (plays: number) => {
+      const writer = new GifWriter(SIDE, SIDE, { loops: plays, animated: true });
+      writer.add(solid([255, 0, 0, 255]), 100);
+      writer.add(holed, 100);
+      return new Uint8Array(await writer.finish().arrayBuffer());
+    };
+
+    await page.goto('/avif-to-gif');
+    const once = await played(page, await animation(1), 'image/gif', [
+      [0, 0],
+      [1, 1],
+    ]);
+    expect(once.frames.map((frame) => frame.pixels)).toEqual([
+      [
+        [255, 0, 0, 255],
+        [255, 0, 0, 255],
+      ],
+      [
+        [0, 0, 0, 0],
+        [0, 0, 255, 255],
+      ],
+    ]);
+    // ImageDecoder counts the repeats after the first play, and for ever is Infinity. Playwright's WebKit
+    // counts the plays instead, and for ever is -1 (CLAUDE.md).
+    const plays = (repeats: number) => (browserName !== 'webkit' ? repeats + 1 : repeats === -1 ? Infinity : repeats);
+    expect(plays(once.repeats), 'played once').toBe(1);
+    for (const [asked, times] of [
+      [2, 2],
+      [3, 3],
+      [0, Infinity],
+    ])
+      expect(plays((await played(page, await animation(asked), 'image/gif')).repeats), `asked for ${asked}`).toBe(
+        times,
+      );
   });
 });
 

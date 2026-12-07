@@ -17,7 +17,7 @@
 - [AVIF to PNG](https://avifbox.com/avif-to-png): Lossless Truecolor or 256-colour Optimized PNG with alpha transparency, frame extraction, APNG and HDR tone-mapping.
 - [AVIF to JPG](https://avifbox.com/avif-to-jpg): Universal JPEG output with quality slider (1–100), background matte for transparency and HDR tone-mapping.
 - [AVIF to WebP](https://avifbox.com/avif-to-webp): Lightweight WebP output preserving alpha transparency, quality slider (1–100) and HDR tone-mapping.
-- [AVIF to GIF](https://avifbox.com/avif-to-gif): Pure client-side GIF89a conversion turning animated or still AVIF into a looping GIF with frame timing preserved.
+- [AVIF to GIF](https://avifbox.com/avif-to-gif): Pure client-side GIF89a conversion turning animated or still AVIF into one GIF with the same repeat count and frame timing to the nearest 10 ms.
 - [AVIF to APNG](https://avifbox.com/avif-to-apng): Convert animated AVIF into a single lossless animated PNG preserving frame delays and transparency.
 - [JFIF to JPG](https://avifbox.com/jfif-to-jpg): Lossless byte-for-byte rename from `.jfif` to `.jpg`, with optional re-encoding.
 - [JFIF to PNG](https://avifbox.com/jfif-to-png): Convert `.jfif` images to Truecolor or Optimized PNG.

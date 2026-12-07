@@ -18,7 +18,7 @@ export const avifVsWebp: AvifVsWebpCopy = {
   tableCaption: 'AVIFとWebPの技術的・実務的な違い',
   tableColumns: ['AVIF', 'WebP'],
   rows: [
-    ['基盤コーデック', 'AV1（Alliance for Open Media、2019年）', 'VP8 / VP8L（Google、2010年）'],
+    ['基盤コーデック', 'AV1（Alliance for Open Media、2018年）', 'VP8 / VP8L（Google、2010年）'],
     ['写真のファイルサイズ目安', '最小（JPEG比およそ50%削減）', '軽量（JPEG比およそ25〜35%削減）'],
     ['透過（アルファ）', '対応（8・10・12ビット）', '対応（8ビット）'],
     ['完全可逆モード', '対応だがWebPやPNGより大きくなりやすい', '優秀なVP8L可逆圧縮でPNGより小さくなりやすい'],

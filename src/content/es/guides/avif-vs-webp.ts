@@ -18,7 +18,7 @@ export const avifVsWebp: AvifVsWebpCopy = {
   tableCaption: 'Diferencias técnicas y prácticas entre AVIF y WebP',
   tableColumns: ['AVIF', 'WebP'],
   rows: [
-    ['Códec base', 'AV1 de Alliance for Open Media (2019)', 'VP8 / VP8L de Google (2010)'],
+    ['Códec base', 'AV1 de Alliance for Open Media (2018)', 'VP8 / VP8L de Google (2010)'],
     ['Tamaño típico en fotos', 'El menor: ~50 % más ligero que JPEG', '~25–35 % más ligero que JPEG'],
     ['Transparencia (alfa)', 'Sí: alfa completo de 8/10/12 bits', 'Sí: alfa completo de 8 bits'],
     [

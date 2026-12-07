@@ -18,7 +18,7 @@ export const avifVsWebp: AvifVsWebpCopy = {
   tableCaption: 'Technical and practical differences between AVIF and WebP',
   tableColumns: ['AVIF', 'WebP'],
   rows: [
-    ['Underlying codec', 'AV1 (Alliance for Open Media, 2019)', 'VP8 / VP8L (Google, 2010)'],
+    ['Underlying codec', 'AV1 (Alliance for Open Media, 2018)', 'VP8 / VP8L (Google, 2010)'],
     ['Typical file size (photos)', 'Smallest — ~50% smaller than JPEG', '~25–35% smaller than JPEG'],
     ['Transparency (alpha)', 'Yes — full 8/10/12-bit alpha', 'Yes — full 8-bit alpha'],
     ['True lossless mode', 'Supported, but often larger than WebP/PNG', 'Strong lossless mode (VP8L), beats PNG'],

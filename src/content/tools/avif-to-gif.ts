@@ -22,7 +22,7 @@ export const avifToGif: ToolPage = {
     },
     {
       title: 'Choose transparency handling if needed',
-      body: 'Animated AVIF files automatically export as one looping GIF with each frame’s timing preserved. Tick <strong>Fill transparent areas</strong> if your animation has soft semi-transparent edges that look cleaner over a solid background.',
+      body: 'Animated AVIF files automatically export as one animated GIF that follows each frame’s timing and repeats as often as the AVIF. Tick <strong>Fill transparent areas</strong> if your animation has soft semi-transparent edges that look cleaner over a solid background.',
     },
     {
       title: 'Download',
@@ -36,7 +36,7 @@ export const avifToGif: ToolPage = {
       ['Colours per frame', 'Millions (8-, 10- or 12-bit)', 'Up to 256 colours per frame'],
       ['File size', 'Reference — video-style AV1 compression', 'Larger, especially for long or detailed clips'],
       ['Transparency', 'Full 8-bit alpha (soft shadows)', '1-bit on/off transparency'],
-      ['Frame timing and loops', 'Stored in the container', 'Copied from the AVIF (20 ms minimum per frame)'],
+      ['Frame timing and loops', 'Stored in the container', 'From the AVIF, in GIF’s 10 ms steps (20 ms minimum)'],
       ['Chat, email and forums', 'Often blocked or shown as a download link', 'Plays inline almost everywhere'],
       ['HDR support', 'Yes (tone-mapped to SDR here)', 'No — 8-bit sRGB palette only'],
       ['Best for', 'Modern web delivery at tiny file sizes', 'Universal inline animations that work everywhere'],
@@ -63,7 +63,7 @@ export const avifToGif: ToolPage = {
       id: 'timing',
       title: 'Frame timing, looping and still images',
       body: [
-        'Each frame’s delay and the animation’s loop count are copied from the AVIF container. Very short frame delays below 20 milliseconds are floored to 20 ms because browsers and viewers normalize zero-delay GIFs inconsistently. Check frame counts and timing before converting in the <a href="/avif-viewer">AVIF viewer</a>.',
+        'Each frame’s delay and the animation’s loop count come from the AVIF container. GIF counts time in hundredths of a second, so each delay is rounded to the nearest 10 milliseconds: an animation of 30 frames a second (33 ms a frame) plays at 30 ms a frame, about a tenth faster. Very short frame delays below 20 milliseconds are raised to 20 ms because browsers and viewers normalize zero-delay GIFs inconsistently. Check frame counts and timing before converting in the <a href="/avif-viewer">AVIF viewer</a>.',
         `A still AVIF produces an ordinary single-frame GIF. In Safari, pages cannot step through animation frames because ${cite('imageDecoder', 'ImageDecoder')} is unavailable, so only the first frame is exported there; use Chrome, Edge or Firefox for multi-frame animations.`,
       ],
     },
@@ -86,7 +86,7 @@ export const avifToGif: ToolPage = {
     {
       question: 'Does AVIF to GIF preserve animation speed and looping?',
       answer:
-        'Yes. Frame delays and the repeat count (usually infinite loop) are copied from the AVIF, with a 20 ms minimum delay per frame so browsers play the speed consistently.',
+        'Closely. The repeat count (usually an infinite loop) is copied from the AVIF, and each frame delay is rounded to the nearest 10 ms, the smallest step a GIF can store, with a 20 ms minimum. An animation of 5 or 25 frames a second keeps its exact speed; one of 30 plays about a tenth faster.',
     },
     {
       question: 'Does GIF keep transparent backgrounds?',
@@ -96,7 +96,7 @@ export const avifToGif: ToolPage = {
     {
       question: 'Why is the GIF file larger than the animated AVIF?',
       answer:
-        'Animated AVIF uses modern AV1 video compression across frames, while GIF stores each frame separately with LZW compression from 1989. A much larger GIF file is expected for photographic clips.',
+        'Animated AVIF uses modern AV1 video compression across frames, while GIF stores each frame separately with LZW compression, a method from the 1980s. A much larger GIF file is expected for photographic clips.',
     },
     {
       question: 'Why did my animated AVIF turn into a still GIF in Safari?',

@@ -110,7 +110,8 @@ export const es: UiMessages = {
       'Aquí la salida AVIF es una imagen fija: cada fotograma pasa a ser un archivo independiente, y tú eliges los que quieres conservar.',
     webpStill:
       'Aquí la salida WebP es una imagen fija: cada fotograma pasa a ser un archivo independiente, y tú eliges los que quieres conservar.',
-    gifAnimated: 'Las imágenes animadas se exportan como un solo GIF animado con sus tiempos y repeticiones.',
+    gifAnimated:
+      'Las imágenes animadas se exportan como un solo GIF animado, con sus repeticiones y sus tiempos redondeados a 10 ms.',
     jpgStill:
       'Un JPG no puede moverse: cada fotograma pasa a ser un archivo independiente, y tú eliges los que quieres conservar.',
     tone: 'Mapeo de tonos HDR',

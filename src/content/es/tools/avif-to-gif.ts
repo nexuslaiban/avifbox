@@ -16,7 +16,7 @@ export const avifToGif: ToolCopy = {
     },
     {
       title: 'Ajusta la transparencia si hace falta',
-      body: 'Los AVIF animados se exportan automáticamente como un único GIF en bucle conservando el ritmo de cada fotograma. Marca <strong>Rellenar las zonas transparentes</strong> si la animación tiene sombras semitransparentes que lucen mejor sobre un fondo sólido.',
+      body: 'Los AVIF animados se exportan automáticamente como un único GIF animado que sigue el ritmo de cada fotograma y se repite tantas veces como el AVIF. Marca <strong>Rellenar las zonas transparentes</strong> si la animación tiene sombras semitransparentes que lucen mejor sobre un fondo sólido.',
     },
     {
       title: 'Descarga',
@@ -34,7 +34,7 @@ export const avifToGif: ToolCopy = {
         'Mayor, sobre todo en clips largos o con detalle',
       ],
       ['Transparencia', 'Alfa completo de 8 bits (sombras suaves)', 'Transparencia binaria de 1 bit (sí o no)'],
-      ['Tiempos y bucles', 'Guardados en el contenedor', 'Copiados del AVIF (mínimo 20 ms por fotograma)'],
+      ['Tiempos y bucles', 'Guardados en el contenedor', 'Tomados del AVIF, en pasos de 10 ms (mínimo 20 ms)'],
       [
         'Chat, correo y foros',
         'A menudo bloqueado o mostrado como adjunto',
@@ -69,7 +69,7 @@ export const avifToGif: ToolCopy = {
       id: 'timing',
       title: 'Ritmo de fotogramas, bucles e imágenes fijas',
       body: [
-        'La pausa de cada fotograma y el número de repeticiones se copian directamente del contenedor AVIF. Las pausas por debajo de 20 milisegundos se ajustan al mínimo de 20 ms porque los navegadores interpretan de forma dispar los retrasos nulos. Puedes comprobar cuántos fotogramas tiene el archivo antes en el <a href="/avif-viewer">visor AVIF</a>.',
+        'La pausa de cada fotograma y el número de repeticiones se toman del contenedor AVIF. GIF mide el tiempo en centésimas de segundo, así que cada pausa se redondea a los 10 milisegundos más cercanos: una animación de 30 fotogramas por segundo (33 ms por fotograma) pasa a 30 ms y se ve en torno a una décima parte más rápida. Las pausas por debajo de 20 milisegundos se ajustan al mínimo de 20 ms porque los navegadores interpretan de forma dispar los retrasos nulos. Puedes comprobar cuántos fotogramas tiene el archivo antes en el <a href="/avif-viewer">visor AVIF</a>.',
         `Un AVIF fijo genera un GIF normal de un solo fotograma. En Safari, las páginas no pueden recorrer los fotogramas de una animación porque no expone ${cite('imageDecoder', 'ImageDecoder')}, así que allí solo se exporta el primero; usa Chrome, Edge o Firefox para animaciones completas.`,
       ],
     },
@@ -92,7 +92,7 @@ export const avifToGif: ToolCopy = {
     {
       question: '¿Se conserva la velocidad y la repetición en bucle?',
       answer:
-        'Sí. Los tiempos entre fotogramas y el contador de bucles (normalmente infinito) se copian del AVIF, con un mínimo de 20 ms por fotograma para que todos los navegadores respeten el ritmo.',
+        'Casi siempre. El contador de bucles (normalmente infinito) se copia del AVIF, y la pausa de cada fotograma se redondea a los 10 ms más cercanos, el paso más pequeño que un GIF puede guardar, con un mínimo de 20 ms. Una animación de 5 o 25 fotogramas por segundo conserva su velocidad exacta; una de 30 se ve en torno a una décima parte más rápida.',
     },
     {
       question: '¿El GIF mantiene el fondo transparente?',
@@ -102,7 +102,7 @@ export const avifToGif: ToolCopy = {
     {
       question: '¿Por qué el archivo GIF pesa mucho más que el AVIF animado?',
       answer:
-        'El AVIF animado usa compresión de video AV1 entre fotogramas, mientras que GIF guarda cada fotograma por separado con compresión LZW de 1989. Es normal que un clip fotográfico pese mucho más en GIF.',
+        'El AVIF animado usa compresión de video AV1 entre fotogramas, mientras que GIF guarda cada fotograma por separado con compresión LZW, un método de los años ochenta. Es normal que un clip fotográfico pese mucho más en GIF.',
     },
     {
       question: '¿Por qué mi AVIF animado salió como GIF fijo en Safari?',

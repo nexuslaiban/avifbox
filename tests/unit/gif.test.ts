@@ -120,4 +120,68 @@ describe('AC-120 GIF89a container writer', () => {
     expect(delays).toEqual([2, 20]);
     expect(bytes[bytes.length - 1]).toBe(0x3b);
   });
+
+  const SIDE = 4;
+  const solid = (r: number, g: number, b: number, a = 255) =>
+    Uint8ClampedArray.from({ length: SIDE * SIDE * 4 }, (_, i) => [r, g, b, a][i % 4]);
+  const written = async (writer: GifWriter) => new Uint8Array(await writer.finish().arrayBuffer());
+  const ascii = (bytes: Uint8Array) => String.fromCharCode(...bytes);
+
+  /** Each frame's Graphic Control Extension: how the frame is cleared, whether it has a see-through colour, its delay. */
+  function controls(bytes: Uint8Array): { disposal: number; seeThrough: boolean; delayCs: number }[] {
+    const found = [];
+    for (let i = 0; i < bytes.length - 7; i++) {
+      if (bytes[i] !== 0x21 || bytes[i + 1] !== 0xf9 || bytes[i + 2] !== 0x04 || bytes[i + 7] !== 0) continue;
+      found.push({
+        disposal: (bytes[i + 3] >> 2) & 7,
+        seeThrough: (bytes[i + 3] & 1) === 1,
+        delayCs: bytes[i + 4] | (bytes[i + 5] << 8),
+      });
+    }
+    return found;
+  }
+
+  it('clears every frame of an animation before the next, so a see-through pixel never shows the frame before', async () => {
+    const holed = solid(0, 0, 255);
+    holed.set([0, 0, 0, 0], 0);
+    const writer = new GifWriter(SIDE, SIDE, { loops: 0, animated: true });
+    writer.add(solid(255, 0, 0), 100); // opaque: what the next frame's hole must not show
+    writer.add(holed, 100);
+    writer.add(solid(0, 255, 0), 100);
+    expect(controls(await written(writer)).map(({ disposal, seeThrough }) => ({ disposal, seeThrough }))).toEqual([
+      { disposal: 2, seeThrough: false },
+      { disposal: 2, seeThrough: true },
+      { disposal: 2, seeThrough: false },
+    ]);
+  });
+
+  it('plays as often as its source: no loop block for one play, one repeat fewer than the plays, 0 for ever', async () => {
+    const animation = async (loops: number) => {
+      const writer = new GifWriter(SIDE, SIDE, { loops, animated: true });
+      writer.add(solid(255, 0, 0), 100);
+      writer.add(solid(0, 0, 255), 100);
+      return written(writer);
+    };
+    // A GIF with no NETSCAPE2.0 block plays once: the first frame follows the 13 bytes of header and screen.
+    const once = await animation(1);
+    expect(ascii(once)).not.toContain('NETSCAPE2.0');
+    expect([once[13], once[14]]).toEqual([0x21, 0xf9]);
+    expect(controls(once)).toHaveLength(2);
+
+    // The block counts the repeats after the first play, at bytes 29..30.
+    const repeats = async (loops: number) => {
+      const bytes = await animation(loops);
+      expect(ascii(bytes.subarray(16, 27)), `${loops} plays`).toBe('NETSCAPE2.0');
+      return bytes[29] | (bytes[30] << 8);
+    };
+    expect(await repeats(2)).toBe(1);
+    expect(await repeats(3)).toBe(2);
+    expect(await repeats(0)).toBe(0);
+  });
+
+  it('writes delays in hundredths of a second, the only unit a GIF has: the nearest one, and no fewer than two', async () => {
+    const writer = new GifWriter(SIDE, SIDE, { loops: 0, animated: true });
+    for (const ms of [16.7, 33.3, 41.7, 50, 66.7]) writer.add(solid(1, 2, 3), ms);
+    expect(controls(await written(writer)).map(({ delayCs }) => delayCs)).toEqual([2, 3, 4, 5, 7]);
+  });
 });
