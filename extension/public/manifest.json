@@ -2,7 +2,7 @@
   "manifest_version": 3,
   "name": "AVIFBox – Save image as PNG or JPG",
   "short_name": "AVIFBox",
-  "version": "0.1.0",
+  "version": "0.1.1",
   "description": "Right-click an image and save it as PNG or JPG. AVIF, WebP and JFIF are converted on your device, never uploaded.",
   "homepage_url": "https://avifbox.com/",
   "minimum_chrome_version": "116",
