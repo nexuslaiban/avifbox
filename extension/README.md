@@ -24,7 +24,8 @@ To release a version: raise `version` in `public/manifest.json`, commit, then pu
 `extension-v<version>`. GitHub Actions runs the tests above and attaches `avifbox-extension-<version>.zip`
 to a release of that name; a tag that names another version than the manifest fails.
 
-It is not published in any store yet.
+Submitted to the Chrome Web Store (review pending); unpacked zips are attached to
+[GitHub Releases](https://github.com/nexuslaiban/avifbox/releases).
 
 ## What it asks the browser for
 

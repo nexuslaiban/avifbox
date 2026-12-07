@@ -8,31 +8,47 @@ plain static bundle with no backend.
 Live at **[avifbox.com](https://avifbox.com)**.
 
 The same engine is also a browser extension: right-click an image on any page and save it as PNG or
-JPG. It lives in [`extension/`](extension/README.md) and is not in any store yet.
+JPG. It lives in [`extension/`](extension/README.md) — submitted to the Chrome Web Store (review
+pending), with unpacked zip builds published on
+[GitHub Releases](https://github.com/nexuslaiban/avifbox/releases).
 
 ## What it does
 
-| Route                                           |                                             |
-| ----------------------------------------------- | ------------------------------------------- |
-| `/`                                             | Hub: any supported image to PNG or JPG      |
-| `/avif-to-png`, `/avif-to-jpg`                  | AVIF, including animated, 10/12-bit and HDR |
-| `/avif-to-apng`                                 | Animated AVIF to one animated PNG           |
-| `/jfif-to-jpg`, `/jfif-to-png`                  | JFIF to JPG is a lossless rename by default |
-| `/webp-to-png`, `/webp-to-jpg`                  | WebP, including animated                    |
-| `/jpg-to-avif`, `/png-to-avif`, `/webp-to-avif` | Make AVIF: 8-bit sRGB, transparency kept    |
-| `/avif-viewer`                                  | The picture, its facts, its frames; save it |
-| `/what-is-avif`, `/how-to-open-avif-file`       | Guides; the second embeds the viewer        |
-| `/about`, `/privacy`                            | What the site is, and what it can see       |
+| Route                                           |                                              |
+| ----------------------------------------------- | -------------------------------------------- |
+| `/`                                             | Hub: any supported image to PNG, JPG or AVIF |
+| `/avif-to-png`, `/avif-to-jpg`                  | AVIF, including animated, 10/12-bit and HDR  |
+| `/avif-to-apng`                                 | Animated AVIF to one animated PNG            |
+| `/jfif-to-jpg`, `/jfif-to-png`                  | JFIF to JPG is a lossless rename by default  |
+| `/webp-to-png`, `/webp-to-jpg`                  | WebP, including animated                     |
+| `/jpg-to-avif`, `/png-to-avif`, `/webp-to-avif` | Make AVIF: 8-bit sRGB, transparency kept     |
+| `/avif-viewer`                                  | The picture, its facts, its frames; save it  |
+| `/what-is-avif`, `/how-to-open-avif-file`       | Guides; the second embeds the viewer         |
+| `/about`, `/privacy`                            | What the site is, and what it can see        |
 
-The home page, the ten converters and the viewer are in Japanese and Spanish too, under `/ja` and
-`/es` (`/ja/avif-to-png`); the guides and the About pages stay in English. Every page names its
-versions to search engines, and a language menu in the header leads to them.
+The home page, the ten converters, the viewer and both guides are in Japanese and Spanish too, under
+`/ja` and `/es` (for example `/ja/avif-to-png` and `/es/how-to-open-avif-file`); only `/about` and
+`/privacy` stay in English. Every page declares its language versions to search engines, and both
+the header language menu and footer language bar lead to them.
 
 - Batches of 50 files, 50 MB each, downloadable as one ZIP
 - Animated input: one file per frame with a frame picker, or a single animated PNG
-- HDR (PQ / HLG): tone-mapped to SDR by the engine, _Keep brightness_ or _Keep colour_
+- HDR (PQ / HLG): BT.2390 tone-mapping to SDR by the engine, _Keep brightness_ or _Keep colour_
 - Optional Display P3 output with an embedded ICC profile
 - PNG presets: lossless Truecolor, or a 256-colour Optimized palette
+
+## Verifiable zero-upload privacy
+
+"Nothing is uploaded" is enforced by the browser, not just stated in copy. The site is a static
+bundle with no backend, no cookies and no third-party scripts, served with a strict Content Security
+Policy (`public/_headers`):
+
+```http
+Content-Security-Policy: default-src 'self'; script-src 'self' 'wasm-unsafe-eval'; connect-src 'self'; img-src 'self' blob: data:
+```
+
+Any attempt to contact a third-party host is blocked by the browser itself and can be verified in
+DevTools while converting files.
 
 ## Develop
 
