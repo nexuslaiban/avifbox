@@ -124,13 +124,14 @@ function sourcePrimaries(cicp: number): Chromaticities {
  * knee, then a Hermite roll-off that reaches SDR white exactly at the peak.
  */
 export function toneCurve(peak: number): (nits: number) => number {
-  if (peak <= SDR_WHITE) return (nits) => Math.min(nits, SDR_WHITE);
+  if (peak <= SDR_WHITE) return (nits) => Math.min(Math.max(nits, 0), SDR_WHITE);
   const source = nitsToPq(peak);
   const target = nitsToPq(SDR_WHITE) / source;
   const knee = 1.5 * target - 0.5;
   return (nits) => {
-    const e = Math.min(nitsToPq(nits) / source, 1);
-    if (e < knee) return nits;
+    const safe = Math.max(nits, 0);
+    const e = Math.min(nitsToPq(safe) / source, 1);
+    if (e < knee) return safe;
     const t = (e - knee) / (1 - knee);
     const t2 = t * t;
     const t3 = t2 * t;
@@ -154,6 +155,7 @@ export function measurePeak(image: HdrImage): number {
 
 const CURVE_STEPS = 4096;
 const OETF_STEPS = 16384;
+const HLG_GAIN_STEPS = 16384;
 
 const SRGB_OETF = (() => {
   const lut = new Uint8Array(OETF_STEPS + 1);
@@ -163,6 +165,42 @@ const SRGB_OETF = (() => {
   }
   return lut;
 })();
+
+let pqEotfCache: Float32Array | null = null;
+let hlgSceneCache: Float32Array | null = null;
+let hlgGainCache: Float32Array | null = null;
+
+function pqEotfLut(): Float32Array {
+  if (!pqEotfCache) {
+    const lut = new Float32Array(65536);
+    for (let i = 0; i < 65536; i++) lut[i] = pqToNits(i / 65535);
+    pqEotfCache = lut;
+  }
+  return pqEotfCache;
+}
+
+function hlgSceneLut(): Float32Array {
+  if (!hlgSceneCache) {
+    const lut = new Float32Array(65536);
+    for (let i = 0; i < 65536; i++) lut[i] = hlgToScene(i / 65535);
+    hlgSceneCache = lut;
+  }
+  return hlgSceneCache;
+}
+
+/**
+ * `HLG_PEAK * y^(HLG_GAMMA - 1)` indexed by `sqrt(y)`: within 1.4% relative error above `sy = 3.7e-9`
+ * (below that, output light is far under one 8-bit sRGB step; max 8-bit output difference vs exact pow is ≤ 1 level).
+ */
+function hlgGainLut(): Float32Array {
+  if (!hlgGainCache) {
+    const lut = new Float32Array(HLG_GAIN_STEPS + 1);
+    const exp = 2 * (HLG_GAMMA - 1);
+    for (let i = 0; i <= HLG_GAIN_STEPS; i++) lut[i] = HLG_PEAK * (i / HLG_GAIN_STEPS) ** exp;
+    hlgGainCache = lut;
+  }
+  return hlgGainCache;
+}
 
 /**
  * Tone-maps to 8-bit RGBA in the requested gamut.
@@ -177,54 +215,83 @@ export function toneMap(image: HdrImage, mode: ToneMode, gamut: Gamut): Uint8Cla
   const isPq = image.transfer === 'pq';
   const source = sourcePrimaries(image.primaries);
   const target = gamut === 'display-p3' ? PRIMARIES.p3 : PRIMARIES.bt709;
-  const m = multiply(invert(rgbToXyz(target)), rgbToXyz(source));
+  // Source and output in the same primaries: no matrix, and no colour can fall outside the gamut.
+  const sameGamut = source === target;
+  const [m0, m1, m2, m3, m4, m5, m6, m7, m8] = multiply(invert(rgbToXyz(target)), rgbToXyz(source));
   const [wr, wg, wb] = luminanceWeights(target);
   const [sr, sg, sb] = luminanceWeights(source);
 
-  // Signal -> nits (PQ) or scene light (HLG, which still needs the per-pixel OOTF gain).
-  const eotf = new Float32Array(65536);
-  for (let i = 0; i < 65536; i++) eotf[i] = isPq ? pqToNits(i / 65535) : hlgToScene(i / 65535);
+  const eotf = isPq ? pqEotfLut() : hlgSceneLut();
+  const hlgGain = isPq ? null : hlgGainLut();
 
   // Scale factor (including the division by SDR white) indexed by the 4th root of level / peak.
   const peak = measurePeak(image);
+  const invPeak = 1 / peak;
   const curve = toneCurve(peak);
   const scales = new Float32Array(CURVE_STEPS + 1);
   for (let i = 0; i <= CURVE_STEPS; i++) {
-    const level = peak * (i / CURVE_STEPS) ** 4;
+    const u = i / CURVE_STEPS;
+    const u2 = u * u;
+    const level = peak * u2 * u2;
     scales[i] = level > 0 ? curve(level) / level / SDR_WHITE : 1 / SDR_WHITE;
   }
 
-  for (let p = 0; p < data.length; p += 4) {
+  const isColour = mode === 'colour';
+  const srgbLut = SRGB_OETF;
+  const len = data.length;
+
+  for (let p = 0; p < len; p += 4) {
     let r0 = eotf[data[p]];
     let g0 = eotf[data[p + 1]];
     let b0 = eotf[data[p + 2]];
-    if (!isPq) {
-      const gain = HLG_PEAK * (sr * r0 + sg * g0 + sb * b0) ** (HLG_GAMMA - 1);
+    if (hlgGain) {
+      const sy = sr * r0 + sg * g0 + sb * b0;
+      let gain = 0;
+      if (sy > 0) {
+        const pos = Math.sqrt(sy) * HLG_GAIN_STEPS;
+        // The weights add up to 1 only as nearly as rounding lets them: were it a little more, white
+        // would land on the last entry or behind it, and the entry after that is not there.
+        const idx = pos >= HLG_GAIN_STEPS ? HLG_GAIN_STEPS - 1 : pos | 0;
+        gain = hlgGain[idx] + (hlgGain[idx + 1] - hlgGain[idx]) * (pos - idx);
+      }
       r0 *= gain;
       g0 *= gain;
       b0 *= gain;
     }
-    let r = m[0] * r0 + m[1] * g0 + m[2] * b0;
-    let g = m[3] * r0 + m[4] * g0 + m[5] * b0;
-    let b = m[6] * r0 + m[7] * g0 + m[8] * b0;
+    let r: number;
+    let g: number;
+    let b: number;
+    if (sameGamut) {
+      r = r0;
+      g = g0;
+      b = b0;
+    } else {
+      r = m0 * r0 + m1 * g0 + m2 * b0;
+      g = m3 * r0 + m4 * g0 + m5 * b0;
+      b = m6 * r0 + m7 * g0 + m8 * b0;
+    }
     const luminance = wr * r + wg * g + wb * b;
 
     // Outside the output gamut: move toward grey of the same luminance until no channel is negative.
-    const low = Math.min(r, g, b);
-    if (low < 0) {
-      const t = luminance > 0 ? luminance / (luminance - low) : 0;
-      r = luminance + t * (r - luminance);
-      g = luminance + t * (g - luminance);
-      b = luminance + t * (b - luminance);
+    if (!sameGamut) {
+      const low = r < g ? (r < b ? r : b) : g < b ? g : b;
+      if (low < 0) {
+        const t = luminance > 0 ? luminance / (luminance - low) : 0;
+        r = luminance + t * (r - luminance);
+        g = luminance + t * (g - luminance);
+        b = luminance + t * (b - luminance);
+      }
     }
 
-    const level = mode === 'colour' ? Math.max(r, g, b) : luminance;
+    const level = isColour ? (r > g ? (r > b ? r : b) : g > b ? g : b) : luminance;
     let scale = 0;
     if (level >= peak) {
       scale = 1 / level;
     } else if (level > 0) {
-      const position = Math.sqrt(Math.sqrt(level / peak)) * CURVE_STEPS;
-      const index = Math.floor(position);
+      // `level * invPeak` may round to 1 though `level < peak`, which `level / peak` may not: the
+      // last entry is then read as the end of the step before it. Dividing takes 4 to 8 % longer.
+      const position = Math.sqrt(Math.sqrt(level * invPeak)) * CURVE_STEPS;
+      const index = position >= CURVE_STEPS ? CURVE_STEPS - 1 : position | 0;
       scale = scales[index] + (scales[index + 1] - scales[index]) * (position - index);
     }
     r *= scale;
@@ -233,21 +300,22 @@ export function toneMap(image: HdrImage, mode: ToneMode, gamut: Gamut): Uint8Cla
 
     // Keep brightness: a channel still above white is desaturated toward the (in-range) luminance.
     // Keep colour never needs this — its scale already puts the brightest channel at or below white.
-    if (mode === 'brightness') {
-      const high = Math.max(r, g, b);
+    if (!isColour) {
+      const high = r > g ? (r > b ? r : b) : g > b ? g : b;
       if (high > 1) {
-        const y = Math.min(luminance * scale, 1);
-        const t = (1 - y) / (high - y);
-        r = y + t * (r - y);
-        g = y + t * (g - y);
-        b = y + t * (b - y);
+        const y = luminance * scale;
+        const yc = y > 1 ? 1 : y;
+        const t = (1 - yc) / (high - yc);
+        r = yc + t * (r - yc);
+        g = yc + t * (g - yc);
+        b = yc + t * (b - yc);
       }
     }
 
-    out[p] = SRGB_OETF[Math.round(unit(r) * OETF_STEPS)];
-    out[p + 1] = SRGB_OETF[Math.round(unit(g) * OETF_STEPS)];
-    out[p + 2] = SRGB_OETF[Math.round(unit(b) * OETF_STEPS)];
-    out[p + 3] = Math.round(data[p + 3] / 257);
+    out[p] = srgbLut[r <= 0 ? 0 : r >= 1 ? OETF_STEPS : (r * OETF_STEPS + 0.5) | 0];
+    out[p + 1] = srgbLut[g <= 0 ? 0 : g >= 1 ? OETF_STEPS : (g * OETF_STEPS + 0.5) | 0];
+    out[p + 2] = srgbLut[b <= 0 ? 0 : b >= 1 ? OETF_STEPS : (b * OETF_STEPS + 0.5) | 0];
+    out[p + 3] = ((data[p + 3] + 128) / 257) | 0;
   }
   return out;
 }

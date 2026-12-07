@@ -63,17 +63,17 @@ interface Histogram {
   /** Mean r, g, b, a per bin. */
   channels: Float64Array[];
   opaque: Uint8Array;
-  /** Bin key -> bin index, -1 when empty. */
-  binOf: Int32Array;
+  keys: Int32Array;
   hasTransparent: boolean;
 }
 
-function histogram(rgba: Pixels): Histogram {
+export function histogram(rgba: Pixels): Histogram {
   const binOf = new Int32Array(BIN_COUNT).fill(-1);
   let capacity = 4096;
   let weight = new Float64Array(capacity);
   let sums = [0, 1, 2, 3].map(() => new Float64Array(capacity));
-  const keys: number[] = [];
+  let keys = new Int32Array(capacity);
+  let size = 0;
   let hasTransparent = false;
 
   for (let p = 0; p < rgba.length; p += 4) {
@@ -82,31 +82,44 @@ function histogram(rgba: Pixels): Histogram {
       hasTransparent = true;
       continue;
     }
-    const key = binKey(rgba[p], rgba[p + 1], rgba[p + 2], a);
+    const r = rgba[p];
+    const g = rgba[p + 1];
+    const b = rgba[p + 2];
+    const key = binKey(r, g, b, a);
     let bin = binOf[key];
     if (bin < 0) {
-      bin = binOf[key] = keys.length;
-      keys.push(key);
+      bin = binOf[key] = size++;
       if (bin === capacity) {
         capacity *= 2;
         weight = grow(weight, capacity);
         sums = sums.map((s) => grow(s, capacity));
+        const nextKeys = new Int32Array(capacity);
+        nextKeys.set(keys);
+        keys = nextKeys;
       }
+      keys[bin] = key;
     }
     weight[bin]++;
-    sums[0][bin] += rgba[p];
-    sums[1][bin] += rgba[p + 1];
-    sums[2][bin] += rgba[p + 2];
+    sums[0][bin] += r;
+    sums[1][bin] += g;
+    sums[2][bin] += b;
     sums[3][bin] += a;
   }
 
-  const size = keys.length;
   const opaque = new Uint8Array(size);
+  const s0 = sums[0];
+  const s1 = sums[1];
+  const s2 = sums[2];
+  const s3 = sums[3];
   for (let bin = 0; bin < size; bin++) {
     opaque[bin] = (keys[bin] & 31) === OPAQUE_LEVEL ? 1 : 0;
-    for (const s of sums) s[bin] /= weight[bin];
+    const w = weight[bin];
+    s0[bin] /= w;
+    s1[bin] /= w;
+    s2[bin] /= w;
+    s3[bin] /= w;
   }
-  return { size, weight, channels: sums, opaque, binOf, hasTransparent };
+  return { size, weight, channels: sums, opaque, keys: keys.subarray(0, size), hasTransparent };
 }
 
 function grow(source: Float64Array, capacity: number): Float64Array<ArrayBuffer> {
@@ -191,7 +204,7 @@ function medianCut(h: Histogram, budget: number): { order: Int32Array; boxes: Bo
 }
 
 /** Float palette split into a translucent range [0, split) and an opaque range [split, size). */
-interface Centres {
+export interface Centres {
   size: number;
   split: number;
   channels: Float64Array[];
@@ -214,47 +227,169 @@ function centresOf(h: Histogram, order: Int32Array, boxes: Box[]): Centres {
   return { size: sorted.length, split, channels };
 }
 
-function nearest(k: Centres, r: number, g: number, b: number, a: number, opaque: boolean): number {
+const ALPHA_PROJ = Math.sqrt(ALPHA_WEIGHT);
+/**
+ * A projection is a sum of rounded numbers and can be off by a few 1e-13, which beside a small
+ * distance is a lot. A centre is skipped only when it is too far by more than this.
+ */
+const PRUNE_MARGIN = 1e-9;
+
+/**
+ * Centres sorted by their projection on the grey axis, so a search can stop early. By
+ * Cauchy–Schwarz a centre whose projection differs by Δ cannot be nearer than
+ *   opaque (da = 0): Δ(r+g+b)² / 3
+ *   translucent:     Δ(r+g+b+√ALPHA_WEIGHT·a)² / 4
+ * The search returns what a scan of the whole class would: the nearest centre, and of several
+ * equally near ones the first.
+ */
+interface SearchIndex {
+  proj: Float64Array;
+  r: Float64Array;
+  g: Float64Array;
+  b: Float64Array;
+  a: Float64Array;
+  orig: Int16Array;
+  split: number;
+  size: number;
+}
+
+export function buildSearchIndex(k: Centres): SearchIndex {
   const [cr, cg, cb, ca] = k.channels;
-  const from = opaque ? k.split : 0;
-  const to = opaque ? k.size : k.split;
-  let best = from;
-  let bestDistance = Infinity;
-  for (let i = from; i < to; i++) {
-    const dr = r - cr[i];
-    const dg = g - cg[i];
-    const db = b - cb[i];
-    const da = a - ca[i];
-    const distance = dr * dr + dg * dg + db * db + ALPHA_WEIGHT * da * da;
-    if (distance < bestDistance) {
-      bestDistance = distance;
-      best = i;
+  const { size, split } = k;
+  const proj = new Float64Array(size);
+  const r = new Float64Array(size);
+  const g = new Float64Array(size);
+  const b = new Float64Array(size);
+  const a = new Float64Array(size);
+  const orig = new Int16Array(size);
+
+  const fillRange = (from: number, to: number, opaque: boolean) => {
+    const idx: number[] = [];
+    for (let i = from; i < to; i++) idx.push(i);
+    const pOf = (i: number) => (opaque ? cr[i] + cg[i] + cb[i] : cr[i] + cg[i] + cb[i] + ALPHA_PROJ * ca[i]);
+    idx.sort((u, v) => pOf(u) - pOf(v) || u - v);
+    for (let j = 0; j < idx.length; j++) {
+      const i = idx[j];
+      const at = from + j;
+      proj[at] = pOf(i);
+      r[at] = cr[i];
+      g[at] = cg[i];
+      b[at] = cb[i];
+      a[at] = ca[i];
+      orig[at] = i;
+    }
+  };
+  fillRange(0, split, false);
+  fillRange(split, size, true);
+  return { proj, r, g, b, a, orig, split, size };
+}
+
+export function nearestIndexed(idx: SearchIndex, r: number, g: number, b: number, a: number, opaque: boolean): number {
+  const from = opaque ? idx.split : 0;
+  const to = opaque ? idx.size : idx.split;
+  const { proj, r: sr, g: sg, b: sb, a: sa, orig } = idx;
+  const qProj = opaque ? r + g + b : r + g + b + ALPHA_PROJ * a;
+  const invScale = opaque ? 3 : 4;
+
+  // Binary search for the closest projection to `qProj`.
+  let lo = from;
+  let hi = to;
+  while (lo < hi) {
+    const mid = (lo + hi) >>> 1;
+    if (proj[mid] < qProj) lo = mid + 1;
+    else hi = mid;
+  }
+
+  let best = orig[from];
+  let bestDist = Infinity;
+  let left = lo - 1;
+  let right = lo;
+
+  while (left >= from || right < to) {
+    if (right < to) {
+      const dp = proj[right] - qProj - PRUNE_MARGIN;
+      if (dp > 0 && dp * dp > invScale * bestDist) {
+        right = to; // every further right entry has an even larger |dp|
+      } else {
+        const dr = r - sr[right];
+        const dg = g - sg[right];
+        const db = b - sb[right];
+        let dist = dr * dr + dg * dg + db * db;
+        if (!opaque) {
+          const da = a - sa[right];
+          dist += ALPHA_WEIGHT * da * da;
+        }
+        const cand = orig[right];
+        if (dist < bestDist || (dist === bestDist && cand < best)) {
+          bestDist = dist;
+          best = cand;
+        }
+        right++;
+      }
+    }
+    if (left >= from) {
+      const dp = qProj - proj[left] - PRUNE_MARGIN;
+      if (dp > 0 && dp * dp > invScale * bestDist) {
+        left = from - 1; // every further left entry has an even larger |dp|
+      } else {
+        const dr = r - sr[left];
+        const dg = g - sg[left];
+        const db = b - sb[left];
+        let dist = dr * dr + dg * dg + db * db;
+        if (!opaque) {
+          const da = a - sa[left];
+          dist += ALPHA_WEIGHT * da * da;
+        }
+        const cand = orig[left];
+        if (dist < bestDist || (dist === bestDist && cand < best)) {
+          bestDist = dist;
+          best = cand;
+        }
+        left--;
+      }
     }
   }
   return best;
 }
 
-/** Lloyd iterations over the histogram; returns the final bin -> centre assignment. */
-function refine(h: Histogram, k: Centres): Int16Array {
+/** Lloyd iterations over the histogram; returns the final bin -> centre assignment and search index. */
+function refine(h: Histogram, k: Centres): { assignment: Int16Array; index: SearchIndex } {
   const assignment = new Int16Array(h.size);
   const [hr, hg, hb, ha] = h.channels;
+  let index = buildSearchIndex(k);
   for (let round = 0; round <= KMEANS_ROUNDS; round++) {
-    const sums = [0, 1, 2, 3].map(() => new Float64Array(k.size));
+    const s0 = new Float64Array(k.size);
+    const s1 = new Float64Array(k.size);
+    const s2 = new Float64Array(k.size);
+    const s3 = new Float64Array(k.size);
     const weights = new Float64Array(k.size);
     for (let bin = 0; bin < h.size; bin++) {
-      const centre = nearest(k, hr[bin], hg[bin], hb[bin], ha[bin], h.opaque[bin] === 1);
+      const r = hr[bin];
+      const g = hg[bin];
+      const b = hb[bin];
+      const a = ha[bin];
+      const centre = nearestIndexed(index, r, g, b, a, h.opaque[bin] === 1);
       assignment[bin] = centre;
       const w = h.weight[bin];
       weights[centre] += w;
-      for (let c = 0; c < 4; c++) sums[c][centre] += w * h.channels[c][bin];
+      s0[centre] += w * r;
+      s1[centre] += w * g;
+      s2[centre] += w * b;
+      s3[centre] += w * a;
     }
     if (round === KMEANS_ROUNDS) break; // last pass only assigns, so `assignment` matches the final centres
+    const [cr, cg, cb, ca] = k.channels;
     for (let i = 0; i < k.size; i++) {
-      if (weights[i] === 0) continue;
-      for (let c = 0; c < 4; c++) k.channels[c][i] = sums[c][i] / weights[i];
+      const w = weights[i];
+      if (w === 0) continue;
+      cr[i] = s0[i] / w;
+      cg[i] = s1[i] / w;
+      cb[i] = s2[i] / w;
+      ca[i] = s3[i] / w;
     }
+    index = buildSearchIndex(k);
   }
-  return assignment;
+  return { assignment, index };
 }
 
 /** Lossy reduction to at most `maxColors` colours (minimum 3) with Floyd–Steinberg dithering. */
@@ -266,20 +401,26 @@ export function quantize(rgba: Pixels, width: number, height: number, maxColors 
 
   const { order, boxes } = medianCut(h, Math.max(2, maxColors - reserved));
   const k = centresOf(h, order, boxes);
-  const assignment = refine(h, k);
+  const { assignment, index } = refine(h, k);
 
   const colors = new Uint8Array((k.size + reserved) * 4);
+  const [cr, cg, cb, ca] = k.channels;
   for (let i = 0; i < k.size; i++) {
-    for (let c = 0; c < 4; c++) colors[(i + reserved) * 4 + c] = Math.round(k.channels[c][i]);
+    const o = (i + reserved) * 4;
+    colors[o] = Math.round(cr[i]);
+    colors[o + 1] = Math.round(cg[i]);
+    colors[o + 2] = Math.round(cb[i]);
+    colors[o + 3] = Math.round(ca[i]);
   }
 
   // Bin key -> centre. Seeded from the histogram; bins only reached through dithering fill in lazily.
   const centreOf = new Int16Array(BIN_COUNT).fill(-1);
-  for (let key = 0; key < BIN_COUNT; key++) if (h.binOf[key] >= 0) centreOf[key] = assignment[h.binOf[key]];
+  for (let bin = 0; bin < h.size; bin++) centreOf[h.keys[bin]] = assignment[bin];
 
   const row = (width + 2) * 3;
   let errors = new Float32Array(row);
   let nextErrors = new Float32Array(row);
+
   for (let y = 0, i = 0, p = 0; y < height; y++) {
     for (let x = 0; x < width; x++, i++, p += 4) {
       const a = rgba[p + 3];
@@ -290,17 +431,25 @@ export function quantize(rgba: Pixels, width: number, height: number, maxColors 
       const b = clamp(rgba[p + 2] + errors[e + 2]);
       const key = binKey(r, g, b, a);
       let centre = centreOf[key];
-      if (centre < 0) centre = centreOf[key] = nearest(k, r, g, b, a, a === 255);
+      if (centre < 0) centre = centreOf[key] = nearestIndexed(index, r, g, b, a, a === 255);
       indices[i] = centre + reserved;
 
       const scale = (DITHER * a) / 255 / 16;
-      for (let c = 0; c < 3; c++) {
-        const error = ((c === 0 ? r : c === 1 ? g : b) - k.channels[c][centre]) * scale;
-        errors[e + 3 + c] += error * 7;
-        nextErrors[e - 3 + c] += error * 3;
-        nextErrors[e + c] += error * 5;
-        nextErrors[e + 3 + c] += error;
-      }
+      const er = (r - cr[centre]) * scale;
+      const eg = (g - cg[centre]) * scale;
+      const eb = (b - cb[centre]) * scale;
+      errors[e + 3] += er * 7;
+      errors[e + 4] += eg * 7;
+      errors[e + 5] += eb * 7;
+      nextErrors[e - 3] += er * 3;
+      nextErrors[e - 2] += eg * 3;
+      nextErrors[e - 1] += eb * 3;
+      nextErrors[e] += er * 5;
+      nextErrors[e + 1] += eg * 5;
+      nextErrors[e + 2] += eb * 5;
+      nextErrors[e + 3] += er;
+      nextErrors[e + 4] += eg;
+      nextErrors[e + 5] += eb;
     }
     const swap = errors;
     errors = nextErrors;
