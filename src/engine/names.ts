@@ -2,7 +2,7 @@ import type { Target } from './types';
 
 /** File name without its last extension, safe to use as a download or ZIP entry name. */
 export function stem(fileName: string): string {
-  const clean = fileName.replace(/[\\/:*?"<>|\u0000-\u001f]/g, '_');
+  const clean = fileName.replace(/[\\/:*?"<>|\u0000-\u001f\u007f-\u009f]/g, '_');
   const dot = clean.lastIndexOf('.');
   return (dot > 0 ? clean.slice(0, dot) : clean) || 'image';
 }
@@ -27,6 +27,7 @@ export function uniqueNames(names: string[]): string[] {
   const taken = new Set<string>();
   return names.map((name) => {
     const dot = name.lastIndexOf('.');
-    return uniqueStem(name.slice(0, dot), taken) + name.slice(dot);
+    const end = dot > 0 ? dot : name.length; // without an extension the whole name is the stem, as in `stem`
+    return uniqueStem(name.slice(0, end), taken) + name.slice(end);
   });
 }

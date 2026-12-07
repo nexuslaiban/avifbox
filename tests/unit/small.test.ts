@@ -73,6 +73,10 @@ describe('names (AC-20)', () => {
 
   it('replaces characters that are unsafe in file and ZIP entry names', () => {
     expect(stem('a/b\\c:d.avif')).toBe('a_b_c_d');
+    // AC-106: control characters past ASCII's first 32, which are DEL and the C1 block (U+0080 to U+009F).
+    expect(stem('a\u007fb\u0085c\u009fd.avif')).toBe('a_b_c_d');
+    // What comes right behind them, the no-break space and the accented letters, is kept.
+    expect(stem('caf\u00e9\u00a0\u00ff.avif')).toBe('caf\u00e9\u00a0\u00ff');
   });
 
   it('de-duplicates stems', () => {
@@ -101,6 +105,19 @@ describe('uniqueNames', () => {
       'anim-001 (2).png',
       'ANIM-001 (3).png',
       'photo.jpg',
+    ]);
+  });
+
+  it('AC-106 tells names apart by what stands before the extension, so two formats of one name differ too', () => {
+    expect(uniqueNames(['a.png', 'a.jpg', 'A.PNG'])).toEqual(['a.png', 'a (2).jpg', 'A (3).PNG']);
+  });
+
+  it('AC-106 takes a name without an extension whole', () => {
+    expect(uniqueNames(['photo', 'photo', '.hidden', '.hidden'])).toEqual([
+      'photo',
+      'photo (2)',
+      '.hidden',
+      '.hidden (2)',
     ]);
   });
 });

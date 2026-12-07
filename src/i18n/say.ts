@@ -9,6 +9,12 @@ export type Message = string | Plural;
 /** Marks a message of a catalog as one that counts, so that every language may give its own forms. */
 export const plural = (forms: Plural): Plural => forms;
 
+/**
+ * Whether `values` was given `name` itself, and does not merely inherit it as every object inherits
+ * `toString`. Not `Object.hasOwn`: Chrome before 93 has none, and the converter does not ask for it.
+ */
+const given = (values: object, name: string): boolean => Object.prototype.hasOwnProperty.call(values, name);
+
 /** The text of `message` for `count`, by the plural rules of `lang`. */
 function form(lang: string, message: Message, count: unknown): string {
   if (typeof message === 'string') return message;
@@ -24,7 +30,7 @@ export function say(lang: string, message: Plural, values: Record<string, string
 export function say(lang: string, message: string, values?: Record<string, string | number>): string;
 export function say(lang: string, message: Message, values: Record<string, string | number> = {}): string {
   return form(lang, message, values.count).replace(/\{(\w+)\}/g, (placeholder, name: string) =>
-    name in values ? String(values[name]) : placeholder,
+    given(values, name) ? String(values[name]) : placeholder,
   );
 }
 
@@ -45,7 +51,7 @@ export function parts<T>(lang: string, message: Message, values: Record<string, 
     .filter((piece) => piece !== '')
     .map((piece) => {
       const name = /^\{(\w+)\}$/.exec(piece)?.[1];
-      if (name === undefined || !(name in values)) return piece;
+      if (name === undefined || !given(values, name)) return piece;
       const value = values[name];
       return typeof value === 'number' ? String(value) : value;
     });

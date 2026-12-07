@@ -1,4 +1,4 @@
-import { describe, expect, it } from 'vitest';
+import { describe, expect, it, vi } from 'vitest';
 import { parts, plural, say } from '../../src/i18n/say';
 import { UI } from '../../src/i18n/catalogs';
 import { en } from '../../src/i18n/ui/en';
@@ -42,6 +42,27 @@ describe('a message', () => {
     // The types ask for the count of a message that counts (`pnpm check`); without it `other` is said.
     // @ts-expect-error -- no `count`
     expect(say('en', UI.en.row.chosen, { chosen: 1, total: 1 })).toBe('1 of 1 frames selected');
+  });
+});
+
+describe('a message in an older browser', () => {
+  // Chrome has had `Object.hasOwn` since 93. The module is loaded again without it, as that browser
+  // loads it: a reference kept when the module loads fails there as much as a call does.
+  it('AC-107 has its placeholders filled without Object.hasOwn, which the converter does not ask a browser for', async () => {
+    const hasOwn = Object.hasOwn;
+    Object.hasOwn = undefined as never;
+    let said: unknown;
+    let cut: unknown;
+    try {
+      vi.resetModules();
+      const older = await import('../../src/i18n/say');
+      said = older.say('en', '{done} of {total}', { done: 2, total: 5 });
+      cut = older.parts('en', 'Press {key}', { key: 'Enter' });
+    } finally {
+      Object.hasOwn = hasOwn;
+    }
+    expect(said).toBe('2 of 5');
+    expect(cut).toEqual(['Press ', 'Enter']);
   });
 });
 

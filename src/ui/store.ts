@@ -131,12 +131,19 @@ export class ConverterStore {
   }
 
   private start(item: Item): void {
+    let finished = false;
     const job = this.runner.submit(item.file, this.state.options, {
       onEvent: (event) => this.patch(item.id, (current) => applyEvent(current, event, this.state.options)),
-      onDone: () => this.finish(item.id, { status: 'done' }),
-      onError: (error) => this.finish(item.id, { status: 'error', error }),
+      onDone: () => {
+        finished = true;
+        this.finish(item.id, { status: 'done' });
+      },
+      onError: (error) => {
+        finished = true;
+        this.finish(item.id, { status: 'error', error });
+      },
     });
-    this.jobs.set(item.id, job);
+    if (!finished) this.jobs.set(item.id, job);
   }
 
   private finish(id: number, patch: Partial<Item>): void {
