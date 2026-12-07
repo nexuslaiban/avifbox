@@ -1,7 +1,7 @@
 import { defineConfig } from 'astro/config';
 import preact from '@astrojs/preact';
 import sitemap from '@astrojs/sitemap';
-import { GUIDE_DATES } from './src/content/dates.ts';
+import { lastmodOf } from './src/content/dates.ts';
 
 // Clean URLs (`/avif-to-png`) on any static host: one HTML file per route, no trailing slash.
 export default defineConfig({
@@ -11,10 +11,10 @@ export default defineConfig({
   integrations: [
     preact(),
     sitemap({
-      // Only the guides carry a date: a lastmod nobody maintains is worse than none.
+      // Truthful lastmod from `src/content/dates.ts`: guides, privacy and every canonical page.
       serialize(item) {
-        const dates = GUIDE_DATES[new URL(item.url).pathname];
-        return dates ? { ...item, lastmod: dates.updated } : item;
+        const lastmod = lastmodOf(new URL(item.url).pathname);
+        return lastmod ? { ...item, lastmod } : item;
       },
     }),
   ],

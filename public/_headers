@@ -22,6 +22,7 @@
 
 /samples/*
   Cache-Control: public, max-age=86400
+  X-Robots-Tag: noindex
 
 /logo.svg
   Cache-Control: public, max-age=86400

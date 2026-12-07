@@ -82,7 +82,7 @@ export const webpToJpg: ToolCopy = {
       title: '無料でプライバシーも守れる一括変換',
       body: [
         ...LIMITS_AND_PRIVACY.body,
-        'AVIFファイルもお持ちですか？<a href="/avif-to-jpg">AVIF→JPG変換</a>も同じ使い方で、HDRにも対応しています。',
+        'AVIFファイルもお持ちですか？<a href="/avif-to-jpg">AVIF→JPG変換</a>も同じ使い方で、HDRにも対応しています。Webサイト向けにWebPをAVIFへ移行するなら、<a href="/webp-to-avif">WebP→AVIF変換</a>を使ってください。',
       ],
     },
   ],

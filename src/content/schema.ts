@@ -60,6 +60,7 @@ export function articleSchema(page: {
   description: string;
   published: string;
   updated: string;
+  inLanguage?: string;
 }): object {
   return {
     '@context': 'https://schema.org',
@@ -67,10 +68,24 @@ export function articleSchema(page: {
     headline: page.headline,
     description: page.description,
     url: `${SITE.url}${page.path}`,
+    ...(page.inLanguage ? { inLanguage: page.inLanguage } : {}),
     datePublished: page.published,
     dateModified: page.updated,
     author: publisher,
     publisher,
+  };
+}
+
+export function breadcrumbSchema(items: { name: string; path: string }[]): object {
+  return {
+    '@context': 'https://schema.org',
+    '@type': 'BreadcrumbList',
+    itemListElement: items.map((item, index) => ({
+      '@type': 'ListItem',
+      position: index + 1,
+      name: item.name,
+      item: new URL(item.path, SITE.url).href,
+    })),
   };
 }
 

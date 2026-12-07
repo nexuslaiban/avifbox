@@ -107,7 +107,7 @@ export const avifToPng: ToolCopy = {
     {
       question: 'AVIFファイルがWindowsのフォトやPhotoshopで開けないのはなぜですか？',
       answer:
-        'AVIFは2019年に登場した形式で、古いソフトは対応しないままです。<a href="/how-to-open-avif-file">AVIFファイルの開き方</a>（英語）を参照するか、PNGに変換すればどこでも開けます。',
+        'AVIFは2019年に登場した形式で、古いソフトは対応しないままです。<a href="/how-to-open-avif-file">AVIFファイルの開き方</a>を参照するか、PNGに変換すればどこでも開けます。',
     },
     {
       question: 'アニメーションAVIFをPNGに変換できますか？',
@@ -124,7 +124,7 @@ export const avifToPng: ToolCopy = {
     {
       question: 'PNGではなくJPGやWebPに変換したほうがいいですか？',
       answer:
-        '透過、スクリーンショット、グラフィック、これから編集するものにはPNGが向いています。見たり共有したりするだけの写真なら、<a href="/avif-to-jpg">JPG</a>のほうがはるかに小さくなります。WebPはさらに小さいものの、受け付けてくれる環境はJPGより限られます。',
+        '透過、スクリーンショット、グラフィック、これから編集するものにはPNGが向いています。見たり共有したりするだけの写真なら、<a href="/avif-to-jpg">JPG</a>のほうがはるかに小さくなります。WebPはさらに小さいものの、受け付けてくれる環境はJPGより限られます。逆にWebサイト用にPNGを軽くしたいときは、<a href="/png-to-avif">PNG→AVIF変換</a>で透過を保ったまま圧縮できます。',
     },
   ],
   input: 'AVIF（8・10・12ビット、HDR、アニメーション）',

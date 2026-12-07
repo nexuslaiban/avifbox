@@ -75,7 +75,7 @@ export const avifToJpg: ToolCopy = {
       id: 'open',
       title: 'Cuando el AVIF simplemente no se abre',
       body: [
-        'Convertir es la forma más rápida de sortear los programas que no leen AVIF. Si prefieres abrir el archivo tal cual, el <a href="/avif-viewer">visor AVIF</a> lo muestra en tu navegador, y la guía para <a href="/how-to-open-avif-file">abrir archivos AVIF</a> (en inglés) cubre Windows, Mac, iPhone, Android y Photoshop.',
+        'Convertir es la forma más rápida de sortear los programas que no leen AVIF. Si prefieres abrir el archivo tal cual, el <a href="/avif-viewer">visor AVIF</a> lo muestra en tu navegador, y la guía para <a href="/how-to-open-avif-file">abrir archivos AVIF</a> cubre Windows, Mac, iPhone, Android y Photoshop.',
       ],
     },
     LIMITS_AND_PRIVACY,
@@ -109,7 +109,7 @@ export const avifToJpg: ToolCopy = {
     {
       question: '¿Por qué mi JPG pesa más que el AVIF?',
       answer:
-        'AVIF comprime más o menos el doble que JPG, así que es normal que el archivo crezca algo. Baja el control de calidad para equilibrar tamaño y detalle.',
+        'AVIF comprime más o menos el doble que JPG, así que es normal que el archivo crezca algo. Baja el control de calidad para equilibrar tamaño y detalle. ¿Vas en sentido contrario para una web? <a href="/jpg-to-avif">JPG a AVIF</a> reduce tus fotos JPG.',
     },
     {
       question: '¿El JPG conserva los datos EXIF?',

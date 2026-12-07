@@ -423,6 +423,30 @@ img {
   gap: 0.25rem;
 }
 
+.site-footer .footer-langs {
+  grid-column: 1 / -1;
+}
+
+.site-footer .footer-langs ul {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.4rem 1.25rem;
+}
+
+.site-footer .footer-langs a {
+  display: inline-flex;
+  align-items: center;
+  min-height: 24px;
+  font: 0.86rem/1.4 var(--font-mono);
+  text-decoration: none;
+  border-bottom: 2px solid transparent;
+}
+
+.site-footer .footer-langs a[aria-current='true'],
+.site-footer .footer-langs a:hover {
+  border-bottom-color: var(--accent);
+}
+
 .site-footer .fine {
   grid-column: 1 / -1;
   border-top: 1px dashed var(--rule-soft);
@@ -711,6 +735,8 @@ img {
 
 .doc h2 {
   font-size: clamp(2rem, 4.6vw, 3.1rem);
+  min-width: 0;
+  overflow-wrap: anywhere;
 }
 
 .doc h3 {

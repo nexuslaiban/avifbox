@@ -75,7 +75,7 @@ export const webpToPng: ToolCopy = {
       id: 'animated',
       title: 'WebP animado',
       body: [
-        `Los WebP animados se decodifican fotograma a fotograma. Guarda cada fotograma como un PNG numerado y desmarca los que no necesites, o elige <strong>PNG animado</strong> para tener un único archivo que se siga reproduciendo. El ${cite('imageDecoder', 'acceso a los fotogramas')} funciona en Chrome, Edge y Firefox; en Safari, que no da acceso a los fotogramas a las páginas web, se convierte el primero.`,
+        `Los WebP animados se decodifican fotograma a fotograma. Guarda cada fotograma como un PNG numerado y desmarca los que no necesites, o elige <strong>PNG animado</strong> para tener un único archivo que se siga reproduciendo. Para archivos AVIF animados, <a href="/avif-to-apng">AVIF a APNG</a> hace lo mismo. El ${cite('imageDecoder', 'acceso a los fotogramas')} funciona en Chrome, Edge y Firefox; en Safari, que no da acceso a los fotogramas a las páginas web, se convierte el primero.`,
       ],
     },
     {
@@ -83,7 +83,7 @@ export const webpToPng: ToolCopy = {
       title: 'Conversión por lotes, gratis y privada',
       body: [
         ...LIMITS_AND_PRIVACY.body,
-        '¿Tienes también archivos AVIF? El <a href="/avif-to-png">convertidor AVIF a PNG</a> funciona igual y además admite HDR.',
+        '¿Tienes también archivos AVIF? El <a href="/avif-to-png">convertidor AVIF a PNG</a> funciona igual y además admite HDR. ¿Quieres imágenes aún más ligeras para la web desde WebP? Usa <a href="/webp-to-avif">WebP a AVIF</a>.',
       ],
     },
   ],

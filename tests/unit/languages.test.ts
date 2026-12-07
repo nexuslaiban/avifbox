@@ -12,8 +12,10 @@ describe('the languages of the site', () => {
     ]);
   });
 
-  it('AC-83 have versions of the home page, the tool pages and the viewer, and of nothing else', () => {
-    expect([...TRANSLATED].sort()).toEqual(['/', ...tools.map((tool) => `/${tool.slug}`), '/avif-viewer'].sort());
+  it('AC-83 have versions of the home page, the tool pages, the viewer and the guides, and of nothing else', () => {
+    expect([...TRANSLATED].sort()).toEqual(
+      ['/', ...tools.map((tool) => `/${tool.slug}`), '/avif-viewer', '/what-is-avif', '/how-to-open-avif-file'].sort(),
+    );
   });
 });
 
@@ -30,13 +32,15 @@ describe('the address of a page in a language', () => {
     expect(localPath('ja', '/avif-to-png')).toBe('/ja/avif-to-png');
     expect(localPath('ja', '/avif-to-png?x=1#hdr')).toBe('/ja/avif-to-png?x=1#hdr');
     expect(localPath('es', '/avif-viewer')).toBe('/es/avif-viewer');
+    expect(localPath('ja', '/what-is-avif')).toBe('/ja/what-is-avif');
+    expect(localPath('es', '/how-to-open-avif-file#windows')).toBe('/es/how-to-open-avif-file#windows');
     expect(localPath('es', '/?x=1')).toBe('/es?x=1');
   });
 
   it('AC-83 is left as it is where there is no version, or where it is no address of a page of the site', () => {
     for (const href of [
       '/about#contact',
-      '/what-is-avif',
+      '/privacy',
       '/samples/photo.avif',
       '#formats',
       '/ja/avif-to-png',
@@ -52,14 +56,14 @@ describe('the address of a page in a language', () => {
 
 describe('a link in the copy of a page', () => {
   const html =
-    'See <a href="/avif-to-jpg">AVIF to JPG</a>, <a href="/what-is-avif">What is AVIF?</a>, ' +
-    '<a href="/how-to-open-avif-file">cómo abrir</a>, <a href="https://caniuse.com/avif">caniuse</a>, ' +
+    'See <a href="/avif-to-jpg">AVIF to JPG</a>, <a href="/about">About AVIFBox</a>, ' +
+    '<a href="/privacy">privacidad</a>, <a href="https://caniuse.com/avif">caniuse</a>, ' +
     '<a href="/samples/photo.avif">a sample</a> and <a href="/about#contact">contact</a>.';
 
   it('AC-89 leads to the version in the language, or to the English page and says it is English', () => {
     expect(localHtml('es', html)).toBe(
-      'See <a href="/es/avif-to-jpg">AVIF to JPG</a>, <a href="/what-is-avif" hreflang="en" lang="en">What is AVIF?</a>, ' +
-        '<a href="/how-to-open-avif-file" hreflang="en">cómo abrir</a>, <a href="https://caniuse.com/avif">caniuse</a>, ' +
+      'See <a href="/es/avif-to-jpg">AVIF to JPG</a>, <a href="/about" hreflang="en" lang="en">About AVIFBox</a>, ' +
+        '<a href="/privacy" hreflang="en">privacidad</a>, <a href="https://caniuse.com/avif">caniuse</a>, ' +
         '<a href="/samples/photo.avif">a sample</a> and <a href="/about#contact" hreflang="en">contact</a>.',
     );
   });
@@ -93,16 +97,16 @@ describe('a link to a page of the site, by its English address', () => {
   });
 
   it('AC-89 leads to an English-only page under its English name, marked English', () => {
-    expect(pageLink('ja', '/what-is-avif', names)).toEqual({
-      href: '/what-is-avif',
-      label: 'What is AVIF?',
+    expect(pageLink('ja', '/about', names)).toEqual({
+      href: '/about',
+      label: 'About AVIFBox',
       lang: 'en',
       hreflang: 'en',
     });
   });
 
   it('AC-89 is a plain link on an English page', () => {
-    expect(pageLink('en', '/what-is-avif', names)).toEqual({ href: '/what-is-avif', label: 'What is AVIF?' });
+    expect(pageLink('en', '/about', names)).toEqual({ href: '/about', label: 'About AVIFBox' });
     expect(pageLink('en', '/avif-to-png', { '/avif-to-png': 'AVIF to PNG' })).toEqual({
       href: '/avif-to-png',
       label: 'AVIF to PNG',

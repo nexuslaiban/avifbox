@@ -1,4 +1,6 @@
 import type { PageCopy } from '../types';
+import { howToOpenAvif } from './guides/how-to-open-avif-file';
+import { whatIsAvif } from './guides/what-is-avif';
 import { home } from './home';
 import { avifToPng } from './tools/avif-to-png';
 import { avifToJpg } from './tools/avif-to-jpg';
@@ -16,6 +18,7 @@ import { viewer } from './viewer';
 export const ja: PageCopy = {
   home,
   viewer,
+  guides: { whatIsAvif, howToOpenAvif },
   tools: {
     'avif-to-png': avifToPng,
     'avif-to-jpg': avifToJpg,

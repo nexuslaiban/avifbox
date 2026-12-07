@@ -14,6 +14,11 @@ describe('response headers', () => {
     expect(hostHeaders()['/*']['X-Frame-Options']).toBe('DENY');
   });
 
+  it('AC-111 keeps downloadable sample binaries out of page indexation', () => {
+    expect(hostHeaders()['/samples/*']['X-Robots-Tag']).toBe('noindex');
+    expect(hostHeaders()['/samples/*']['Cache-Control']).toBe('public, max-age=86400');
+  });
+
   it('reads the file as the host does: the rules that were there are still found', () => {
     const rules = hostHeaders();
     expect(rules['/*']['X-Content-Type-Options']).toBe('nosniff');

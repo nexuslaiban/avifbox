@@ -5,10 +5,10 @@ import { BATCH_FAQ, LIMITS, PRIVACY_FAQ } from './shared';
 export const home: HomeCopy = {
   title: 'AVIF変換ツール — AVIFをPNG・JPGに無料変換、アップロード不要 | AVIFBox',
   description:
-    '無料のAVIF変換ツール。AVIF・JFIF・WebP画像をブラウザでPNGやJPGに変換します。50ファイルを一括変換、アニメーションとHDRにも対応。何もアップロードされません。',
+    '無料のAVIF変換ツール。AVIF・JFIF・WebPをPNGやJPGに、JPG・PNG・WebPをAVIFへブラウザで一括変換。アニメーションとHDR対応、アップロード不要。',
   h1: 'AVIF<em>変換ツール</em>',
-  lede: 'AVIFはもちろん、JFIFやWebPもPNGやJPGに変換できます。処理はお使いのブラウザ自身が行うので、画像がアップロードされることはありません。',
-  sourceLabel: 'AVIF・JFIF・WebP',
+  lede: 'AVIF・JFIF・WebPをPNGやJPGに変換でき、JPG・PNG・WebPからAVIFの作成にも対応。処理はお使いのブラウザで行われ、画像はアップロードされません。',
+  sourceLabel: 'AVIF・JPG・PNG・WebP・JFIF',
   convertersTitle: '変換ツールを選ぶ',
   blurbs: {
     'avif-to-png':
@@ -27,11 +27,11 @@ export const home: HomeCopy = {
   steps: [
     {
       title: '画像を追加',
-      body: `AVIF・JFIF・WebPファイルをボックスにドロップするか、<strong>ファイルを選択</strong>を押すか、Ctrl+Vで貼り付けます（${LIMITS}）。変換はすぐに始まります。`,
+      body: `AVIF・JPG・PNG・WebP・JFIFファイルをボックスにドロップするか、<strong>ファイルを選択</strong>を押すか、Ctrl+Vで貼り付けます（${LIMITS}）。変換はすぐに始まります。`,
     },
     {
-      title: 'PNGかJPGを選ぶ',
-      body: 'PNGはすべてのピクセルと透過を保ちます。JPGはずっと小さく、どんな環境でも開けます。いつでも切り替えられ、変換結果とそのサイズはその場で更新されます。',
+      title: 'PNG・JPG・AVIFを選ぶ',
+      body: 'PNGはすべてのピクセルと透過を保ち、JPGはどこでも開け、AVIFはWeb向けに写真を軽量化します。いつでも切り替えられ、結果とサイズはその場で更新されます。',
     },
     {
       title: 'ダウンロード',
@@ -76,12 +76,12 @@ export const home: HomeCopy = {
     {
       question: 'AVIF変換ツールとは何ですか？',
       answer:
-        'AVIF画像をPNGやJPGなどの従来の形式で保存し直し、AVIFを読めないソフトでも開けるようにするツールです。同じボックスで、<a href="/jfif-to-jpg">JFIFをJPGに</a>、<a href="/webp-to-jpg">WebPをJPGに</a>変換することもできます。',
+        'AVIF画像をPNGやJPGに変換して古いソフトでも開けるようにしたり、JPG・PNG・WebPからWeb向けにAVIFを作成したりするツールです。同じボックスで、<a href="/jfif-to-jpg">JFIFをJPGに</a>、<a href="/webp-to-jpg">WebPをJPGに</a>変換することもできます。',
     },
     {
       question: 'AVIFファイルをJPGやPNGに変換するにはどうすればいいですか？',
       answer:
-        'このページ上部のボックスにファイルをドロップし、PNGかJPGを選んで、結果をダウンロードしてください。インストールするものも、作成するアカウントもありません。',
+        'このページ上部のボックスにファイルをドロップし、PNG・JPG・AVIFのいずれかを選んで結果をダウンロードしてください。インストールもアカウント作成も不要です。',
     },
     {
       question: 'AVIFはPNGとJPGのどちらに変換すべきですか？',
@@ -107,7 +107,7 @@ export const home: HomeCopy = {
     {
       question: 'AVIFファイルとは何ですか？',
       answer:
-        'AV1動画コーデックで圧縮された画像で、見た目が同じJPGのおよそ半分のサイズになるのが一般的です。形式については<a href="/what-is-avif">AVIFとは</a>（英語）で、AVIFを読めるプログラムについては<a href="/how-to-open-avif-file">AVIFファイルの開き方</a>（英語）で説明しています。',
+        'AV1動画コーデックで圧縮された画像で、見た目が同じJPGのおよそ半分のサイズになるのが一般的です。形式については<a href="/what-is-avif">AVIFとは？</a>で、AVIFを読めるプログラムについては<a href="/how-to-open-avif-file">AVIFファイルの開き方</a>で説明しています。',
     },
   ],
   guidesTitle: 'AVIFは初めてですか？',

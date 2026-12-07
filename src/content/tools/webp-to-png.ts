@@ -78,7 +78,7 @@ export const webpToPng: ToolPage = {
       id: 'animated',
       title: 'Animated WebP',
       body: [
-        `Animated WebP files are decoded frame by frame. Keep each frame as its own numbered PNG and untick the ones you do not need, or choose <strong>Animated PNG</strong> for a single file that still plays. ${cite('imageDecoder', 'Frame access')} works in Chrome, Edge and Firefox; in Safari, which does not expose frames to web pages, the first frame is converted.`,
+        `Animated WebP files are decoded frame by frame. Keep each frame as its own numbered PNG and untick the ones you do not need, or choose <strong>Animated PNG</strong> for a single file that still plays. For animated AVIF files, <a href="/avif-to-apng">AVIF to APNG</a> does the same. ${cite('imageDecoder', 'Frame access')} works in Chrome, Edge and Firefox; in Safari, which does not expose frames to web pages, the first frame is converted.`,
       ],
     },
     {
@@ -86,7 +86,7 @@ export const webpToPng: ToolPage = {
       title: 'Batch conversion, free and private',
       body: [
         ...LIMITS_AND_PRIVACY.body,
-        'Have AVIF files too? The <a href="/avif-to-png">AVIF to PNG converter</a> works the same way and also handles HDR.',
+        'Have AVIF files too? The <a href="/avif-to-png">AVIF to PNG converter</a> works the same way and also handles HDR. Making smaller web images from WebP? Use <a href="/webp-to-avif">WebP to AVIF</a>.',
       ],
     },
   ],
@@ -133,5 +133,5 @@ export const webpToPng: ToolPage = {
   input: 'WebP — lossy, lossless, animated',
   output: 'PNG (Truecolor or Optimized), animated PNG',
   metadata: 'Not copied: the PNG holds pixels, plus a colour profile if you ask for one',
-  related: [RELATED.webpToJpg, RELATED.avifToPng, RELATED.jfifToJpg, RELATED.whatIsAvif],
+  related: [RELATED.webpToJpg, RELATED.avifToPng, RELATED.jfifToPng, RELATED.whatIsAvif],
 };

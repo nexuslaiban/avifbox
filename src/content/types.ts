@@ -137,10 +137,67 @@ export interface ViewerCopy {
   appName: string;
 }
 
+/** The words of the "What is AVIF?" guide. */
+export interface WhatIsAvifCopy {
+  title: string;
+  description: string;
+  /** HTML; wrap the word to highlight in <em>. */
+  h1: string;
+  headline: string;
+  /** HTML */
+  lede: string;
+  shortAnswerTitle: string;
+  /** HTML paragraphs */
+  shortAnswer: string[];
+  abilitiesTitle: string;
+  abilitiesCaption: string;
+  abilities: [string, string][];
+  comparedTitle: string;
+  comparedLabel: string;
+  comparedCaption: string;
+  comparedColumns: [string, string, string, string];
+  versus: [string, string, string, string, string][];
+  supportTitle: string;
+  /** HTML paragraphs */
+  support: string[];
+  tradeOffsTitle: string;
+  /** HTML list items (inner HTML of each <li>) */
+  tradeOffs: string[];
+  convertTitle: string;
+  /** HTML paragraphs */
+  convert: string[];
+  faq: Faq[];
+}
+
+/** The words of the "How to open an AVIF file" guide. */
+export interface HowToOpenAvifCopy {
+  title: string;
+  description: string;
+  /** HTML; wrap the word to highlight in <em>. */
+  h1: string;
+  headline: string;
+  lede: string;
+  viewerNoscript: string;
+  glanceTitle: string;
+  glanceLabel: string;
+  glanceCaption: string;
+  glanceColumns: [string, string];
+  glance: [string, string, string][];
+  systems: Section[];
+  convertTitle: string;
+  /** HTML paragraphs */
+  convert: string[];
+  faq: Faq[];
+}
+
 /** Everything a language says on the pages that have versions. */
 export interface PageCopy {
   home: HomeCopy;
   viewer: ViewerCopy;
+  guides: {
+    whatIsAvif: WhatIsAvifCopy;
+    howToOpenAvif: HowToOpenAvifCopy;
+  };
   /** By slug. */
   tools: Record<string, ToolCopy>;
 }

@@ -63,7 +63,7 @@ export const viewer: ViewerCopy = {
       title: 'Si la imagen no aparece',
       body: [
         `Los navegadores actuales muestran AVIF por sí mismos: ${cite('caniuseAvif', 'Chrome 85, Firefox 93, Edge 121 y Safari 16')} o posteriores. Cuando un navegador no puede, el visor decodifica el archivo y muestra esa copia en su lugar. Si dice que el archivo no se pudo decodificar, es que está dañado o que ni siquiera es una imagen.`,
-        'Para abrir AVIF fuera del navegador (en Fotos de Windows, Vista Previa o Photoshop, o en un teléfono), consulta <a href="/how-to-open-avif-file">cómo abrir un archivo AVIF</a> (en inglés).',
+        'Para abrir AVIF fuera del navegador (en Fotos de Windows, Vista Previa o Photoshop, o en un teléfono), consulta <a href="/how-to-open-avif-file">cómo abrir un archivo AVIF</a>.',
       ],
     },
     {
@@ -98,7 +98,8 @@ export const viewer: ViewerCopy = {
     },
     {
       question: '¿El visor abre otros formatos?',
-      answer: 'Está hecho para AVIF. Si sueltas en él un WebP, un JPG o un PNG, lo muestra de la misma forma.',
+      answer:
+        'Está hecho para AVIF. Si sueltas un WebP, un JPG o un PNG, lo muestra igual; para crear AVIF a partir de ellos, usa <a href="/webp-to-avif">WebP a AVIF</a>, <a href="/jpg-to-avif">JPG a AVIF</a> o <a href="/png-to-avif">PNG a AVIF</a>.',
     },
   ],
   facts: [

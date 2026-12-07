@@ -1,0 +1,186 @@
+---
+import Base from '../../layouts/Base.astro';
+import Faq from '../../components/Faq.astro';
+import Cards from '../../components/Cards.astro';
+import { COPY } from '../../content/copy';
+import { GUIDE_DATES, longDate } from '../../content/dates';
+import { articleSchema, faqSchema } from '../../content/schema';
+import { RELATED } from '../../content/site';
+import { TEMPLATES } from '../../i18n/catalogs';
+import { LANGUAGES, localPath, type Lang } from '../../i18n/languages';
+import { card, localize } from '../../i18n/links';
+
+export function getStaticPaths() {
+  return LANGUAGES.map(({ code, prefix }) => ({
+    params: { lang: prefix.slice(1) || undefined },
+    props: { lang: code },
+  }));
+}
+
+interface Props {
+  lang: Lang;
+}
+
+const { lang } = Astro.props;
+const path = '/what-is-avif';
+const t = TEMPLATES[lang];
+const copy = localize(lang, COPY[lang].guides.whatIsAvif);
+const dates = GUIDE_DATES[path];
+
+const jsonLd = [
+  articleSchema({
+    path: localPath(lang, path),
+    headline: copy.headline,
+    description: copy.description,
+    inLanguage: lang,
+    ...dates,
+  }),
+  faqSchema(copy.faq),
+];
+---
+
+<Base
+  title={copy.title}
+  description={copy.description}
+  path={path}
+  lang={lang}
+  breadcrumb={copy.headline}
+  jsonLd={jsonLd}
+>
+  <section class="band">
+    <div class="wrap reveal">
+      <p class="label">
+        <span>
+          <small>{t.guide.guideKind}</small>
+          <strong>{t.guide.whatIsLabel}</strong>
+        </span>
+        <span>
+          <small>{t.guide.subject}</small>
+          <strong>.AVIF</strong>
+        </span>
+        <span class="barcode" aria-hidden="true"></span>
+      </p>
+      <h1 set:html={copy.h1} />
+      <p class="lede" set:html={copy.lede} />
+      <p class="dateline">
+        {t.guide.updated} <time datetime={dates.updated}>{longDate(dates.updated, lang)}</time>
+      </p>
+    </div>
+  </section>
+
+  <article class="doc wrap">
+    <section class="split">
+      <section id="short-answer">
+        <div class="sec-head">
+          <span class="sec-no">№ 01</span>
+          <h2>{copy.shortAnswerTitle}</h2>
+        </div>
+        <div class="prose">
+          {copy.shortAnswer.map((paragraph) => (
+            <p set:html={paragraph} />
+          ))}
+        </div>
+      </section>
+
+      <section id="abilities">
+        <div class="sec-head">
+          <span class="sec-no">№ 02</span>
+          <h2>{copy.abilitiesTitle}</h2>
+        </div>
+        <div class="slip" tabindex="0" role="region" aria-label={copy.abilitiesCaption}>
+          <table>
+            <caption>{copy.abilitiesCaption}</caption>
+            <tbody>
+              {copy.abilities.map(([label, value]) => (
+                <tr>
+                  <th scope="row">{label}</th>
+                  <td>{value}</td>
+                </tr>
+              ))}
+            </tbody>
+          </table>
+        </div>
+      </section>
+    </section>
+
+    <section id="compared">
+      <div class="sec-head">
+        <span class="sec-no">№ 03</span>
+        <h2>{copy.comparedTitle}</h2>
+      </div>
+      <div class="slip" tabindex="0" role="region" aria-label={copy.comparedLabel}>
+        <table>
+          <caption>{copy.comparedCaption}</caption>
+          <thead>
+            <tr>
+              <td></td>
+              {copy.comparedColumns.map((column) => (
+                <th scope="col">{column}</th>
+              ))}
+            </tr>
+          </thead>
+          <tbody>
+            {copy.versus.map(([aspect, ...cells]) => (
+              <tr>
+                <th scope="row">{aspect}</th>
+                {cells.map((cell) => (
+                  <td>{cell}</td>
+                ))}
+              </tr>
+            ))}
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <section class="split">
+      <section id="support">
+        <div class="sec-head">
+          <span class="sec-no">№ 04</span>
+          <h2>{copy.supportTitle}</h2>
+        </div>
+        <div class="prose">
+          {copy.support.map((paragraph) => (
+            <p set:html={paragraph} />
+          ))}
+        </div>
+      </section>
+
+      <section id="trade-offs">
+        <div class="sec-head">
+          <span class="sec-no">№ 05</span>
+          <h2>{copy.tradeOffsTitle}</h2>
+        </div>
+        <div class="prose">
+          <ul>
+            {copy.tradeOffs.map((item) => (
+              <li set:html={item} />
+            ))}
+          </ul>
+        </div>
+      </section>
+
+      <section id="convert">
+        <div class="sec-head">
+          <span class="sec-no">№ 06</span>
+          <h2>{copy.convertTitle}</h2>
+        </div>
+        <div class="prose">
+          {copy.convert.map((paragraph) => (
+            <p set:html={paragraph} />
+          ))}
+        </div>
+      </section>
+    </section>
+
+    <Faq number="№ 07" title={t.faq} entries={copy.faq} />
+    <Cards
+      id="related"
+      number="№ 08"
+      title={t.more}
+      links={[RELATED.avifToPng, RELATED.avifToJpg, RELATED.jpgToAvif, RELATED.viewer].map((related) =>
+        card(lang, related, t),
+      )}
+    />
+  </article>
+</Base>

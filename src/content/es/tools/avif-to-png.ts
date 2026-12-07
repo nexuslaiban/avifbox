@@ -107,7 +107,7 @@ export const avifToPng: ToolCopy = {
     {
       question: '¿Por qué mi archivo AVIF no se abre en Fotos de Windows ni en Photoshop?',
       answer:
-        'AVIF es de 2019 y los programas antiguos nunca aprendieron a leerlo. Consulta <a href="/how-to-open-avif-file">cómo abrir un archivo AVIF</a> (en inglés), o conviértelo a PNG y ábrelo donde quieras.',
+        'AVIF es de 2019 y los programas antiguos nunca aprendieron a leerlo. Consulta <a href="/how-to-open-avif-file">cómo abrir un archivo AVIF</a>, o conviértelo a PNG y ábrelo donde quieras.',
     },
     {
       question: '¿Puedo convertir un AVIF animado a PNG?',
@@ -124,7 +124,7 @@ export const avifToPng: ToolCopy = {
     {
       question: '¿Me conviene convertir a JPG o a WebP en vez de a PNG?',
       answer:
-        'PNG para transparencias, capturas de pantalla, gráficos y todo lo que vayas a editar. Para fotos que solo vas a ver o compartir, <a href="/avif-to-jpg">JPG</a> ocupa mucho menos; WebP ocupa menos aún, pero se acepta en menos sitios.',
+        'PNG para transparencias, capturas de pantalla, gráficos y todo lo que vayas a editar. Para fotos que solo vas a ver o compartir, <a href="/avif-to-jpg">JPG</a> ocupa mucho menos; WebP ocupa menos aún, pero se acepta en menos sitios. ¿Vas en sentido contrario para una web? <a href="/png-to-avif">PNG a AVIF</a> aligera tus PNG conservando la transparencia.',
     },
   ],
   input: 'AVIF de 8, 10 y 12 bits, HDR y animado',

@@ -75,7 +75,7 @@ export const avifToJpg: ToolCopy = {
       id: 'open',
       title: 'AVIFがどうしても開けないとき',
       body: [
-        'AVIFを読めないソフトを回避するなら、変換するのがいちばんの近道です。ファイルをそのまま開きたい場合は、<a href="/avif-viewer">AVIFビューアー</a>でブラウザに表示できます。<a href="/how-to-open-avif-file">AVIFファイルを開く方法のガイド</a>（英語）では、Windows、Mac、iPhone、Android、Photoshopでの開き方を説明しています。',
+        'AVIFを読めないソフトを回避するなら、変換するのがいちばんの近道です。ファイルをそのまま開きたい場合は、<a href="/avif-viewer">AVIFビューアー</a>でブラウザに表示できます。<a href="/how-to-open-avif-file">AVIFファイルを開く方法のガイド</a>では、Windows、Mac、iPhone、Android、Photoshopでの開き方を説明しています。',
       ],
     },
     LIMITS_AND_PRIVACY,
@@ -107,7 +107,7 @@ export const avifToJpg: ToolCopy = {
     {
       question: 'JPGがAVIFより大きくなるのはなぜですか？',
       answer:
-        'AVIFの圧縮効率はJPGのおよそ2倍なので、ある程度大きくなるのは普通です。画質のスライダーを下げれば、細部と引き換えにサイズを小さくできます。',
+        'AVIFの圧縮効率はJPGのおよそ2倍なので、ある程度大きくなるのは普通です。画質のスライダーを下げれば、細部と引き換えにサイズを小さくできます。逆にWebサイト用にJPG写真を軽量化したい場合は、<a href="/jpg-to-avif">JPG→AVIF変換</a>を使ってください。',
     },
     {
       question: 'JPGにEXIFデータは残りますか？',

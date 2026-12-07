@@ -1,0 +1,145 @@
+---
+import Base from '../../layouts/Base.astro';
+import Faq from '../../components/Faq.astro';
+import Cards from '../../components/Cards.astro';
+import Viewer from '../../ui/Viewer';
+import { COPY } from '../../content/copy';
+import { GUIDE_DATES, longDate } from '../../content/dates';
+import { articleSchema, faqSchema } from '../../content/schema';
+import { RELATED } from '../../content/site';
+import { TEMPLATES, UI } from '../../i18n/catalogs';
+import { LANGUAGES, localPath, type Lang } from '../../i18n/languages';
+import { card, localize } from '../../i18n/links';
+
+export function getStaticPaths() {
+  return LANGUAGES.map(({ code, prefix }) => ({
+    params: { lang: prefix.slice(1) || undefined },
+    props: { lang: code },
+  }));
+}
+
+interface Props {
+  lang: Lang;
+}
+
+const { lang } = Astro.props;
+const path = '/how-to-open-avif-file';
+const t = TEMPLATES[lang];
+const copy = localize(lang, COPY[lang].guides.howToOpenAvif);
+const dates = GUIDE_DATES[path];
+const island = lang === 'en' ? {} : { messages: UI[lang] };
+
+const jsonLd = [
+  articleSchema({
+    path: localPath(lang, path),
+    headline: copy.headline,
+    description: copy.description,
+    inLanguage: lang,
+    ...dates,
+  }),
+  faqSchema(copy.faq),
+];
+---
+
+<Base
+  title={copy.title}
+  description={copy.description}
+  path={path}
+  lang={lang}
+  breadcrumb={copy.headline}
+  jsonLd={jsonLd}
+>
+  <section class="band">
+    <div class="wrap reveal">
+      <p class="label">
+        <span>
+          <small>{t.guide.guideKind}</small>
+          <strong>{t.guide.howToLabel}</strong>
+        </span>
+        <span>
+          <small>{t.guide.subject}</small>
+          <strong>.AVIF</strong>
+        </span>
+        <span class="barcode" aria-hidden="true"></span>
+      </p>
+      <h1 set:html={copy.h1} />
+      <p class="lede">{copy.lede}</p>
+      <p class="dateline">
+        {t.guide.updated} <time datetime={dates.updated}>{longDate(dates.updated, lang)}</time>
+      </p>
+      <div data-tool class="tool-gap">
+        <Viewer client:load {...island} />
+        <noscript>
+          <p class="note">{copy.viewerNoscript}</p>
+        </noscript>
+      </div>
+    </div>
+  </section>
+
+  <article class="doc wrap">
+    <section id="at-a-glance">
+      <div class="sec-head">
+        <span class="sec-no">№ 01</span>
+        <h2>{copy.glanceTitle}</h2>
+      </div>
+      <div class="slip" tabindex="0" role="region" aria-label={copy.glanceLabel}>
+        <table>
+          <caption>{copy.glanceCaption}</caption>
+          <thead>
+            <tr>
+              <td></td>
+              <th scope="col">{copy.glanceColumns[0]}</th>
+              <th scope="col">{copy.glanceColumns[1]}</th>
+            </tr>
+          </thead>
+          <tbody>
+            {copy.glance.map(([system, opens, install]) => (
+              <tr>
+                <th scope="row">{system}</th>
+                <td>{opens}</td>
+                <td>{install}</td>
+              </tr>
+            ))}
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <section class="split">
+      {copy.systems.map((system, index) => (
+        <section id={system.id}>
+          <div class="sec-head">
+            <span class="sec-no">№ {String(index + 2).padStart(2, '0')}</span>
+            <h2>{system.title}</h2>
+          </div>
+          <div class="prose">
+            {system.body.map((paragraph) => (
+              <p set:html={paragraph} />
+            ))}
+          </div>
+        </section>
+      ))}
+      <section id="convert">
+        <div class="sec-head">
+          <span class="sec-no">№ {String(copy.systems.length + 2).padStart(2, '0')}</span>
+          <h2>{copy.convertTitle}</h2>
+        </div>
+        <div class="prose">
+          {copy.convert.map((paragraph) => (
+            <p set:html={paragraph} />
+          ))}
+        </div>
+      </section>
+    </section>
+
+    <Faq number={`№ ${String(copy.systems.length + 3).padStart(2, '0')}`} title={t.faq} entries={copy.faq} />
+    <Cards
+      id="related"
+      number={`№ ${String(copy.systems.length + 4).padStart(2, '0')}`}
+      title={t.more}
+      links={[RELATED.avifToJpg, RELATED.avifToPng, RELATED.viewer, RELATED.whatIsAvif].map((related) =>
+        card(lang, related, t),
+      )}
+    />
+  </article>
+</Base>

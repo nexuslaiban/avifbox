@@ -24,6 +24,8 @@ export const ja: SiteMessages = {
     '/png-to-avif': 'PNG→AVIF変換',
     '/webp-to-avif': 'WebP→AVIF変換',
     '/avif-viewer': 'AVIFビューアー',
+    '/what-is-avif': 'AVIFとは？',
+    '/how-to-open-avif-file': 'AVIFファイルの開き方',
   },
   notes: {
     '/avif-to-png': '可逆（劣化なし）で、透過・アニメーション・HDRにも対応。',
@@ -36,8 +38,8 @@ export const ja: SiteMessages = {
     '/jpg-to-avif': '写真がおよそ半分のサイズに。Webサイトの表示が速くなります。',
     '/png-to-avif': '透過を保ったまま、ずっと小さなファイルに。',
     '/webp-to-avif': 'より新しい形式で、たいていさらに小さく。',
-    '/what-is-avif': 'AVIFという形式について、その長所とまだ足りないところ（英語）。',
-    '/how-to-open-avif-file': 'Windows、Mac、iPhone、Android、Photoshop、そしてビューアーで開く方法（英語）。',
+    '/what-is-avif': 'AVIFという形式の特徴、長所、まだ足りないところを解説。',
+    '/how-to-open-avif-file': 'Windows、Mac、iPhone、Android、Linux、Photoshop、ブラウザで開く方法。',
     '/avif-viewer': '画像とその詳細、アニメーションの全フレームを表示。',
   },
   kinds: { Converter: '変換ツール', Guide: 'ガイド', Viewer: 'ビューアー' },
@@ -87,6 +89,14 @@ export const ja: SiteMessages = {
   },
   faq: 'よくある質問',
   more: 'ボックスのほかの中身',
+  guide: {
+    home: 'ホーム',
+    updated: '更新日',
+    guideKind: 'ガイド',
+    subject: '対象',
+    whatIsLabel: 'ファイル形式',
+    howToLabel: '開き方',
+  },
   samples: {
     title: 'サンプルファイルと実測サイズ',
     intro:

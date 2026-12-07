@@ -89,7 +89,7 @@ export const webpToJpg: ToolPage = {
       title: 'Batch conversion, free and private',
       body: [
         ...LIMITS_AND_PRIVACY.body,
-        'Have AVIF files too? The <a href="/avif-to-jpg">AVIF to JPG converter</a> works the same way and also handles HDR.',
+        'Have AVIF files too? The <a href="/avif-to-jpg">AVIF to JPG converter</a> works the same way and also handles HDR. Moving WebP images to AVIF for a website? Use <a href="/webp-to-avif">WebP to AVIF</a>.',
       ],
     },
   ],
@@ -140,5 +140,5 @@ export const webpToJpg: ToolPage = {
   input: 'WebP — lossy, lossless, animated',
   output: 'JPG, quality 1–100',
   metadata: 'Not copied: the JPG holds pixels, plus a colour profile if you ask for one',
-  related: [RELATED.webpToPng, RELATED.avifToJpg, RELATED.jfifToJpg, RELATED.whatIsAvif],
+  related: [RELATED.webpToPng, RELATED.webpToAvif, RELATED.avifToJpg, RELATED.jfifToJpg],
 };

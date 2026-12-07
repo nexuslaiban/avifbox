@@ -14,6 +14,8 @@ describe.each(OTHERS)('the %s copy', (lang) => {
   const pages = [
     ['home', english.home, own.home],
     ['viewer', english.viewer, own.viewer],
+    ['what-is-avif', english.guides.whatIsAvif, own.guides.whatIsAvif],
+    ['how-to-open-avif-file', english.guides.howToOpenAvif, own.guides.howToOpenAvif],
     ...tools.map((tool) => [tool.slug, english.tools[tool.slug], own.tools[tool.slug]] as const),
   ] as const;
 
@@ -31,10 +33,14 @@ describe.each(OTHERS)('the %s copy', (lang) => {
 
   it.each(pages)('AC-87 gives %s the structure of its English page', (_, en, page) => {
     const shape = (copy: typeof en) => ({
-      steps: copy.steps.length,
-      faq: copy.faq.length,
       sections: 'sections' in copy ? copy.sections.map((section) => [section.id, section.body.length]) : [],
+      systems: 'systems' in copy ? copy.systems.map((system) => [system.id, system.body.length]) : [],
+      glance: 'glance' in copy ? copy.glance.length : 0,
+      abilities: 'abilities' in copy ? copy.abilities.length : 0,
+      versus: 'versus' in copy ? copy.versus.length : 0,
       comparison: 'comparison' in copy ? copy.comparison.rows.length : 0,
+      steps: 'steps' in copy ? copy.steps.length : 0,
+      faq: copy.faq.length,
       features: 'features' in copy ? copy.features.length : 0,
       keeps: 'keeps' in copy ? Object.keys(copy.keeps).sort() : [],
       blurbs: 'blurbs' in copy ? Object.keys(copy.blurbs).sort() : [],

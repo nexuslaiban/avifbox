@@ -5,10 +5,10 @@ import type { HomeCopy } from '../types';
 export const home: HomeCopy = {
   title: 'Convertidor AVIF — AVIF a PNG o JPG, gratis, sin subir | AVIFBox',
   description:
-    'Convertidor AVIF gratis: pasa imágenes AVIF, JFIF y WebP a PNG o JPG en tu navegador. Lotes de 50 archivos, con animación y HDR, sin subir nada.',
+    'Convertidor AVIF gratis: pasa AVIF, JFIF y WebP a PNG o JPG, o crea AVIF desde JPG, PNG y WebP en tu navegador. Lotes de 50 archivos, sin subir nada.',
   h1: '<em>Convertidor</em> AVIF',
-  lede: 'Convierte AVIF —y también JFIF y WebP— a PNG o JPG. El trabajo lo hace tu propio navegador, así que tus imágenes nunca se suben.',
-  sourceLabel: 'AVIF, JFIF o WebP',
+  lede: 'Convierte AVIF, JFIF y WebP a PNG o JPG, o codifica JPG, PNG y WebP a AVIF. El trabajo lo hace tu propio navegador, así que tus imágenes nunca se suben.',
+  sourceLabel: 'AVIF, JPG, PNG, WebP o JFIF',
   convertersTitle: 'Elige un convertidor',
   blurbs: {
     'avif-to-png': 'PNG sin pérdida y con transparencia. AVIF animado fotograma a fotograma, y HDR con mapeo de tonos.',
@@ -28,11 +28,11 @@ export const home: HomeCopy = {
   steps: [
     {
       title: 'Añade tus imágenes',
-      body: `Suelta archivos AVIF, JFIF o WebP en la caja, pulsa <strong>Elegir archivos</strong> o pega con Ctrl+V: hasta ${LIMITS}. La conversión empieza al instante.`,
+      body: `Suelta archivos AVIF, JPG, PNG, WebP o JFIF en la caja, pulsa <strong>Elegir archivos</strong> o pega con Ctrl+V: hasta ${LIMITS}. La conversión empieza al instante.`,
     },
     {
-      title: 'Elige PNG o JPG',
-      body: 'PNG conserva cada píxel y cualquier transparencia. JPG ocupa mucho menos y se abre en cualquier sitio. Cambia cuando quieras: los resultados y sus tamaños se actualizan sobre la marcha.',
+      title: 'Elige PNG, JPG o AVIF',
+      body: 'PNG conserva cada píxel y la transparencia, JPG se abre en cualquier sitio y AVIF reduce el peso para la web. Cambia cuando quieras: los resultados se actualizan al momento.',
     },
     {
       title: 'Descarga',
@@ -77,12 +77,12 @@ export const home: HomeCopy = {
     {
       question: '¿Qué es un convertidor AVIF?',
       answer:
-        'Una herramienta que vuelve a guardar una imagen AVIF en un formato más antiguo, como PNG o JPG, para que puedan abrirla los programas que no leen AVIF. La misma caja convierte <a href="/jfif-to-jpg">JFIF en JPG</a> y <a href="/webp-to-jpg">WebP en JPG</a>.',
+        'Una herramienta que convierte AVIF a PNG o JPG para programas antiguos, o crea AVIF desde JPG, PNG o WebP para una web más rápida. La misma caja convierte <a href="/jfif-to-jpg">JFIF en JPG</a> y <a href="/webp-to-jpg">WebP en JPG</a>.',
     },
     {
       question: '¿Cómo convierto un archivo AVIF a JPG o PNG?',
       answer:
-        'Suelta el archivo en la caja de la parte superior de esta página, elige PNG o JPG y descarga el resultado. No hay nada que instalar ni ninguna cuenta que crear.',
+        'Suelta el archivo en la caja de la parte superior de esta página, elige PNG, JPG o AVIF y descarga el resultado. No hay nada que instalar ni ninguna cuenta que crear.',
     },
     {
       question: '¿Me conviene pasar AVIF a PNG o a JPG?',
@@ -108,7 +108,7 @@ export const home: HomeCopy = {
     {
       question: '¿Qué es un archivo AVIF?',
       answer:
-        'Una imagen comprimida con el códec de video AV1, que suele ocupar más o menos la mitad que un JPG de aspecto idéntico. La guía <a href="/what-is-avif">¿Qué es AVIF?</a> (en inglés) explica el formato, y la de <a href="/how-to-open-avif-file">cómo abrir un archivo AVIF</a> (en inglés) repasa los programas que lo leen.',
+        'Una imagen comprimida con el códec de video AV1, que suele ocupar más o menos la mitad que un JPG de aspecto idéntico. La guía <a href="/what-is-avif">¿Qué es AVIF?</a> explica el formato, y la de <a href="/how-to-open-avif-file">cómo abrir un archivo AVIF</a> repasa los programas que lo leen.',
     },
   ],
   guidesTitle: '¿Primera vez con AVIF?',

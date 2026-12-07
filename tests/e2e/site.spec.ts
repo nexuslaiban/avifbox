@@ -2,7 +2,9 @@ import { expect, test, type Page } from '@playwright/test';
 import { existsSync, readFileSync, statSync } from 'node:fs';
 import { dirname, join } from 'node:path';
 import { fileURLToPath } from 'node:url';
+import { lastmodOf } from '../../src/content/dates';
 import { SOURCES } from '../../src/content/sources';
+import { TEMPLATES } from '../../src/i18n/catalogs';
 import { TRANSLATED, localPath, type Lang } from '../../src/i18n/languages';
 import { PNG } from 'pngjs';
 import { formatBytes } from '../../src/ui/format';
@@ -84,7 +86,7 @@ async function externalLinks(page: Page): Promise<string[]> {
 
 test.describe('site structure', () => {
   test('AC-21 AC-84 every route is built, listed in the sitemap, and robots.txt points at it', async ({ request }) => {
-    expect(ALL).toHaveLength(40);
+    expect(ALL).toHaveLength(44);
     for (const path of ALL) expect((await request.get(path)).status(), path).toBe(200);
     expect(existsSync(join(ROOT, 'dist', '404.html'))).toBe(true);
     expect((await request.get('/no-such-page')).status()).toBe(404);
@@ -290,6 +292,84 @@ test.describe('site structure', () => {
       everywhere.forEach((href) => seen.add(href));
     }
     for (const href of seen) expect((await request.get(href)).status(), href).toBe(200);
+  });
+
+  test('AC-114 contextual body links reach the To AVIF, JFIF and APNG pages from enough pages', async ({ page }) => {
+    const inlinks = new Map<string, Set<string>>();
+    for (const path of PAGES) {
+      await page.goto(path);
+      for (const target of new Set(await contentLinks(page))) {
+        if (target === path) continue;
+        if (!inlinks.has(target)) inlinks.set(target, new Set());
+        inlinks.get(target)!.add(path);
+      }
+    }
+    for (const target of ['/jpg-to-avif', '/png-to-avif', '/webp-to-avif'])
+      expect(inlinks.get(target)?.size ?? 0, `${target} body inlinks`).toBeGreaterThanOrEqual(7);
+    for (const target of ['/jfif-to-png', '/avif-to-apng'])
+      expect(inlinks.get(target)?.size ?? 0, `${target} body inlinks`).toBeGreaterThanOrEqual(5);
+  });
+
+  test('AC-115 the home converter offers PNG, JPG and AVIF and encodes AVIF at default quality 60', async ({
+    page,
+  }) => {
+    await page.goto('/');
+    const group = page.getByRole('group', { name: 'Convert to' });
+    await expect(group.getByRole('radio', { name: 'PNG' })).toBeChecked();
+    await expect(group.getByRole('radio', { name: 'JPG' })).toBeVisible();
+    await expect(group.getByRole('radio', { name: 'AVIF' })).toBeVisible();
+
+    await group.getByRole('radio', { name: 'AVIF' }).check();
+    await expect(page.getByRole('slider', { name: 'Quality' })).toHaveValue('60');
+    await addFiles(page, 'still.png');
+    await settled(page, 1);
+    const avif = await downloadNamed(page, 'still.avif');
+    expect(avif.subarray(4, 12).toString('ascii')).toBe('ftypavif');
+
+    await group.getByRole('radio', { name: 'JPG' }).check();
+    await expect(page.getByRole('slider', { name: 'Quality' })).toHaveValue('90');
+  });
+
+  test('AC-117 every non-home page carries valid BreadcrumbList structured data', async ({ page }) => {
+    for (const path of ALL) {
+      await page.goto(path);
+      const crumbs = (await jsonLd(page)).filter((block) => block['@type'] === 'BreadcrumbList');
+      if (englishOf(path) === '/') {
+        expect(crumbs, path).toHaveLength(0);
+        continue;
+      }
+      expect(crumbs, path).toHaveLength(1);
+      const lang = languageOf(path);
+      const items = crumbs[0].itemListElement as { position: number; name: string; item: string }[];
+      expect(items, path).toHaveLength(2);
+      expect(items[0]).toEqual({
+        '@type': 'ListItem',
+        position: 1,
+        name: TEMPLATES[lang].guide.home,
+        item: lang === 'en' ? `${ORIGIN}/` : `${ORIGIN}${localPath(lang, '/')}`,
+      });
+      expect(items[1]).toMatchObject({
+        '@type': 'ListItem',
+        position: 2,
+        item: `${ORIGIN}${path}`,
+      });
+      expect(items[1].name.length, path).toBeGreaterThan(2);
+    }
+  });
+
+  test('AC-118 /llms.txt is served as plain text and every AVIFBox URL it lists resolves 200', async ({ request }) => {
+    const response = await request.get('/llms.txt');
+    expect(response.status()).toBe(200);
+    expect(response.headers()['content-type']).toContain('text/plain');
+    const body = await response.text();
+    expect(body).toContain('# AVIFBox');
+    expect(body).toContain("connect-src 'self'");
+    const urls = [...new Set([...body.matchAll(/https:\/\/avifbox\.com[^\s)]*/g)].map((m) => m[0]))];
+    expect(urls.length).toBeGreaterThanOrEqual(15);
+    for (const url of urls) {
+      const target = new URL(url).pathname;
+      expect((await request.get(target)).status(), url).toBe(200);
+    }
   });
 
   test('AC-26 sample sizes on the page are the real file sizes, and the results come from this converter', async ({
@@ -715,7 +795,7 @@ test.describe('citations', () => {
 });
 
 test.describe('guide dates', () => {
-  test('AC-31 guides show when they were updated, and the Article data and the sitemap agree', async ({
+  test('AC-31 AC-116 every sitemap URL carries a truthful lastmod, matching visible guide and privacy dates', async ({
     page,
     request,
   }) => {
@@ -728,25 +808,35 @@ test.describe('guide dates', () => {
     );
     expect(lastmod.size).toBe(ALL.length);
 
-    for (const path of GUIDES) {
+    for (const path of ALL) {
+      const url = path === '/' ? `${ORIGIN}/` : `${ORIGIN}${path}`;
+      const expected = lastmodOf(path);
+      expect(expected, path).toMatch(/^\d{4}-\d{2}-\d{2}$/);
+      expect(lastmod.get(url)?.slice(0, 10), `${path}: sitemap lastmod`).toBe(expected);
+    }
+
+    const ALL_GUIDES = GUIDES.flatMap((path) => (['en', 'ja', 'es'] as const).map((lang) => localPath(lang, path)));
+    for (const path of ALL_GUIDES) {
+      const lang = languageOf(path);
       await page.goto(path);
       const article = (await jsonLd(page)).find((block) => block['@type'] === 'Article')!;
       expect(article.dateModified, path).toMatch(/^\d{4}-\d{2}-\d{2}$/);
       expect(article.datePublished <= article.dateModified, `${path}: published before modified`).toBe(true);
+      expect(article.inLanguage, path).toBe(lang);
 
       const time = page.locator('main time');
       await expect(time, path).toHaveCount(1);
       await expect(time).toHaveAttribute('datetime', article.dateModified);
-      await expect(time.locator('..')).toHaveText(/^Updated /);
-      // The date people read is the same day as the one machines read.
-      const printed = new Date(`${await time.textContent()} UTC`);
-      expect(printed.toISOString().slice(0, 10), path).toBe(article.dateModified);
-
+      await expect(time.locator('..')).toHaveText(new RegExp(`^${TEMPLATES[lang].guide.updated} `));
+      if (lang === 'en') {
+        const printed = new Date(`${await time.textContent()} UTC`);
+        expect(printed.toISOString().slice(0, 10), path).toBe(article.dateModified);
+      }
       expect(lastmod.get(`${ORIGIN}${path}`)?.slice(0, 10), `${path}: sitemap lastmod`).toBe(article.dateModified);
     }
 
-    const dated = [...lastmod].filter(([, day]) => day).map(([url]) => url);
-    expect(dated.sort()).toEqual(GUIDES.map((path) => `${ORIGIN}${path}`).sort());
+    await page.goto('/privacy');
+    await expect(page.locator('main time')).toHaveAttribute('datetime', lastmod.get(`${ORIGIN}/privacy`)!.slice(0, 10));
   });
 });
 

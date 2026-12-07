@@ -116,7 +116,7 @@ export const avifToJpg: ToolPage = {
     {
       question: 'Why is my JPG bigger than the AVIF?',
       answer:
-        'AVIF compresses about twice as well as JPG, so some growth is normal. Lower the quality slider to trade size against detail.',
+        'AVIF compresses about twice as well as JPG, so some growth is normal. Lower the quality slider to trade size against detail. Going the other way for a website? <a href="/jpg-to-avif">JPG to AVIF</a> shrinks JPG photos.',
     },
     {
       question: 'Does the JPG keep the EXIF data?',
@@ -129,5 +129,5 @@ export const avifToJpg: ToolPage = {
   input: 'AVIF — 8, 10 and 12-bit, HDR, animated',
   output: 'JPG, quality 1–100',
   metadata: 'Not copied: the JPG holds pixels, plus a colour profile if you ask for one',
-  related: [RELATED.avifToPng, RELATED.openAvif, RELATED.whatIsAvif, RELATED.jfifToJpg],
+  related: [RELATED.avifToPng, RELATED.jpgToAvif, RELATED.openAvif, RELATED.whatIsAvif],
 };

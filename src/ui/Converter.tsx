@@ -386,8 +386,18 @@ function Settings(props: {
             options={[
               { value: 'png', label: 'PNG' },
               { value: 'jpg', label: 'JPG' },
+              { value: 'avif', label: 'AVIF' },
             ]}
-            onChange={(target) => onChange({ target })}
+            onChange={(target) => {
+              // AVIF and JPG use different quality scales (60 vs 90); reset when crossing between them.
+              if ((target === 'avif') !== (options.target === 'avif')) {
+                const nextQuality = defaultOptions(target).quality;
+                setQuality(nextQuality);
+                onChange({ target, quality: nextQuality });
+              } else {
+                onChange({ target });
+              }
+            }}
           />
         )}
 

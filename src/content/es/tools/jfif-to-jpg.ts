@@ -64,7 +64,7 @@ export const jfifToJpg: ToolCopy = {
       title: 'Sin pérdida por defecto',
       body: [
         'Como los datos ya son JPEG, la conversión correcta es no convertir nada. Con <strong>Conservar el original</strong> seleccionado, el convertidor comprueba que el archivo se decodifica de verdad como JPEG y lo devuelve sin cambios con un nombre .jpg: mismos píxeles, mismos metadatos, mismo tamaño, idéntico byte a byte.',
-        '<strong>Volver a codificar</strong> es para cuando quieres un archivo más pequeño y aceptas otra ronda de compresión JPEG. El control deslizante de calidad decide cuánta, y el nuevo tamaño aparece al instante.',
+        '<strong>Volver a codificar</strong> es para cuando quieres un archivo más pequeño y aceptas otra ronda de compresión JPEG. El control deslizante de calidad decide cuánta, y el nuevo tamaño aparece al instante. Para imágenes aún más ligeras en la web, <a href="/jpg-to-avif">JPG a AVIF</a> también acepta archivos .jfif.',
       ],
     },
     {

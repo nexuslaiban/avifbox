@@ -82,7 +82,7 @@ export const webpToJpg: ToolCopy = {
       title: 'Conversión por lotes, gratis y privada',
       body: [
         ...LIMITS_AND_PRIVACY.body,
-        '¿Tienes también archivos AVIF? El <a href="/avif-to-jpg">convertidor AVIF a JPG</a> funciona igual y además admite HDR.',
+        '¿Tienes también archivos AVIF? El <a href="/avif-to-jpg">convertidor AVIF a JPG</a> funciona igual y además admite HDR. ¿Quieres pasar imágenes WebP a AVIF para tu web? Usa <a href="/webp-to-avif">WebP a AVIF</a>.',
       ],
     },
   ],

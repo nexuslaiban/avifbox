@@ -71,7 +71,7 @@ export const webpToPng: ToolCopy = {
       id: 'animated',
       title: 'アニメーションWebP',
       body: [
-        `アニメーションWebPは、フレームごとにデコードされます。各フレームを連番のPNGとして保存して不要なもののチェックを外すか、<strong>アニメーションPNG</strong>を選んで、動きを保った1つのファイルにできます。${cite('imageDecoder', 'フレームの読み出し')}はChrome、Edge、Firefoxで動作します。SafariはWebページにフレームを渡さないため、最初のフレームが変換されます。`,
+        `アニメーションWebPは、フレームごとにデコードされます。各フレームを連番のPNGとして保存して不要なもののチェックを外すか、<strong>アニメーションPNG</strong>を選んで、動きを保った1つのファイルにできます。アニメーションAVIFなら<a href="/avif-to-apng">AVIF→APNG変換</a>が同じ処理を行います。${cite('imageDecoder', 'フレームの読み出し')}はChrome、Edge、Firefoxで動作します。SafariはWebページにフレームを渡さないため、最初のフレームが変換されます。`,
       ],
     },
     {
@@ -79,7 +79,7 @@ export const webpToPng: ToolCopy = {
       title: '無料でプライバシーも守れる一括変換',
       body: [
         ...LIMITS_AND_PRIVACY.body,
-        'AVIFファイルもお持ちですか？<a href="/avif-to-png">AVIF→PNG変換</a>も同じ使い方で、HDRにも対応しています。',
+        'AVIFファイルもお持ちですか？<a href="/avif-to-png">AVIF→PNG変換</a>も同じ使い方で、HDRにも対応しています。WebPからさらに軽いWeb向け画像を作るなら、<a href="/webp-to-avif">WebP→AVIF変換</a>を使ってください。',
       ],
     },
   ],

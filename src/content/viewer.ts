@@ -98,7 +98,8 @@ export const viewer: ViewerCopy = {
     },
     {
       question: 'Does the viewer open other formats?',
-      answer: 'It is made for AVIF. A WebP, JPG or PNG dropped on it is shown the same way.',
+      answer:
+        'It is made for AVIF. A WebP, JPG or PNG dropped on it is shown the same way, and <a href="/webp-to-avif">WebP to AVIF</a>, <a href="/jpg-to-avif">JPG to AVIF</a> and <a href="/png-to-avif">PNG to AVIF</a> convert them into AVIF.',
     },
   ],
   facts: [

@@ -11,7 +11,8 @@ import type { Related } from '../../content/types';
 import type { Lang } from '../languages';
 
 /** The English address of a page that has a version in every language, other than the home page. */
-export type NamedPage = (typeof NAV.converters)[number]['href'] | typeof NAV.viewer.href;
+export type NamedPage =
+  (typeof NAV.converters)[number]['href'] | typeof NAV.viewer.href | (typeof NAV.guides)[number]['href'];
 /** The English address of a page a card can lead to. */
 export type CardTarget = (typeof RELATED)[keyof typeof RELATED]['href'];
 /** A heading of the Converters menu. */
@@ -33,10 +34,9 @@ export const en = {
   },
   groups: { AVIF: 'AVIF', JFIF: 'JFIF', WebP: 'WebP', 'To AVIF': 'To AVIF' } satisfies Record<Group, string>,
   /** The names of the pages that have versions, as menus and cards list them. */
-  names: Object.fromEntries([...NAV.converters, NAV.viewer].map((link) => [link.href, link.label])) as Record<
-    NamedPage,
-    string
-  >,
+  names: Object.fromEntries(
+    [...NAV.converters, NAV.viewer, ...NAV.guides].map((link) => [link.href, link.label]),
+  ) as Record<NamedPage, string>,
   /** What a card says about the page it leads to. */
   notes: Object.fromEntries(Object.values(RELATED).map((related) => [related.href, related.note])) as Record<
     CardTarget,
@@ -86,6 +86,14 @@ export const en = {
   },
   faq: 'Questions people ask',
   more: 'More from the box',
+  guide: {
+    home: 'Home',
+    updated: 'Updated',
+    guideKind: 'Guide',
+    subject: 'Subject',
+    whatIsLabel: 'File formats',
+    howToLabel: 'How to',
+  },
   samples: {
     title: 'Sample files, measured',
     intro:

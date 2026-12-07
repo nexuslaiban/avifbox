@@ -10,7 +10,7 @@ const description =
   'AVIFBox is an independent, free set of image converters that run in your browser. What it is, how it works, where its facts come from and how to get in touch.';
 ---
 
-<Base title={title} description={description} path="/about" jsonLd={[ORGANIZATION]}>
+<Base title={title} description={description} path="/about" breadcrumb="About AVIFBox" jsonLd={[ORGANIZATION]}>
   <section class="band">
     <div class="wrap reveal">
       <p class="label">
@@ -28,8 +28,8 @@ const description =
         About <em>AVIFBox</em>
       </h1>
       <p class="lede">
-        AVIFBox is a small, independent set of image converters that run in your web browser. It has one job: turning
-        AVIF, JFIF and WebP files into PNG or JPG without sending them anywhere.
+        AVIFBox is an independent set of browser image converters: convert AVIF, JFIF and WebP to PNG or JPG, or create
+        AVIF from JPG, PNG and WebP, without uploading anything.
       </p>
     </div>
   </section>
@@ -44,13 +44,14 @@ const description =
         <div class="prose">
           <p>
             AVIFBox converts AVIF, JFIF and WebP images to PNG or JPG — <a href="/avif-to-png">AVIF to PNG</a> and{' '}
-            <a href="/avif-to-jpg">AVIF to JPG</a> among them — and explains the format in two guides,{' '}
+            <a href="/avif-to-jpg">AVIF to JPG</a> among them — and also makes AVIF files with{' '}
+            <a href="/jpg-to-avif">JPG to AVIF</a>, <a href="/png-to-avif">PNG to AVIF</a> and{' '}
+            <a href="/webp-to-avif">WebP to AVIF</a>. It explains the format in two guides,{' '}
             <a href="/what-is-avif">What is AVIF?</a> and <a href="/how-to-open-avif-file">how to open an AVIF file</a>.
           </p>
           <p>
-            It is an independent project. It is not affiliated with the{' '}
-            <a href={SOURCES.aom}>Alliance for Open Media</a>, which develops AVIF, or with any browser or software
-            maker.
+            It is an independent project, not affiliated with the <a href={SOURCES.aom}>Alliance for Open Media</a>,
+            which develops AVIF, or any browser or software maker.
           </p>
           <p>
             It is free: no account, no watermark, no quota and no paid tier. It carries no ads and does not track its
@@ -73,8 +74,9 @@ const description =
           <p>
             Where your browser can read a file itself, its own decoder is used. HDR images, and AVIF in a browser that
             cannot read the format, go through <a href={SOURCES.libavif}>libavif</a> — the Alliance for Open Media’s
-            AVIF library — compiled to WebAssembly by the <a href={SOURCES.jsquash}>jSquash</a> project. PNG and
-            animated PNG files are written by AVIFBox’s own encoder; JPG comes from the browser’s.
+            AVIF library — compiled to WebAssembly by the <a href={SOURCES.jsquash}>jSquash</a> project, which also
+            encodes AVIF output. PNG and animated PNG files are written by AVIFBox’s own encoder; JPG comes from the
+            browser’s.
           </p>
           <p>
             You need not take this on trust. Each page’s security policy only lets it talk to avifbox.com, and your
@@ -147,7 +149,7 @@ const description =
       id="related"
       number="№ 06"
       title="More from the box"
-      links={[RELATED.avifToJpg, RELATED.viewer, RELATED.webpToJpg]}
+      links={[RELATED.avifToJpg, RELATED.jpgToAvif, RELATED.webpToAvif, RELATED.viewer]}
     />
   </article>
 </Base>

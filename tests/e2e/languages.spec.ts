@@ -24,9 +24,8 @@ const ORIGIN = 'https://avifbox.com';
 const OTHERS = ['ja', 'es'] as const;
 type Other = (typeof OTHERS)[number];
 /** The pages that stay in English in this phase, and the names they are listed under. */
-const ENGLISH_ONLY: Record<string, string> = Object.fromEntries(
-  [...NAV.guides, ...NAV.about].map((link) => [link.href, link.label]),
-);
+const ENGLISH_ONLY: Record<string, string> = Object.fromEntries(NAV.about.map((link) => [link.href, link.label]));
+const GUIDES = new Set(['/what-is-avif', '/how-to-open-avif-file']);
 const LANGUAGE_WORD: Record<Lang, string> = { en: 'Language', ja: '言語', es: 'Idioma' };
 
 const absolute = (path: string) => (path === '/' ? `${ORIGIN}/` : `${ORIGIN}${path}`);
@@ -112,6 +111,13 @@ const NAMES = [
   'libavif',
   'jSquash',
   'image/jpeg',
+  'image/avif',
+  'Linux',
+  'Photoshop',
+  'Android 12',
+  'AV1 Image File Format',
+  'Alliance for Open Media',
+  'AV1 Video Extension',
   'Ctrl',
   'V',
   'English',
@@ -261,13 +267,22 @@ test.describe('versions of a page', () => {
           cards: english.cards.map((href) => localPath(lang, href!)),
         });
         const data = await jsonLd(page);
-        expectFreeApp(data, absolute(own));
+        if (GUIDES.has(path)) {
+          const article = data.find((block) => block['@type'] === 'Article');
+          expect(article, own).toBeTruthy();
+          expect(article!.url, own).toBe(absolute(own));
+          expect(article!.inLanguage, own).toBe(lang);
+          expect(article!.author?.['@id'], own).toBe(`${ORIGIN}/#organization`);
+          expect(article!.publisher?.['@id'], own).toBe(`${ORIGIN}/#organization`);
+        } else {
+          expectFreeApp(data, absolute(own));
+          // What it runs on is said in the page's language; the site is one site, whatever the language.
+          expect(
+            data.find((block) => block['@type'] === 'SoftwareApplication'),
+            own,
+          ).toMatchObject(TEMPLATES[lang].app);
+        }
         await expectFaqData(page, data, 1);
-        // What it runs on is said in the page's language; the site is one site, whatever the language.
-        expect(
-          data.find((block) => block['@type'] === 'SoftwareApplication'),
-          own,
-        ).toMatchObject(TEMPLATES[lang].app);
         for (const site of data.filter((block) => block['@type'] === 'WebSite')) expect(site.url, own).toBe(SITE.url);
       }
     }
@@ -303,7 +318,7 @@ test.describe('versions of a page', () => {
         await page.goto(path);
         const links = await page.evaluate(() =>
           [...document.querySelectorAll<HTMLAnchorElement>('a[href^="/"]')]
-            .filter((link) => !link.closest('.lang-menu'))
+            .filter((link) => !link.closest('.lang-menu, .footer-langs'))
             .map((link) => ({
               href: link.getAttribute('href')!,
               hreflang: link.getAttribute('hreflang'),
@@ -369,6 +384,23 @@ test.describe('the language menu', () => {
               : localPath(code, '/'),
           current: code === lang ? 'true' : null,
         })),
+      );
+
+      // AC-112: every page also exposes visible language links in the footer with the exact same destinations.
+      const footerLangs = page.locator('footer .footer-langs');
+      await expect(footerLangs, `${path}: footer language nav`).toHaveCount(1);
+      await expect(footerLangs.locator('a').first(), `${path}: footer language links visible`).toBeVisible();
+      const footerEntries = await footerLangs.locator('a').evaluateAll((links) =>
+        links.map((link) => ({
+          name: link.textContent?.trim(),
+          lang: link.getAttribute('lang'),
+          href: link.getAttribute('href'),
+          hreflang: link.getAttribute('hreflang'),
+          current: link.getAttribute('aria-current'),
+        })),
+      );
+      expect(footerEntries, `${path}: footer language links`).toEqual(
+        entries.map((entry) => ({ ...entry, hreflang: entry.lang })),
       );
     }
   });
@@ -530,13 +562,24 @@ test.describe('the viewer in another language', () => {
 });
 
 test.describe('pages in another language on a phone and to assistive technology', () => {
-  const TOOL_PAGES = ['/ja', '/es', '/ja/avif-to-png', '/es/avif-to-png', '/ja/avif-viewer', '/es/avif-viewer'];
+  const TOOL_PAGES = [
+    '/ja',
+    '/es',
+    '/ja/avif-to-png',
+    '/es/avif-to-png',
+    '/ja/avif-viewer',
+    '/es/avif-viewer',
+    '/ja/what-is-avif',
+    '/es/what-is-avif',
+    '/ja/how-to-open-avif-file',
+    '/es/how-to-open-avif-file',
+  ];
 
   /** Opens `path` and, with `withResult`, puts a result on screen: a converted file, or an animation in the viewer. */
   async function show(page: Page, path: string, withResult: boolean): Promise<void> {
     await page.goto(path);
-    if (!withResult) return;
-    if (path.endsWith('/avif-viewer')) {
+    if (!withResult || path.endsWith('/what-is-avif')) return;
+    if (path.endsWith('/avif-viewer') || path.endsWith('/how-to-open-avif-file')) {
       await addFiles(page, ANIMATED);
       await expect(page.locator('.vw-frames ul button')).toHaveCount(24, { timeout: 30_000 });
     } else {
@@ -605,7 +648,7 @@ test.describe('pages in another language on a phone and to assistive technology'
   test('AC-97 Japanese headings leave room between their lines and break them between phrases', async ({ page }) => {
     await page.setViewportSize({ width: 1280, height: 900 });
     const found: string[] = [];
-    for (const path of ['/ja', '/ja/avif-to-png', '/ja/avif-viewer']) {
+    for (const path of ['/ja', '/ja/avif-to-png', '/ja/avif-viewer', '/ja/what-is-avif', '/ja/how-to-open-avif-file']) {
       await page.goto(path);
       const wrong = await page.evaluate(() => {
         const phrases = CSS.supports('word-break', 'auto-phrase');

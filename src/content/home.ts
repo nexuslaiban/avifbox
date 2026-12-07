@@ -5,10 +5,10 @@ import type { HomeCopy } from './types';
 export const home: HomeCopy = {
   title: 'AVIF Converter — AVIF to PNG or JPG, Free, No Upload | AVIFBox',
   description:
-    'Free AVIF converter: turn AVIF, JFIF and WebP images into PNG or JPG in your browser. Batch 50 files, animated and HDR support, nothing uploaded.',
+    'Free AVIF converter: turn AVIF, JFIF and WebP into PNG or JPG, or encode JPG, PNG and WebP to AVIF in your browser. Batch 50 files, nothing uploaded.',
   h1: 'AVIF <em>converter</em>',
-  lede: 'Convert AVIF — and JFIF and WebP — to PNG or JPG. The work is done by your own browser, so your images are never uploaded.',
-  sourceLabel: 'AVIF, JFIF or WebP',
+  lede: 'Convert AVIF, JFIF and WebP to PNG or JPG — or encode JPG, PNG and WebP to AVIF. Your own browser does the work, so your images are never uploaded.',
+  sourceLabel: 'AVIF, JPG, PNG, WebP or JFIF',
   convertersTitle: 'Pick a converter',
   blurbs: {
     'avif-to-png': 'Lossless PNG with transparency. Animated AVIF frame by frame, HDR tone-mapped.',
@@ -26,11 +26,11 @@ export const home: HomeCopy = {
   steps: [
     {
       title: 'Add your images',
-      body: `Drop AVIF, JFIF or WebP files on the box, press <strong>Choose files</strong>, or paste with Ctrl+V — up to ${LIMITS}. Conversion starts immediately.`,
+      body: `Drop AVIF, JPG, PNG, WebP or JFIF files on the box, press <strong>Choose files</strong>, or paste with Ctrl+V — up to ${LIMITS}. Conversion starts immediately.`,
     },
     {
-      title: 'Choose PNG or JPG',
-      body: 'PNG keeps every pixel and any transparency. JPG is far smaller and opens in everything. Switch whenever you like: the results and their sizes update as you go.',
+      title: 'Choose PNG, JPG or AVIF',
+      body: 'PNG keeps every pixel and transparency, JPG opens everywhere, and AVIF shrinks photos for the web. Switch whenever you like: results update live.',
     },
     {
       title: 'Download',
@@ -75,12 +75,12 @@ export const home: HomeCopy = {
     {
       question: 'What is an AVIF converter?',
       answer:
-        'A tool that saves an AVIF image again in an older format such as PNG or JPG, so that software which cannot read AVIF can open it. The same box turns <a href="/jfif-to-jpg">JFIF into JPG</a> and <a href="/webp-to-jpg">WebP into JPG</a>.',
+        'A tool that converts AVIF to PNG or JPG so older software can open it — or creates AVIF from JPG, PNG or WebP for a faster website. The same box turns <a href="/jfif-to-jpg">JFIF into JPG</a> and <a href="/webp-to-jpg">WebP into JPG</a>.',
     },
     {
       question: 'How do I convert an AVIF file to JPG or PNG?',
       answer:
-        'Drop the file on the box at the top of this page, choose PNG or JPG, and download the result. There is nothing to install and no account to create.',
+        'Drop the file on the box at the top of this page, choose PNG, JPG or AVIF, and download the result. Nothing is installed and no account is needed.',
     },
     {
       question: 'Should I convert AVIF to PNG or to JPG?',

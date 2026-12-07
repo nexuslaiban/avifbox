@@ -4,9 +4,7 @@ import { TRANSLATED, localPath, type Lang } from './languages';
 import type { SiteMessages } from './site/en';
 
 /** The pages that stay English in every language, under their English names. */
-const ENGLISH_ONLY: Record<string, string> = Object.fromEntries(
-  [...NAV.guides, ...NAV.about].map((link) => [link.href, link.label]),
-);
+const ENGLISH_ONLY: Record<string, string> = Object.fromEntries(NAV.about.map((link) => [link.href, link.label]));
 
 /** A link to a page of the site, as a template writes it. */
 export interface PageLink {

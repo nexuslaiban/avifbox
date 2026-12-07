@@ -52,8 +52,8 @@ export const avifToPng: ToolPage = {
       id: 'transparency',
       title: 'Transparency survives the trip',
       body: [
-        'AVIF and PNG both carry a full alpha channel, so see-through areas, soft shadows and anti-aliased edges come out as they went in — no checkerboard, no white box.',
-        'If the PNG is headed somewhere that ignores transparency, tick <strong>Fill transparent areas</strong> and pick a colour. Going to JPG instead? The <a href="/avif-to-jpg">AVIF to JPG converter</a> does the same with a background colour.',
+        'AVIF and PNG both carry a full alpha channel, so transparent areas, soft shadows and smooth edges come out intact — no checkerboard, no white box.',
+        'Need a solid background instead? Tick <strong>Fill transparent areas</strong> and pick a colour, or use <a href="/avif-to-jpg">AVIF to JPG</a>.',
       ],
     },
     {
@@ -132,7 +132,7 @@ export const avifToPng: ToolPage = {
     {
       question: 'Should I convert to JPG or WebP rather than PNG?',
       answer:
-        'PNG for transparency, screenshots, graphics and anything you will edit. For photos you only view or share, <a href="/avif-to-jpg">JPG</a> is far smaller; WebP is smaller still but less widely accepted.',
+        'PNG for transparency, screenshots, graphics and editing. For photos you only view or share, <a href="/avif-to-jpg">JPG</a> is far smaller. Need AVIF for a website? Use <a href="/png-to-avif">PNG to AVIF</a>.',
     },
   ],
   input: 'AVIF — 8, 10 and 12-bit, HDR, animated',

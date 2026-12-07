@@ -24,6 +24,8 @@ export const es: SiteMessages = {
     '/png-to-avif': 'PNG a AVIF',
     '/webp-to-avif': 'WebP a AVIF',
     '/avif-viewer': 'Visor AVIF',
+    '/what-is-avif': '¿Qué es AVIF?',
+    '/how-to-open-avif-file': 'Cómo abrir un archivo AVIF',
   },
   notes: {
     '/avif-to-png': 'Sin pérdida, con la transparencia, la animación y el HDR bien resueltos.',
@@ -90,6 +92,14 @@ export const es: SiteMessages = {
   },
   faq: 'Preguntas frecuentes',
   more: 'Más en la caja',
+  guide: {
+    home: 'Inicio',
+    updated: 'Actualizado',
+    guideKind: 'Guía',
+    subject: 'Formato',
+    whatIsLabel: 'Formatos de archivo',
+    howToLabel: 'Cómo abrirlo',
+  },
   samples: {
     title: 'Archivos de ejemplo, medidos',
     intro:

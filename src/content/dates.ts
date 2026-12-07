@@ -1,15 +1,53 @@
 /**
- * When each guide was published and last revised, as ISO days. This is the only place the dates
- * are written: the line printed on the page, the Article data and the sitemap all read it.
- * Change `updated` whenever a guide's content changes. Imported by astro.config.mjs, so keep this
- * file free of imports.
+ * Truthful publication and last-modified ISO dates for every page on the site.
+ * Single source of truth: visible guide/privacy dates, Article JSON-LD and sitemap `<lastmod>` all
+ * read from here. Imported by `astro.config.mjs`, so keep this file free of imports.
  */
 export const GUIDE_DATES: Record<string, { published: string; updated: string }> = {
-  '/what-is-avif': { published: '2026-11-11', updated: '2026-11-23' },
-  '/how-to-open-avif-file': { published: '2026-11-11', updated: '2026-11-23' },
+  '/what-is-avif': { published: '2026-11-11', updated: '2026-12-07' },
+  '/how-to-open-avif-file': { published: '2026-11-11', updated: '2026-12-07' },
 };
 
-/** "11 November 2026" */
-export function longDate(day: string): string {
-  return new Intl.DateTimeFormat('en-GB', { dateStyle: 'long', timeZone: 'UTC' }).format(new Date(day));
+/** The day `/privacy` last changed. */
+export const PRIVACY_UPDATED = '2026-12-06';
+
+/**
+ * Last meaningful content change per English route (used for sitemap `<lastmod>`).
+ * Update a route's date whenever its copy or converter behaviour meaningfully changes.
+ */
+export const PAGE_DATES: Record<string, string> = {
+  '/': '2026-12-07',
+  '/avif-to-png': '2026-12-07',
+  '/avif-to-jpg': '2026-12-07',
+  '/avif-to-apng': '2026-11-24',
+  '/jfif-to-jpg': '2026-12-07',
+  '/jfif-to-png': '2026-11-24',
+  '/webp-to-png': '2026-12-07',
+  '/webp-to-jpg': '2026-12-07',
+  '/jpg-to-avif': '2026-11-24',
+  '/png-to-avif': '2026-11-24',
+  '/webp-to-avif': '2026-11-24',
+  '/avif-viewer': '2026-12-07',
+  '/what-is-avif': GUIDE_DATES['/what-is-avif'].updated,
+  '/how-to-open-avif-file': GUIDE_DATES['/how-to-open-avif-file'].updated,
+  '/about': '2026-12-07',
+  '/privacy': PRIVACY_UPDATED,
+};
+
+/**
+ * Returns the ISO `YYYY-MM-DD` last-modified date for any canonical pathname (including `/ja` and `/es` versions).
+ */
+export function lastmodOf(pathname: string): string | undefined {
+  const clean = pathname === '/' ? '/' : pathname.replace(/\/$/, '');
+  const english = clean.replace(/^\/(ja|es)(?=\/|$)/, '') || '/';
+  return PAGE_DATES[english];
+}
+
+const LOCALES: Record<string, string> = { en: 'en-GB', ja: 'ja-JP', es: 'es' };
+
+/** Formats an ISO day in the page's language (e.g. "7 December 2026", "2026年12月7日", "7 de diciembre de 2026"). */
+export function longDate(day: string, lang: 'en' | 'ja' | 'es' = 'en'): string {
+  return new Intl.DateTimeFormat(LOCALES[lang] ?? 'en-GB', { dateStyle: 'long', timeZone: 'UTC' }).format(
+    new Date(day),
+  );
 }

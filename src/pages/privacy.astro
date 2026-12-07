@@ -2,17 +2,17 @@
 import Base from '../layouts/Base.astro';
 import Cards from '../components/Cards.astro';
 import { RELATED, SITE } from '../content/site';
-import { longDate } from '../content/dates';
+import { PRIVACY_UPDATED, longDate } from '../content/dates';
 import { SOURCES } from '../content/sources';
 
 const title = 'Privacy Policy — Your Images Never Leave Your Device | AVIFBox';
 const description =
   'AVIFBox converts images on your device — on the site and in its browser extension. No uploads, no cookies, no analytics and no ads.';
 /** The day this policy last changed. */
-const updated = '2026-12-06';
+const updated = PRIVACY_UPDATED;
 ---
 
-<Base title={title} description={description} path="/privacy">
+<Base title={title} description={description} path="/privacy" breadcrumb="Privacy Policy">
   <section class="band">
     <div class="wrap reveal">
       <p class="label">
@@ -190,7 +190,7 @@ const updated = '2026-12-06';
       id="related"
       number="№ 06"
       title="More from the box"
-      links={[RELATED.avifToJpg, RELATED.viewer, RELATED.jfifToJpg]}
+      links={[RELATED.avifToJpg, RELATED.pngToAvif, RELATED.jfifToPng, RELATED.viewer]}
     />
   </article>
 </Base>

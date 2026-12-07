@@ -68,7 +68,7 @@ export const jfifToJpg: ToolPage = {
       title: 'Lossless by default',
       body: [
         'Because the data already is JPEG, the right conversion is no conversion. With <strong>Keep original</strong> selected, the converter checks that the file really decodes as a JPEG and returns it unchanged under a .jpg name: same pixels, same metadata, same size, identical byte for byte.',
-        '<strong>Re-encode</strong> is for when you want a smaller file and accept another round of JPEG compression. The quality slider sets how much, and the new size is shown at once.',
+        '<strong>Re-encode</strong> is for when you want a smaller file and accept another round of JPEG compression. The quality slider sets how much, and the new size is shown at once. For even smaller web images, <a href="/jpg-to-avif">JPG to AVIF</a> accepts .jfif files too.',
       ],
     },
     {

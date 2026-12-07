@@ -63,7 +63,7 @@ export const viewer: ViewerCopy = {
       title: '画像が表示されないとき',
       body: [
         `現行のブラウザは、AVIFを自分で描画できます（${cite('caniuseAvif', 'Chrome 85、Firefox 93、Edge 121、Safari 16')}以降）。ブラウザが描画できない場合は、ビューアーがファイルをデコードし、そのコピーを代わりに表示します。デコードできなかったと表示されたら、ファイルが壊れているか、そもそも画像ではありません。`,
-        'ブラウザ以外（Windowsのフォト、プレビュー、Photoshop、スマートフォンなど）でAVIFを開く方法は、<a href="/how-to-open-avif-file">AVIFファイルの開き方</a>（英語）をご覧ください。',
+        'ブラウザ以外（Windowsのフォト、プレビュー、Photoshop、スマートフォンなど）でAVIFを開く方法は、<a href="/how-to-open-avif-file">AVIFファイルの開き方</a>をご覧ください。',
       ],
     },
     {
@@ -98,7 +98,8 @@ export const viewer: ViewerCopy = {
     },
     {
       question: 'ビューアーはほかの形式も開けますか？',
-      answer: 'AVIF用に作られていますが、WebP、JPG、PNGをドロップしても同じように表示されます。',
+      answer:
+        'AVIF用に作られていますが、WebP、JPG、PNGをドロップしても同じように表示されます。AVIFを作りたいときは<a href="/webp-to-avif">WebP→AVIF変換</a>、<a href="/jpg-to-avif">JPG→AVIF変換</a>、<a href="/png-to-avif">PNG→AVIF変換</a>を使ってください。',
     },
   ],
   facts: [
