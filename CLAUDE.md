@@ -1,11 +1,14 @@
 # avifbox.com
 
-Static, pure-frontend image converter (AVIF / JFIF / WebP → PNG / JPG, and JPG / PNG / WebP → AVIF
-since `docs/specs/2026-11-23-to-avif.md`). Files are converted in the visitor's browser; there is no
+Static, pure-frontend image converter (AVIF / JFIF / WebP → PNG / JPG, JPG / PNG / WebP → AVIF since
+`docs/specs/2026-11-23-to-avif.md`, and AVIF → WebP / GIF since
+`docs/specs/2026-12-07-seo-phase-2-wave-1.md`). Files are converted in the visitor's browser; there is no
 backend. Spec: `docs/specs/2026-11-11-avifbox-first-batch.md`.
 
-The home page, the ten converters and the viewer also exist in Japanese (`/ja/…`) and Spanish
-(`/es/…`); the guides and About pages are English only. Spec: `docs/specs/2026-11-24-languages-phase-1.md`.
+The home page, the twelve converters, the viewer, the extension's page (`/extension`) and the four guides
+also exist in Japanese (`/ja/…`) and Spanish (`/es/…`); `/about` and `/privacy` are English only. Specs:
+`docs/specs/2026-11-24-languages-phase-1.md`, `docs/specs/2026-12-07-seo-phase-0.md` (the guides) and
+`docs/specs/2026-12-07-seo-phase-2-wave-1.md`.
 
 `extension/` is a Chrome extension (Manifest V3) on the same engine: right-click an image, save it as
 PNG or JPG. Spec: `docs/specs/2026-11-21-extension-save-image-as.md`; map: `extension/DESIGN.md`. Not
@@ -63,6 +66,13 @@ published in any store.
     `pnpm samples`, or AC-26 fails (it compares bytes). If `photo-optimized.png` then differs, the
     quantizer's output has changed (AC-100 says so first): that needs a reason, not a new sample.
   - Tool page copy must stay within 900–1,300 words (AC-23 counts it, English pages only).
+  - `src/content/dates.ts` is kept by hand, and no test can tell that it was forgotten: AC-116 compares
+    the sitemap with that same file. When the copy of a page changes in a way a reader would notice, move
+    its date in `PAGE_DATES` (a guide's `updated`, `PRIVACY_UPDATED`). A date belongs to an English
+    address; its versions in the other languages share it.
+  - `public/llms.txt` is written by hand and repeats what lives elsewhere (the limits of a batch, what
+    each converter keeps, the list of pages). AC-118 only checks that its addresses answer: a new page,
+    a new limit or a changed behaviour is put into it by hand.
   - Languages: the English pages must not change when another language does (AC-96). Check with
     `node scripts/compare-english.ts <dist built before> dist`. That is why a page hands an island
     `messages` only when it is not English (`{...island}`): even an `undefined` property changes the
@@ -98,6 +108,16 @@ published in any store.
     minutes instead of failing.
   - Firefox returns an unusable frame when the same `ImageDecoder` frame index is decoded twice in a
     worker — decode each frame once (`src/engine/decode.ts`).
+  - Playwright's WebKit and `ImageDecoder`: the first frame a page or its worker asks for is an empty
+    picture, whatever the file, and `repetitionCount` counts the plays (-1 for ever) where the standard
+    counts the repeats after the first. A test that reads frames throws one away first (`played` in
+    `convert.spec.ts`). The engine does not: in this build the first animation converted on a page has
+    an empty first frame, in every output. Known, not fixed; Safari itself has no `ImageDecoder` yet.
+  - A GIF counts time in hundredths of a second: a frame's delay is written as the nearest one and no
+    fewer than two (`src/engine/gif.ts`). Copy says "to the nearest 10 ms", never "copied".
+  - Every browser the tests run in writes WebP from a canvas, so the WebAssembly encoder that Safari needs
+    is only reached by the test that hands the worker a canvas which cannot: `page.route` on
+    `/_astro/worker-*.js` (AC-119 in `convert.spec.ts`).
   - Chrome fires `load`, not `error`, for a truncated AVIF in an `<img>` and draws nothing. Whether a
     file decoded is the engine's call, not the image element's (`src/ui/Viewer.tsx`).
   - `.band` hides horizontal overflow, so `scrollWidth - clientWidth` is 0 even when the tool sticks
@@ -106,9 +126,15 @@ published in any store.
     engine runs in the hidden (offscreen) document; do not move it.
   - Extension: `chrome` is typed by `extension/api.ts`, not `@types/chrome`, which would make it a
     global of the engine too. A new API call is added to that interface first.
-  - Extension: its build has no AVIF encoder. `extension/vite.config.ts` puts `no-avif-encode.ts` in
-    the place of `src/engine/avif.ts` by an alias on the import as written (`./avif`), so another
-    module imported as `./avif` would be swapped too. AC-109 holds the build to one decoder, no encoder.
+  - Extension: its build has no AVIF encoder and no WebP encoder. `extension/vite.config.ts` puts
+    `no-avif-encode.ts` and `no-webp-encode.ts` in the place of `src/engine/avif.ts` and `webp.ts` by an
+    alias on the import as written (`./avif`, `./webp`), so another module imported under one of those
+    names would be swapped too. AC-109 holds the build to one decoder, no encoder.
+  - Extension: where GitHub Actions does not run (off for this account on 2026-12-07), a release is made
+    by hand, as `extension.yml` does it: raise the manifest's version, commit, tag, and from that commit
+    with nothing uncommitted run `pnpm test:e2e --project=extension`, zip the content of
+    `dist-extension/` and `gh release create`. `extension-v0.1.0` was not made so: its zip holds code of
+    a later commit than its tag.
   - Extension tests (`tests/extension/fixture.ts`) run against `dist-extension/`. Playwright only
     builds it when it starts its own server: with a preview server already on port 4322, run
     `pnpm build:extension` first or the tests see the old build.

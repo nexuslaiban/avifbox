@@ -22,7 +22,9 @@ image as PNG or JPG" → "PNG" or "JPG".
 
 To release a version: raise `version` in `public/manifest.json`, commit, then push the tag
 `extension-v<version>`. GitHub Actions runs the tests above and attaches `avifbox-extension-<version>.zip`
-to a release of that name; a tag that names another version than the manifest fails.
+to a release of that name; a tag that names another version than the manifest fails. Where Actions
+does not run, the same by hand and in that order: from the tagged commit with nothing uncommitted,
+`pnpm test:e2e --project=extension`, zip the content of `dist-extension/`, `gh release create`.
 
 Submitted to the Chrome Web Store (review pending); unpacked zips are attached to
 [GitHub Releases](https://github.com/nexuslaiban/avifbox/releases).
@@ -55,6 +57,7 @@ api.ts             the part of Chrome's extension API that is called, as an inte
 public/            manifest.json and the icons, copied into the build as they are
 vite.config.ts     the build
 no-avif-encode.ts  takes the place of the engine's AVIF encoder in the build: the extension never writes AVIF
+no-webp-encode.ts  the same for the engine's WebP encoder
 ```
 
 The icons are rendered from `../public/favicon.svg` by `node scripts/make-og.mjs`.

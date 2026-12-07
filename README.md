@@ -1,7 +1,7 @@
 # AVIFBox
 
-Image converters that run entirely in the browser: AVIF, JFIF and WebP to PNG or JPG, and JPG,
-PNG and WebP to AVIF.
+Image converters that run entirely in the browser: AVIF, JFIF and WebP to PNG or JPG, AVIF to WebP
+or GIF, and JPG, PNG and WebP to AVIF.
 Nothing is uploaded — decoding and encoding happen on the visitor's device, so the site is a
 plain static bundle with no backend.
 
@@ -14,25 +14,30 @@ pending), with unpacked zip builds published on
 
 ## What it does
 
-| Route                                           |                                              |
-| ----------------------------------------------- | -------------------------------------------- |
-| `/`                                             | Hub: any supported image to PNG, JPG or AVIF |
-| `/avif-to-png`, `/avif-to-jpg`                  | AVIF, including animated, 10/12-bit and HDR  |
-| `/avif-to-apng`                                 | Animated AVIF to one animated PNG            |
-| `/jfif-to-jpg`, `/jfif-to-png`                  | JFIF to JPG is a lossless rename by default  |
-| `/webp-to-png`, `/webp-to-jpg`                  | WebP, including animated                     |
-| `/jpg-to-avif`, `/png-to-avif`, `/webp-to-avif` | Make AVIF: 8-bit sRGB, transparency kept     |
-| `/avif-viewer`                                  | The picture, its facts, its frames; save it  |
-| `/what-is-avif`, `/how-to-open-avif-file`       | Guides; the second embeds the viewer         |
-| `/about`, `/privacy`                            | What the site is, and what it can see        |
+| Route                                           |                                                |
+| ----------------------------------------------- | ---------------------------------------------- |
+| `/`                                             | Hub: any supported image to PNG, JPG or AVIF   |
+| `/avif-to-png`, `/avif-to-jpg`                  | AVIF, including animated, 10/12-bit and HDR    |
+| `/avif-to-webp`                                 | AVIF to WebP: quality 1–100, transparency kept |
+| `/avif-to-gif`                                  | Animated or still AVIF to one GIF              |
+| `/avif-to-apng`                                 | Animated AVIF to one animated PNG              |
+| `/jfif-to-jpg`, `/jfif-to-png`                  | JFIF to JPG is a lossless rename by default    |
+| `/webp-to-png`, `/webp-to-jpg`                  | WebP, including animated                       |
+| `/jpg-to-avif`, `/png-to-avif`, `/webp-to-avif` | Make AVIF: 8-bit sRGB, transparency kept       |
+| `/avif-viewer`                                  | The picture, its facts, its frames; save it    |
+| `/extension`                                    | The browser extension, and how to install it   |
+| `/what-is-avif`, `/how-to-open-avif-file`       | Guides; the second embeds the viewer           |
+| `/why-images-save-as-avif`, `/avif-vs-webp`     | Guides; the first embeds AVIF to JPG           |
+| `/about`, `/privacy`                            | What the site is, and what it can see          |
 
-The home page, the ten converters, the viewer and both guides are in Japanese and Spanish too, under
-`/ja` and `/es` (for example `/ja/avif-to-png` and `/es/how-to-open-avif-file`); only `/about` and
-`/privacy` stay in English. Every page declares its language versions to search engines, and both
-the header language menu and footer language bar lead to them.
+The home page, the twelve converters, the viewer, the extension's page and the four guides are in
+Japanese and Spanish too, under `/ja` and `/es` (for example `/ja/avif-to-png` and
+`/es/how-to-open-avif-file`); only `/about` and `/privacy` stay in English. Every page declares its
+language versions to search engines, and both the header language menu and footer language bar lead
+to them.
 
 - Batches of 50 files, 50 MB each, downloadable as one ZIP
-- Animated input: one file per frame with a frame picker, or a single animated PNG
+- Animated input: one file per frame with a frame picker, a single animated PNG, or a single GIF
 - HDR (PQ / HLG): BT.2390 tone-mapping to SDR by the engine, _Keep brightness_ or _Keep colour_
 - Optional Display P3 output with an embedded ICC profile
 - PNG presets: lossless Truecolor, or a 256-colour Optimized palette
@@ -40,8 +45,11 @@ the header language menu and footer language bar lead to them.
 ## Verifiable zero-upload privacy
 
 "Nothing is uploaded" is enforced by the browser, not just stated in copy. The site is a static
-bundle with no backend, no cookies and no third-party scripts, served with a strict Content Security
-Policy (`public/_headers`):
+bundle with no backend, no cookies and no third-party scripts, under a strict Content Security
+Policy in two places. Every page carries its own in a `<meta>` tag written at build time
+(`astro.config.mjs`), with `default-src 'self'` and `connect-src 'self'`. The conversion worker takes
+its policy from the response of its own script, not from the page that started it, so the scripts
+under `/_astro/` are served with this header (`public/_headers`):
 
 ```http
 Content-Security-Policy: default-src 'self'; script-src 'self' 'wasm-unsafe-eval'; connect-src 'self'; img-src 'self' blob: data:
@@ -87,13 +95,16 @@ docs/specs/    the specification the tests are written against
 
 The engine decodes with the browser where it can and falls back to a WASM build of libavif
 (`@jsquash/avif`, loaded on demand) for HDR sources and for browsers without AVIF support. PNG and
-APNG are written by `src/engine/png.ts`; JPG comes from the browser's own encoder.
+APNG are written by `src/engine/png.ts` and GIF by `src/engine/gif.ts`; JPG comes from the browser's
+own encoder, and so does WebP, with a WASM build of libwebp (`@jsquash/webp`, loaded on demand) for a
+browser whose canvas does not write it.
 
 ## Credits
 
 - Sample photo: “Earthrise”, NASA / Bill Anders, 1968 — public domain
 - Display P3 ICC profile: [Compact-ICC-Profiles](https://github.com/saucecontrol/Compact-ICC-Profiles), CC0
 - AVIF decoding for HDR: libavif via [jSquash](https://github.com/jamsinclair/jSquash), Apache-2.0
+- WebP encoding where the browser has none: libwebp, also via jSquash
 
 ## Licence
 
