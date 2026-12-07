@@ -21,15 +21,23 @@ const NOWHERE = '/no-such-page-for-the-live-check';
 export function parseHeaders(text: string): Rules {
   const rules: Rules = {};
   let pattern = '';
-  for (const line of text.split('\n')) {
+  for (const [index, line] of text.split('\n').entries()) {
     if (!line.trim() || line.startsWith('#')) continue;
+    // Going on past a line like the two below would pass a site that this check has not looked at.
+    const stop = (why: string) => new Error(`_headers line ${index + 1} cannot be checked, ${why}: ${line.trim()}`);
     // A pattern starts its line; the headers under it are indented.
     if (!/^\s/.test(line)) {
       pattern = line.trim();
+      // The host's documentation gives a page the headers of every rule that matches it; its parser
+      // (wrangler 4.160) keeps the last of two rules for one path. The check does not guess.
+      if (Object.hasOwn(rules, pattern)) throw stop('it names a path a second time');
       rules[pattern] = {};
       continue;
     }
     const colon = line.indexOf(':');
+    // No header to compare. The host skips such a line or, when it reads `! Name`, takes that header
+    // away, which this check cannot ask for.
+    if (colon < 0 || !pattern) throw stop('it is not "Name: value" under a path');
     rules[pattern][line.slice(0, colon).trim()] = line.slice(colon + 1).trim();
   }
   return rules;

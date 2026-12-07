@@ -143,6 +143,44 @@ describe('the live check', () => {
     expect(report.failures[1]).toMatch(/^\/samples\/photo\.avif: differs from the build .* at byte 2\)$/);
   });
 
+  it('AC-45 lists what differs in the order of the build, however long an answer takes', async () => {
+    const slow = `${ORIGIN}/about`;
+    const other = (body: Bytes | null) => (body ? Uint8Array.from(body, (byte) => byte ^ 1) : body);
+    const { fetch } = host(build(), (url, answer) =>
+      url === slow || url === `${ORIGIN}/samples/photo.avif` ? { ...answer, body: other(answer.body) } : answer,
+    );
+    const late: Fetch = async (url) => {
+      if (url === slow) await new Promise((resolve) => setTimeout(resolve, 20));
+      return fetch(url);
+    };
+
+    const { failures } = await checkSite(build(), late);
+
+    expect(failures.map((failure) => failure.split(':')[0])).toEqual(['/about', '/samples/photo.avif']);
+  });
+
+  const NO_HEADER = 'it is not "Name: value" under a path';
+
+  it.each([
+    ['a header without a colon', '/*\n  X-Content-Type-Options: nosniff\n  X-Frame-Options DENY\n', 3, NO_HEADER],
+    ['a header above the first path', '  X-Frame-Options: DENY\n/*\n  X-Content-Type-Options: nosniff\n', 1, NO_HEADER],
+    // The host takes the header away from /about. The check has no way to ask for a header to be absent.
+    ['a header taken away with "!"', '/*\n  X-Frame-Options: DENY\n\n/about\n  ! X-Frame-Options\n', 5, NO_HEADER],
+    // The host keeps one of the two places. Taking the last for the whole would pass a site without the first.
+    [
+      'a path named a second time',
+      '/*\n  X-Frame-Options: DENY\n\n/*\n  X-Robots-Tag: none\n',
+      4,
+      'it names a path a second time',
+    ],
+  ])('AC-46 stops at %s in _headers: a line it cannot check', async (_, rules, line, why) => {
+    const files = build().set('_headers', bytes(rules));
+    const { fetch, asked } = host(files);
+
+    await expect(checkSite(files, fetch)).rejects.toThrow(`_headers line ${line} cannot be checked, ${why}: `);
+    expect(asked).toEqual([]);
+  });
+
   it.each([
     ['an empty build', new Map<string, Bytes>()],
     ['a home page that names no canonical address', build().set('index.html', bytes('<h1>Home</h1>'))],
