@@ -70,3 +70,15 @@ Not written down when this wave shipped (commit `16cc454`); added with the corre
 - 2026-12-07: `pnpm test` passed (24 files, 386/386 tests, including `tests/unit/gif.test.ts` LZW 12-bit Clear Code round-trip and WebP WASM fallback test).
 - 2026-12-07: `CI=1 pnpm test:e2e` passed across Chromium, Firefox, WebKit and the Chrome extension build (271 passed, 16 WebKit-axe skipped, 0 failed), verifying AC-119 through AC-124 and AC-109 (`dist-extension/` holds 1 `avif_dec*.wasm`, 0 `avif_enc`, 0 `webp_enc`).
 - 2026-12-07: Deployed live to `https://avifbox.com` (Cloudflare Version ID `bcbcc9f8-8aa0-47bb-b856-b8876f0ff8ad`, 74 uploaded / 41 already uploaded), verified with `pnpm verify:live` (`115 files and 663 headers compared with dist/ — ok`), and submitted all 59 canonical pages to IndexNow (`200: submitted`).
+- 2026-12-07: the corrections were deployed with `pnpm run deploy` from commit `58c69d8`: `pnpm check` 0 errors
+  (190 files); `pnpm test` 389 passed; `CI=1 pnpm test:e2e` 277 passed and 16 skipped. `pnpm indexnow before`:
+  "52 of 59 pages". 57 files uploaded (58 already uploaded) as Cloudflare version
+  `eb7adcda-b133-4551-94b1-45af7a8099f5`; live check "115 files and 663 headers compared with dist/ — ok";
+  IndexNow "IndexNow was told of 52 pages (200: submitted)".
+- 2026-12-07: the whole run before that one, on the same change, stopped once: Playwright's WebKit never
+  finished loading `/png-to-avif` in AC-93, a test and a page the change does not touch. Alone, the test
+  passed three times of three.
+- 2026-12-07: `extension-v0.1.1` was released by hand from its tagged commit `58c69d8`, with nothing
+  uncommitted, after `pnpm test:e2e --project=extension` (19 passed): `avifbox-extension-0.1.1.zip`,
+  372,171 bytes, sha256 `dc5c5b240ca4442a103d83cdf8d6e6d325c497b39fbb02fe7d1f486f15044a51`, which is the
+  digest GitHub shows for the asset. GitHub Actions made no run for the tag.
