@@ -196,7 +196,7 @@ export class GifWriter {
     this.parts.push(HEADER, lsd);
     // `loops` counts the plays, 0 for ever. The NETSCAPE2.0 block counts the repeats after the first play,
     // 0 for ever too, and a GIF without the block plays once.
-    const loops = options.loops ?? 0;
+    const loops = Math.max(0, Math.round(options.loops ?? 0));
     if (this.animated && loops !== 1) {
       const [lLo, lHi] = u16(loops === 0 ? 0 : loops - 1);
       this.parts.push(NETSCAPE, Uint8Array.from([lLo, lHi, 0]));

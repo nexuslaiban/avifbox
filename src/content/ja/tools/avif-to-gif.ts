@@ -5,7 +5,7 @@ import { BATCH_FAQ, LIMITS, LIMITS_AND_PRIVACY, PRIVACY_FAQ } from '../shared';
 export const avifToGif: ToolCopy = {
   title: 'AVIF→GIF変換ツール — アニメーション・静止画AVIFをGIFに | AVIFBox',
   description:
-    'アニメーションAVIFや静止画AVIFをブラウザでGIFに無料変換。フレーム間隔・ループ・透過を保ったままローカル処理、アップロード不要。',
+    'アニメーションAVIFや静止画AVIFをブラウザでGIFに無料変換。ループ回数・10ms単位のフレーム間隔・透過を保ちローカル処理、アップロード不要。',
   h1: 'AVIFを<em>GIF</em>に変換',
   lede: 'アニメーションAVIFや静止画AVIFを、チャット・メール・掲示板・スライドでそのまま再生できる汎用GIFに変換します。すべてお使いのブラウザ内で処理され、アップロードは一切ありません。',
   howToTitle: 'AVIFをGIFに変換する方法',
@@ -79,7 +79,7 @@ export const avifToGif: ToolCopy = {
     {
       question: 'アニメーションAVIFをGIFに変換するにはどうすればいいですか？',
       answer:
-        '上のボックスにアニメーションAVIFをドロップするか「ファイルを選択」を押すだけです。各フレームをデコードし、フレームごとの256色パレットで1つのループGIFへブラウザ内で変換します。',
+        '上のボックスにアニメーションAVIFをドロップするか「ファイルを選択」を押すだけです。各フレームをデコードし、フレームごとの256色パレットで1つのアニメーションGIFへブラウザ内で変換します。',
     },
     {
       question: '再生スピードやループ設定はそのまま引き継がれますか？',
@@ -115,6 +115,6 @@ export const avifToGif: ToolCopy = {
     PRIVACY_FAQ,
   ],
   input: 'AVIF（.avif）— アニメーション・静止画・8/10/12ビット・SDR/HDR',
-  output: 'GIF89a（.gif）、フレームごと最大256色、アニメーション間隔・ループ保持',
+  output: 'GIF89a（.gif）、フレームごと最大256色、10ミリ秒単位のフレーム間隔とループ回数を反映',
   metadata: 'コピーしません（ピクセル・パレット・フレーム間隔・ループ回数のみ書き出します）',
 };

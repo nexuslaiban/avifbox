@@ -11,7 +11,7 @@ export const avifToGif: ToolPage = {
   target: 'gif',
   title: 'AVIF to GIF Converter — Animated & Still AVIF to GIF | AVIFBox',
   description:
-    'Convert animated or still AVIF files to GIF in your browser. Keeps frame timing, loops and transparency without uploading a byte. Free, batch 50 files.',
+    'Convert animated or still AVIF files to GIF in your browser. Keeps repeats, 10 ms frame timing and transparency without uploading a byte. Free, batch 50.',
   h1: 'AVIF to <em>GIF</em> Converter',
   lede: 'Turn an animated or still AVIF into a universal GIF that plays in chat apps, email, forums and slide decks. Encoded locally in your browser — nothing is uploaded.',
   howToTitle: 'How to convert AVIF to GIF',
@@ -81,7 +81,7 @@ export const avifToGif: ToolPage = {
     {
       question: 'How do I convert an animated AVIF to GIF?',
       answer:
-        'Drop your animated AVIF on the box above or press Choose files. Every frame is decoded, quantized to a local 256-colour palette and written into one looping .gif file directly in your browser.',
+        'Drop your animated AVIF on the box above or press Choose files. Every frame is decoded, quantized to a local 256-colour palette and written into one animated .gif file directly in your browser.',
     },
     {
       question: 'Does AVIF to GIF preserve animation speed and looping?',
@@ -116,7 +116,7 @@ export const avifToGif: ToolPage = {
     PRIVACY_FAQ,
   ],
   input: 'AVIF (.avif) — animated or still, 8-, 10- and 12-bit, SDR and HDR',
-  output: 'GIF89a (.gif), up to 256 colours per frame, animated with timing kept',
+  output: 'GIF89a (.gif), up to 256 colours per frame, animated in 10 ms steps',
   metadata: 'Not copied: only image pixels, palettes, frame delays and loop count are written',
   related: [RELATED.avifToApng, RELATED.avifToPng, RELATED.avifToWebp, RELATED.viewer],
 };

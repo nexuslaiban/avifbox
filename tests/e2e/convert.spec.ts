@@ -545,21 +545,32 @@ test.describe('AVIF to WebP and AVIF to GIF', () => {
   const HALF_BLUE: [number, number] = [40, 10];
   const CLEAR: [number, number] = [40, 40];
 
-  test('AC-119 /avif-to-webp encodes valid WebP keeping transparency and responding to quality', async ({ page }) => {
-    await page.goto('/avif-to-webp');
-    await expect(page.getByRole('slider', { name: 'Quality' })).toHaveValue('85');
-    await addFiles(page, 'alpha.avif');
-    await settled(page, 1);
-    const webp = await downloadNamed(page, 'alpha.webp');
+  async function expectAlphaWebp(page: Page, webp: Buffer): Promise<void> {
     expect(webp.subarray(0, 4).toString('ascii')).toBe('RIFF');
     expect(webp.subarray(8, 12).toString('ascii')).toBe('WEBP');
-
-    // Decode the produced WebP in the browser and verify dimensions and alpha channel survived.
     const check = await decoded(page, webp, 'image/webp', [RED, CLEAR]);
     expect(check.size).toEqual([64, 48]);
     expect(check.pixels[0][0]).toBeGreaterThan(200);
     expect(check.pixels[0][3]).toBe(255);
     expect(check.pixels[1][3]).toBeLessThan(15);
+  }
+
+  test('AC-119 /avif-to-webp encodes valid WebP with transparency, fill, quality, HDR and animation frames', async ({
+    page,
+  }) => {
+    await page.goto('/avif-to-webp');
+    await expect(page.getByRole('slider', { name: 'Quality' })).toHaveValue('85');
+    await addFiles(page, 'alpha.avif');
+    await settled(page, 1);
+    await expectAlphaWebp(page, await downloadNamed(page, 'alpha.webp'));
+
+    // Filling transparent areas flattens the see-through corner to opaque white.
+    await page.getByRole('checkbox', { name: 'Fill transparent areas' }).check();
+    await settled(page, 1);
+    const filled = await decoded(page, await downloadNamed(page, 'alpha.webp'), 'image/webp', [CLEAR]);
+    expect(filled.pixels[0][3]).toBe(255);
+    for (const c of filled.pixels[0].slice(0, 3)) expect(c).toBeGreaterThan(245);
+    await page.getByRole('checkbox', { name: 'Fill transparent areas' }).uncheck();
 
     // A photo, where the quality shows in the size.
     await page.getByRole('button', { name: 'Clear all' }).click();
@@ -571,6 +582,16 @@ test.describe('AVIF to WebP and AVIF to GIF', () => {
     const low = await downloadNamed(page, 'photo.webp');
     expect(low.subarray(8, 12).toString('ascii')).toBe('WEBP');
     expect(low.length).toBeLessThan(preset.length);
+
+    // HDR AVIF is tone-mapped to SDR, and an animated AVIF exports one WebP per frame.
+    await page.getByRole('button', { name: 'Clear all' }).click();
+    await addFiles(page, 'hdr-pq.avif', 'anim.avif');
+    await settled(page, 2);
+    await expect(fileRows(page).first()).toContainText('tone-mapped');
+    const hdrWebp = await downloadNamed(page, 'hdr-pq.webp');
+    expect(hdrWebp.subarray(8, 12).toString('ascii')).toBe('WEBP');
+    for (const name of ['anim-001.webp', 'anim-002.webp', 'anim-003.webp', 'anim-004.webp', 'anim-005.webp'])
+      await expect(downloadLink(page, name)).toBeVisible();
   });
 
   test('AC-119 a browser whose canvas cannot write WebP gets it from the WebAssembly encoder', async ({ page }) => {
@@ -591,14 +612,7 @@ test.describe('AVIF to WebP and AVIF to GIF', () => {
     await settled(page, 1);
     expect(workers, 'conversion workers given the canvas without WebP').toBeGreaterThan(0);
 
-    const webp = await downloadNamed(page, 'alpha.webp');
-    expect(webp.subarray(0, 4).toString('ascii')).toBe('RIFF');
-    expect(webp.subarray(8, 12).toString('ascii')).toBe('WEBP');
-    const check = await decoded(page, webp, 'image/webp', [RED, CLEAR]);
-    expect(check.size).toEqual([64, 48]);
-    expect(check.pixels[0][0]).toBeGreaterThan(200);
-    expect(check.pixels[0][3]).toBe(255);
-    expect(check.pixels[1][3]).toBeLessThan(15);
+    await expectAlphaWebp(page, await downloadNamed(page, 'alpha.webp'));
   });
 
   test('AC-120 /avif-to-gif encodes still and animated AVIF into browser-decodable GIF89a', async ({
@@ -613,7 +627,8 @@ test.describe('AVIF to WebP and AVIF to GIF', () => {
     expect(stillGif[stillGif.length - 1]).toBe(0x3b);
     expect((await decoded(page, stillGif, 'image/gif', [])).size).toEqual([64, 48]);
 
-    // Transparency is on or off in a GIF: what was at least half opaque is opaque, the rest is see-through.
+    // Transparency is on or off in a GIF: what was at least half opaque is opaque, the rest is see-through;
+    // filling transparent areas flattens the see-through corner to opaque white.
     await page.getByRole('button', { name: 'Clear all' }).click();
     await addFiles(page, 'alpha.avif');
     await settled(page, 1);
@@ -626,6 +641,11 @@ test.describe('AVIF to WebP and AVIF to GIF', () => {
         [0, 0, 0, 0],
       ],
     });
+    await page.getByRole('checkbox', { name: 'Fill transparent areas' }).check();
+    await settled(page, 1);
+    const filledGif = await decoded(page, await downloadNamed(page, 'alpha.gif'), 'image/gif', [CLEAR]);
+    expect(filledGif.pixels[0]).toEqual([255, 255, 255, 255]);
+    await page.getByRole('checkbox', { name: 'Fill transparent areas' }).uncheck();
 
     await page.getByRole('button', { name: 'Clear all' }).click();
     await addFiles(page, 'anim.avif');

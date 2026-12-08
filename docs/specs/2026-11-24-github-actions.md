@@ -131,3 +131,6 @@ for approval was asked and left open; it does not, as the question asked for a d
   refused: "HTTP 422: Actions has been disabled for this user." The repository allows Actions and all
   actions; the block is on the account `nexuslaiban`, and only GitHub can lift it. No AC is observed
   yet. The environment `production` exists, limited to `main`, with no secret.
+- 2026-12-07, AC-78, still not met: pushing `extension-v0.1.0` and `extension-v0.1.1` started no
+  Actions run under the same account block; `extension-v0.1.1` was released by hand from commit
+  `58c69d8` (see `docs/specs/2026-12-07-seo-phase-2-wave-1.md`).

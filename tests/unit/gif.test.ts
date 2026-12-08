@@ -81,65 +81,72 @@ describe('AC-120 GIF89a LZW encoder', () => {
 });
 
 describe('AC-120 GIF89a container writer', () => {
+  const SIDE = 4;
+  const solid = (r: number, g: number, b: number, a = 255) =>
+    Uint8ClampedArray.from({ length: SIDE * SIDE * 4 }, (_, i) => [r, g, b, a][i % 4]);
+  const written = async (writer: GifWriter) => new Uint8Array(await writer.finish().arrayBuffer());
+  const latin1 = (bytes: Uint8Array) => Buffer.from(bytes).toString('latin1');
+
+  /** Walks GIF89a blocks properly (skipping colour tables and LZW sub-blocks) and returns every Graphic Control Extension. */
+  function controls(bytes: Uint8Array): { disposal: number; seeThrough: boolean; delayCs: number }[] {
+    const found: { disposal: number; seeThrough: boolean; delayCs: number }[] = [];
+    let at = 13; // 6-byte header + 7-byte Logical Screen Descriptor
+    if (bytes[10] & 0x80) at += 3 * (1 << ((bytes[10] & 7) + 1)); // skip Global Color Table if present
+    const skipSubBlocks = () => {
+      while (at < bytes.length) {
+        const len = bytes[at++];
+        if (len === 0) break;
+        at += len;
+      }
+    };
+    while (at < bytes.length && bytes[at] !== 0x3b) {
+      const introducer = bytes[at++];
+      if (introducer === 0x21) {
+        const label = bytes[at++];
+        if (label === 0xf9 && bytes[at] === 4) {
+          found.push({
+            disposal: (bytes[at + 1] >> 2) & 7,
+            seeThrough: (bytes[at + 1] & 1) === 1,
+            delayCs: bytes[at + 2] | (bytes[at + 3] << 8),
+          });
+        }
+        skipSubBlocks();
+      } else if (introducer === 0x2c) {
+        const packed = bytes[at + 8];
+        at += 9;
+        if (packed & 0x80) at += 3 * (1 << ((packed & 7) + 1)); // skip Local Color Table
+        at += 1; // LZW minimum code size
+        skipSubBlocks();
+      } else {
+        throw new Error(`unexpected GIF block 0x${introducer.toString(16)} at ${at - 1}`);
+      }
+    }
+    return found;
+  }
+
   it('writes a valid still GIF89a with 1-bit transparency flag when transparent pixels exist', async () => {
     // 2x2 image: top-left opaque red, top-right semi-transparent (a=50 -> transparent), bottom row opaque blue.
     const rgba = Uint8ClampedArray.from([255, 0, 0, 255, 0, 255, 0, 50, 0, 0, 255, 255, 0, 0, 255, 255]);
     const blob = encodeGif(rgba, 2, 2);
     expect(blob.type).toBe('image/gif');
     const bytes = new Uint8Array(await blob.arrayBuffer());
-    expect(String.fromCharCode(...bytes.subarray(0, 6))).toBe('GIF89a');
+    expect(latin1(bytes.subarray(0, 6))).toBe('GIF89a');
     expect(bytes[bytes.length - 1]).toBe(0x3b);
-    // Graphic Control Extension immediately follows the 13-byte header + LSD.
-    expect(bytes[13]).toBe(0x21);
-    expect(bytes[14]).toBe(0xf9);
-    // Transparent flag bit 0 is set, disposal method 2 (bits 2..4 = 010 -> 0x08 | 0x01 = 0x09).
-    expect(bytes[16]).toBe(0x09);
+    expect(controls(bytes)).toEqual([{ disposal: 2, seeThrough: true, delayCs: 0 }]);
   });
 
   it('writes an animated GIF89a with NETSCAPE2.0 looping and frame delays floored to 20 ms', async () => {
-    const frameA = new Uint8ClampedArray(4 * 4 * 4).fill(255);
-    const frameB = Uint8ClampedArray.from({ length: 4 * 4 * 4 }, (_, i) => (i % 4 === 3 ? 255 : 40));
-    const writer = new GifWriter(4, 4, { loops: 0, animated: true });
-    writer.add(frameA, 10); // below 20 ms -> floored to 2 cs
-    writer.add(frameB, 200); // 20 cs
-    const bytes = new Uint8Array(await writer.finish().arrayBuffer());
+    const writer = new GifWriter(SIDE, SIDE, { loops: 0, animated: true });
+    writer.add(solid(255, 255, 255), 10); // below 20 ms -> floored to 2 cs
+    writer.add(solid(40, 40, 40), 200); // 20 cs
+    const bytes = await written(writer);
 
-    expect(String.fromCharCode(...bytes.subarray(0, 6))).toBe('GIF89a');
-    expect(String.fromCharCode(...bytes.subarray(16, 27))).toBe('NETSCAPE2.0');
-    // Loop count 0 (infinite) at bytes 29..30.
-    expect(bytes[29]).toBe(0);
-    expect(bytes[30]).toBe(0);
-
-    // Find all Graphic Control Extensions (0x21 0xF9 0x04) and inspect their centisecond delays.
-    const delays: number[] = [];
-    for (let i = 0; i < bytes.length - 6; i++) {
-      if (bytes[i] === 0x21 && bytes[i + 1] === 0xf9 && bytes[i + 2] === 0x04) {
-        delays.push(bytes[i + 4] | (bytes[i + 5] << 8));
-      }
-    }
-    expect(delays).toEqual([2, 20]);
+    expect(latin1(bytes.subarray(0, 6))).toBe('GIF89a');
+    expect(latin1(bytes.subarray(16, 27))).toBe('NETSCAPE2.0');
+    expect(bytes[29] | (bytes[30] << 8)).toBe(0);
+    expect(controls(bytes).map(({ delayCs }) => delayCs)).toEqual([2, 20]);
     expect(bytes[bytes.length - 1]).toBe(0x3b);
   });
-
-  const SIDE = 4;
-  const solid = (r: number, g: number, b: number, a = 255) =>
-    Uint8ClampedArray.from({ length: SIDE * SIDE * 4 }, (_, i) => [r, g, b, a][i % 4]);
-  const written = async (writer: GifWriter) => new Uint8Array(await writer.finish().arrayBuffer());
-  const ascii = (bytes: Uint8Array) => String.fromCharCode(...bytes);
-
-  /** Each frame's Graphic Control Extension: how the frame is cleared, whether it has a see-through colour, its delay. */
-  function controls(bytes: Uint8Array): { disposal: number; seeThrough: boolean; delayCs: number }[] {
-    const found = [];
-    for (let i = 0; i < bytes.length - 7; i++) {
-      if (bytes[i] !== 0x21 || bytes[i + 1] !== 0xf9 || bytes[i + 2] !== 0x04 || bytes[i + 7] !== 0) continue;
-      found.push({
-        disposal: (bytes[i + 3] >> 2) & 7,
-        seeThrough: (bytes[i + 3] & 1) === 1,
-        delayCs: bytes[i + 4] | (bytes[i + 5] << 8),
-      });
-    }
-    return found;
-  }
 
   it('clears every frame of an animation before the next, so a see-through pixel never shows the frame before', async () => {
     const holed = solid(0, 0, 255);
@@ -163,20 +170,23 @@ describe('AC-120 GIF89a container writer', () => {
       return written(writer);
     };
     // A GIF with no NETSCAPE2.0 block plays once: the first frame follows the 13 bytes of header and screen.
-    const once = await animation(1);
-    expect(ascii(once)).not.toContain('NETSCAPE2.0');
-    expect([once[13], once[14]]).toEqual([0x21, 0xf9]);
-    expect(controls(once)).toHaveLength(2);
+    for (const single of [1, 1.4]) {
+      const once = await animation(single);
+      expect(latin1(once), `loops=${single}`).not.toContain('NETSCAPE2.0');
+      expect([once[13], once[14]]).toEqual([0x21, 0xf9]);
+      expect(controls(once)).toHaveLength(2);
+    }
 
     // The block counts the repeats after the first play, at bytes 29..30.
     const repeats = async (loops: number) => {
       const bytes = await animation(loops);
-      expect(ascii(bytes.subarray(16, 27)), `${loops} plays`).toBe('NETSCAPE2.0');
+      expect(latin1(bytes.subarray(16, 27)), `${loops} plays`).toBe('NETSCAPE2.0');
       return bytes[29] | (bytes[30] << 8);
     };
     expect(await repeats(2)).toBe(1);
     expect(await repeats(3)).toBe(2);
     expect(await repeats(0)).toBe(0);
+    expect(await repeats(-2)).toBe(0);
   });
 
   it('writes delays in hundredths of a second, the only unit a GIF has: the nearest one, and no fewer than two', async () => {

@@ -132,9 +132,10 @@ published in any store.
     names would be swapped too. AC-109 holds the build to one decoder, no encoder.
   - Extension: where GitHub Actions does not run (off for this account on 2026-12-07), a release is made
     by hand, as `extension.yml` does it: raise the manifest's version, commit, tag, and from that commit
-    with nothing uncommitted run `pnpm test:e2e --project=extension`, zip the content of
-    `dist-extension/` and `gh release create`. `extension-v0.1.0` was not made so: its zip holds code of
-    a later commit than its tag.
+    with nothing uncommitted run `pnpm build:extension && pnpm test:e2e --project=extension` (or with
+    `CI=1`, so an already-running preview server on port 4322 cannot leave an old build in
+    `dist-extension/`), zip the content of `dist-extension/` and `gh release create`. `extension-v0.1.0`
+    was not made so: its zip holds code of a later commit than its tag.
   - Extension tests (`tests/extension/fixture.ts`) run against `dist-extension/`. Playwright only
     builds it when it starts its own server: with a preview server already on port 4322, run
     `pnpm build:extension` first or the tests see the old build.

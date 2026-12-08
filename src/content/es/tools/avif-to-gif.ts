@@ -5,7 +5,7 @@ import { BATCH_FAQ, LIMITS, LIMITS_AND_PRIVACY, PRIVACY_FAQ } from '../shared';
 export const avifToGif: ToolCopy = {
   title: 'Convertir AVIF a GIF — AVIF animado o fijo a GIF | AVIFBox',
   description:
-    'Convierte archivos AVIF animados o fijos a GIF en tu navegador. Conserva tiempos, bucles y transparencia sin subir nada. Gratis, hasta 50 archivos.',
+    'Convierte archivos AVIF animados o fijos a GIF en tu navegador. Mantiene repeticiones, tiempos en pasos de 10 ms y transparencia sin subir nada. Gratis.',
   h1: 'Convertidor de AVIF a <em>GIF</em>',
   lede: 'Convierte un AVIF animado o fijo en un GIF universal que se reproduce en chats, correo, foros y presentaciones. Codificado en local en tu navegador: no se sube nada.',
   howToTitle: 'Cómo convertir AVIF a GIF',
@@ -87,7 +87,7 @@ export const avifToGif: ToolCopy = {
     {
       question: '¿Cómo convierto un AVIF animado a GIF?',
       answer:
-        'Suelta el AVIF animado en la caja superior o pulsa Elegir archivos. Cada fotograma se decodifica, se cuantiza a una paleta local de 256 colores y se guarda en un solo .gif en bucle directamente en tu navegador.',
+        'Suelta el AVIF animado en la caja superior o pulsa Elegir archivos. Cada fotograma se decodifica, se cuantiza a una paleta local de 256 colores y se guarda en un solo .gif animado directamente en tu navegador.',
     },
     {
       question: '¿Se conserva la velocidad y la repetición en bucle?',
@@ -123,6 +123,6 @@ export const avifToGif: ToolCopy = {
     PRIVACY_FAQ,
   ],
   input: 'AVIF (.avif): animados o fijos, de 8, 10 y 12 bits, SDR y HDR',
-  output: 'GIF89a (.gif), hasta 256 colores por fotograma, animación y tiempos conservados',
+  output: 'GIF89a (.gif), hasta 256 colores por fotograma, animación en pasos de 10 ms',
   metadata: 'No se copian: solo se guardan píxeles, paletas, retrasos y bucles',
 };

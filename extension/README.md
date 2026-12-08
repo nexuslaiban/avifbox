@@ -24,7 +24,8 @@ To release a version: raise `version` in `public/manifest.json`, commit, then pu
 `extension-v<version>`. GitHub Actions runs the tests above and attaches `avifbox-extension-<version>.zip`
 to a release of that name; a tag that names another version than the manifest fails. Where Actions
 does not run, the same by hand and in that order: from the tagged commit with nothing uncommitted,
-`pnpm test:e2e --project=extension`, zip the content of `dist-extension/`, `gh release create`.
+`pnpm build:extension && pnpm test:e2e --project=extension`, zip the content of `dist-extension/`,
+`gh release create`.
 
 Submitted to the Chrome Web Store (review pending); unpacked zips are attached to
 [GitHub Releases](https://github.com/nexuslaiban/avifbox/releases).

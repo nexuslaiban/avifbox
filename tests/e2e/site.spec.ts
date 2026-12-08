@@ -12,10 +12,12 @@ import {
   AXE_IN_WEBKIT,
   addFiles,
   axe,
+  download,
   downloadNamed,
   expectFaqData,
   expectFreeApp,
   expectSameBytes,
+  hydrated,
   jsonLd,
   expectSamePixels,
   pngColourType,
@@ -332,6 +334,7 @@ test.describe('site structure', () => {
     page,
   }) => {
     await page.goto('/');
+    await hydrated(page);
     const group = page.getByRole('group', { name: 'Convert to' });
     await expect(group.getByRole('radio', { name: 'PNG' })).toBeChecked();
     await expect(group.getByRole('radio', { name: 'JPG' })).toBeVisible();
@@ -347,15 +350,21 @@ test.describe('site structure', () => {
     await group.getByRole('radio', { name: 'JPG' }).check();
     await expect(page.getByRole('slider', { name: 'Quality' })).toHaveValue('90');
 
-    // The same three outputs, and the same two scales of quality, on the home page of the other languages.
+    // The same three outputs, quality scales and AVIF conversion on the home page of the other languages.
     for (const lang of ['ja', 'es'] as const) {
       await page.goto(localPath(lang, '/'));
+      await hydrated(page);
       const { convertTo, quality } = UI[lang].settings;
       const choice = page.getByRole('group', { name: convertTo });
       await expect(choice.getByRole('radio'), lang).toHaveCount(3);
       await expect(choice.getByRole('radio', { name: 'PNG' }), lang).toBeChecked();
       await choice.getByRole('radio', { name: 'AVIF' }).check();
       await expect(page.getByRole('slider', { name: quality }), lang).toHaveValue('60');
+      await addFiles(page, 'still.png');
+      const row = page.locator('.cv-list > li');
+      await expect(row, lang).toHaveAttribute('data-status', 'done', { timeout: 30_000 });
+      const localizedAvif = await download(page, row.locator('a[download="still.avif"]'));
+      expect(localizedAvif.bytes.subarray(4, 12).toString('ascii'), lang).toBe('ftypavif');
       await choice.getByRole('radio', { name: 'JPG' }).check();
       await expect(page.getByRole('slider', { name: quality }), lang).toHaveValue('90');
     }
@@ -417,13 +426,25 @@ test.describe('site structure', () => {
   test('AC-121 /extension documents install status, permissions and structured data across languages', async ({
     page,
   }) => {
+    const manifest = JSON.parse(readFileSync(join(ROOT, 'extension', 'public', 'manifest.json'), 'utf8')) as {
+      permissions: string[];
+      host_permissions: string[];
+      incognito: string;
+    };
+    const expectedEntries = [
+      ...manifest.permissions,
+      `host_permissions: ${manifest.host_permissions.join(', ')}`,
+      "'wasm-unsafe-eval' (CSP)",
+      `incognito: ${manifest.incognito}`,
+    ];
     for (const lang of ['en', 'ja', 'es'] as const) {
       const own = localPath(lang, EXTENSION);
       await page.goto(own);
       const data = await jsonLd(page);
       expectFreeApp(data, `${ORIGIN}${own}`);
       await expectFaqData(page, data, 5);
-      await expect(page.locator('#permissions tbody tr'), own).toHaveCount(6);
+      const entries = await page.locator('#permissions tbody th code').allTextContents();
+      expect(entries, own).toEqual(expectedEntries);
       expect(await externalLinks(page), own).toContain(SOURCES.extensionReleases);
       // The privacy policy is English only, so every language is sent to the same address.
       await expect(page.locator('main a[href="/privacy#extension"]').first(), own).toBeVisible();

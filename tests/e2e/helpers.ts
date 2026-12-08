@@ -43,7 +43,7 @@ export function upload(fixture: string, as = fixture): Upload {
 }
 
 /** Resolves once every converter or viewer on the page has hydrated: Astro then drops the island's `ssr` attribute. */
-async function hydrated(page: Page): Promise<void> {
+export async function hydrated(page: Page): Promise<void> {
   await expect(page.locator('astro-island[ssr]')).toHaveCount(0);
 }
 

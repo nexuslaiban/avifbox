@@ -4,7 +4,7 @@
 
 ## Key Capabilities
 
-- **Client-side only**: Uses browser-native decoders (`createImageBitmap`, `ImageDecoder`) plus lazy-loaded WebAssembly (`libavif` via `jSquash`) for AVIF encoding, HDR decoding and fallback decoding.
+- **Client-side only**: Uses browser-native decoders and encoders (`createImageBitmap`, `ImageDecoder`, `OffscreenCanvas`), pure TypeScript PNG/APNG and GIF89a encoders, plus lazy-loaded WebAssembly (`libavif` and fallback `libwebp` via `jSquash`).
 - **Batch processing**: Up to 50 files per batch, 50 MB per file, downloadable as a single ZIP, with no daily quota or watermark.
 - **HDR & wide colour**: Tone-maps 10-bit and 12-bit HDR AVIF (PQ and HLG) to 8-bit SDR (Keep brightness or Keep colour) and optionally embeds Display P3 ICC profiles.
 - **Animated AVIF & WebP**: Extracts every frame individually with thumbnail selection, or exports a single animated PNG (APNG) or animated GIF (GIF89a).

@@ -74,7 +74,9 @@ pnpm verify:live  # compares the live site with dist/, file by file and header b
 
 A push to `main` deploys: GitHub Actions runs `pnpm run deploy` (`.github/workflows/deploy.yml`). A
 tag `extension-v<version>`, the version of `extension/public/manifest.json`, attaches the built
-extension as a zip to a GitHub Release (`.github/workflows/extension.yml`).
+extension as a zip to a GitHub Release (`.github/workflows/extension.yml`). Where GitHub Actions is
+disabled, run `pnpm run deploy` locally and follow the manual release steps in
+[`extension/README.md`](extension/README.md).
 
 ## Layout
 

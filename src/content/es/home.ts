@@ -15,7 +15,7 @@ export const home: HomeCopy = {
     'avif-to-jpg':
       'JPG ligero que se abre en todas partes, con control deslizante de calidad y un color de fondo para la transparencia.',
     'avif-to-webp': 'WebP ligero para la web con transparencia intacta y mapeo de tonos HDR.',
-    'avif-to-gif': 'Convierte AVIF animados o fijos en un GIF en bucle que se reproduce en todas partes.',
+    'avif-to-gif': 'Convierte AVIF animados o fijos en un GIF animado que se reproduce en todas partes.',
     'avif-to-apng':
       'Un AVIF animado convertido en un solo PNG animado: todos los fotogramas, con sus tiempos y su transparencia.',
     'jfif-to-jpg': 'Un cambio de nombre sin pérdida: el .jfif que guardaste pasa a ser un .jpg, idéntico byte a byte.',
