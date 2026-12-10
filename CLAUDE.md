@@ -96,6 +96,13 @@ published in any store.
   - The `webkit` project is WebKit, not Safari. This build has `ImageDecoder` (Safari had it in
     Technology Preview only on 2026-11-12) and, on Linux, does not convert a wide-gamut image for an
     sRGB canvas. Safari's codecs and colour can only be checked by hand on a real device.
+  - Playwright's WebKit may save a download under another name than the page gives it: on 2026-12-11,
+    after `~/.cache/ms-playwright` had gone and `pnpm exec playwright install` had brought the browsers
+    back, it wrote `_` for each space. A test that takes a file's name out of the page's text reads the
+    link's `download` attribute, not `suggestedFilename()` (`languages.spec.ts`, AC-92).
+  - When the machine is busy with other work (an emulator, other test runs), the E2E run of the deploy
+    times out in test after test at its eight workers, and nothing is uploaded. Run the steps of the
+    `deploy` script by hand, the E2E one as `CI=1 pnpm test:e2e --workers=4`; nothing else changes.
   - Playwright's WebKit does not move on by Tab from a header menu that a click opened (Chromium
     does). A keyboard test focuses the menu's button and opens it by Enter (`site.spec.ts`, AC-34).
   - Tests that only run axe are skipped in the `webkit` project (`AXE_IN_WEBKIT` in

@@ -472,8 +472,11 @@ test.describe('the converter in another language', () => {
         await addFiles(page, file);
         const row = page.locator('.cv-list > li');
         await expect(row).toHaveAttribute('data-status', 'done', { timeout: 30_000 });
-        const saved = await download(page, row.locator('a[download]'));
-        return { name: saved.name, blocks: await blocks(page, [file.name, saved.name]) };
+        const link = row.locator('a[download]');
+        // The name as the page gives it: a browser may save the file under another (a WebKit that writes `_` for a space).
+        const named = (await link.getAttribute('download')) ?? '';
+        const saved = await download(page, link);
+        return { name: saved.name, blocks: await blocks(page, [file.name, named]) };
       };
       const english = await result(path);
       const own = localPath(lang, path);
