@@ -82,3 +82,24 @@ Not written down when this wave shipped (commit `16cc454`); added with the corre
   uncommitted, after `pnpm test:e2e --project=extension` (19 passed): `avifbox-extension-0.1.1.zip`,
   372,171 bytes, sha256 `dc5c5b240ca4442a103d83cdf8d6e6d325c497b39fbb02fe7d1f486f15044a51`, which is the
   digest GitHub shows for the asset. GitHub Actions made no run for the tag.
+- 2026-12-11: commit `f931310` (the GIF copy, the guard on `loops`) had never been deployed: `pnpm verify:live`
+  found 55 differences between the live site and its build. It went live from that commit, with only a test
+  and `CLAUDE.md` changed on top (below), by the steps of the `deploy` script run by hand: `pnpm check` 0 errors
+  (190 files); `pnpm test` 389 passed; `CI=1 pnpm test:e2e --workers=4` 277 passed and 16 skipped.
+  `pnpm indexnow before`: "48 of 59 pages". 55 files uploaded (60 already uploaded) as Cloudflare version
+  `1ba25116-a0eb-487c-93ad-c62d7fd70eea`; live check "115 files and 663 headers compared with dist/ — ok";
+  IndexNow "IndexNow was told of 48 pages (200: submitted)".
+- 2026-12-11: three runs of `pnpm run deploy` before that one stopped in E2E, and uploaded nothing.
+  - The first had no browser to launch (281 failed): `~/.cache/ms-playwright` was gone, by whose hand is
+    not known. `pnpm exec playwright install` brought the same builds back (chromium 1243, firefox 1543,
+    webkit 2359).
+  - The second and the third ran while the machine was busy with other work (an Android emulator, Flutter
+    and Jest runs; load average 50 to 68 on 16 cores): five tests, then four, passed the 60 s limit, and the
+    slowest that passed took 55 s. Hence the four workers of the run that went live.
+  - The second also showed AC-92 failing in WebKit in Japanese, alone as well, three times of three. The
+    WebKit installed again saves `photo of the old harbour at dusk.avif` as
+    `photo_of_the_old_harbour_at_dusk.avif` (a PNG likewise); Chromium keeps the spaces. The test took the
+    saved name out of the page's text, where the name has its spaces, so six Latin words stayed and the
+    check of a Japanese page counted them. It now takes the name from the link's `download` attribute, as
+    the test of an animation beside it does. The page and the engine are unchanged; the test had not
+    changed since 2026-11-24 and passed on 2026-12-07.
