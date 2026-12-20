@@ -7,9 +7,9 @@ const limit = `${MAX_FILE_BYTES / (1024 * 1024)} MB`;
 
 /** The words of the viewer page in English. */
 export const viewer: ViewerCopy = {
-  title: 'AVIF Viewer — Open and View AVIF Files Online | AVIFBox',
+  title: 'AVIF Viewer — Open AVIF Files Online (Free, No Upload) | AVIFBox',
   description:
-    'View an AVIF file in your browser: the picture, its dimensions, bit depth, HDR and colour details, and every frame of an animation. Save it as PNG or JPG.',
+    'Free online AVIF image viewer and converter: open .avif files in your browser, inspect HDR, bit depth and animation frames, and save as PNG or JPG locally.',
   h1: 'AVIF <em>Viewer</em>',
   lede: 'Drop an AVIF file to see it straight away, with its size, bit depth, HDR and colour details and every frame of an animation. It opens in your browser and is never uploaded.',
   label: { tool: 'Tool', viewer: 'Viewer', subject: 'Subject' },
@@ -46,7 +46,7 @@ export const viewer: ViewerCopy = {
       id: 'frames',
       title: 'Animated AVIF, frame by frame',
       body: [
-        'An animated AVIF plays as it would on a web page. Under it a strip shows every frame as a thumbnail: choose one to hold it still, and press <strong>Play</strong> to let the animation run again. While a frame is chosen, the save buttons download that frame, numbered as in the strip.',
+        'An <a href="/animated-avif">animated AVIF</a> plays as it would on a web page. Under it a strip shows every frame as a thumbnail: choose one to hold it still, and press <strong>Play</strong> to let the animation run again. While a frame is chosen, the save buttons download that frame, numbered as in the strip.',
         `Stepping through frames relies on a browser feature called ${cite('imageDecoder', 'ImageDecoder')}. Chrome, Edge and Firefox have it. Safari does not, so there the animation still plays, but only its first frame can be saved.`,
       ],
     },
@@ -55,7 +55,7 @@ export const viewer: ViewerCopy = {
       title: 'Saving as PNG or JPG',
       body: [
         '<strong>Save as PNG</strong> gives a lossless copy that keeps transparency. <strong>Save as JPG</strong> gives a small file at quality 90, with transparent areas filled white, because JPG has no transparency. Either way the copy has 8 bits per channel and standard dynamic range: an HDR image is tone-mapped on the way.',
-        'For batches of files, every frame at once, an animated PNG, or a different quality or background, use the converters: <a href="/avif-to-png">AVIF to PNG</a>, <a href="/avif-to-jpg">AVIF to JPG</a> and <a href="/avif-to-apng">AVIF to APNG</a>.',
+        'For batches, every frame at once, or a different quality or background, use <a href="/avif-to-png">AVIF to PNG</a>, <a href="/avif-to-jpg">AVIF to JPG</a>, <a href="/avif-to-apng">AVIF to APNG</a> or <a href="/avif-to-gif">AVIF to GIF</a>.',
       ],
     },
     {

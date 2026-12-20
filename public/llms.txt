@@ -23,12 +23,15 @@
 - [JFIF to PNG](https://avifbox.com/jfif-to-png): Convert `.jfif` images to Truecolor or Optimized PNG.
 - [WebP to PNG](https://avifbox.com/webp-to-png): Convert still or animated WebP to lossless PNG, separate frames or APNG.
 - [WebP to JPG](https://avifbox.com/webp-to-jpg): Convert WebP to universal JPG with quality and transparency background controls.
+- [WebP to GIF](https://avifbox.com/webp-to-gif): Convert animated or still WebP into one GIF89a with repeat count and frame timing to the nearest 10 ms.
 
-## Converters (To AVIF)
+## Converters (To AVIF & To WebP)
 
 - [JPG to AVIF](https://avifbox.com/jpg-to-avif): Encode JPG/JFIF photos to AVIF locally using WebAssembly (`libavif`).
 - [PNG to AVIF](https://avifbox.com/png-to-avif): Encode PNG graphics and photos to AVIF while preserving alpha transparency.
 - [WebP to AVIF](https://avifbox.com/webp-to-avif): Convert WebP images to smaller AVIF files in the browser.
+- [JPG to WebP](https://avifbox.com/jpg-to-webp): Convert JPG and JFIF photos to lightweight WebP files locally in the browser.
+- [PNG to WebP](https://avifbox.com/png-to-webp): Convert PNG graphics and screenshots to smaller WebP files while keeping full alpha transparency.
 
 ## Viewer, Extension & Guides
 

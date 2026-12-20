@@ -80,7 +80,7 @@ export const avifToApng: ToolCopy = {
       title: 'Tiempos, repeticiones y transparencia',
       body: [
         'Cada fotograma conserva la duración que tenía en el AVIF, y la animación se repite tantas veces como indique el AVIF (en la mayoría de los archivos, indefinidamente). La transparencia se copia tal cual, bordes suaves incluidos, salvo que marques <strong>Rellenar las zonas transparentes</strong>.',
-        '¿Prefieres los fotogramas como imágenes sueltas? Elige <strong>Cada fotograma</strong> en «Animación, HDR y perfil de color», o usa <a href="/avif-to-png">AVIF a PNG</a>, que ya empieza así. Para fotogramas en JPG está <a href="/avif-to-jpg">AVIF a JPG</a>.',
+        '¿Prefieres los fotogramas sueltos? Elige <strong>Cada fotograma</strong> o usa <a href="/avif-to-png">AVIF a PNG</a>, o lee la guía de <a href="/animated-avif">AVIF animado</a>. Para animaciones universales en chats usa <a href="/avif-to-gif">AVIF a GIF</a> o <a href="/webp-to-gif">WebP a GIF</a>; para fotogramas JPG está <a href="/avif-to-jpg">AVIF a JPG</a>.',
       ],
     },
     {

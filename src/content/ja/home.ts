@@ -3,11 +3,11 @@ import { BATCH_FAQ, LIMITS, PRIVACY_FAQ } from './shared';
 
 /** The words of the home page in Japanese. */
 export const home: HomeCopy = {
-  title: 'AVIF変換ツール — AVIFをPNG・JPGに無料変換、アップロード不要 | AVIFBox',
+  title: 'AVIF変換ツール — AVIFをPNG・JPG・WebP・GIFに無料変換 | AVIFBox',
   description:
-    '無料のAVIF変換ツール。AVIF・JFIF・WebPをPNGやJPGに、JPG・PNG・WebPをAVIFへブラウザで一括変換。アニメーションとHDR対応、アップロード不要。',
+    '無料のAVIF変換ツール。AVIF・WebP・JFIFをPNG・JPG・WebP・GIFへ、JPG・PNGをAVIFへブラウザで一括変換。アニメーション・HDR対応、アップロード不要。',
   h1: 'AVIF<em>変換ツール</em>',
-  lede: 'AVIF・JFIF・WebPをPNGやJPGに変換でき、JPG・PNG・WebPからAVIFの作成にも対応。処理はお使いのブラウザで行われ、画像はアップロードされません。',
+  lede: 'AVIF・WebP・JFIFをPNG・JPG・WebP・GIFに変換でき、JPG・PNG・WebPからAVIFやWebPの作成にも対応。処理はお使いのブラウザで行われ、画像はアップロードされません。',
   sourceLabel: 'AVIF・JPG・PNG・WebP・JFIF',
   convertersTitle: '変換ツールを選ぶ',
   blurbs: {
@@ -21,9 +21,12 @@ export const home: HomeCopy = {
     'jfif-to-png': 'JFIFをPNGに。編集用や、PNGしか受け付けないツール向けに。',
     'webp-to-png': '透過を保ったままWebPをPNGに。アニメーションWebPはフレームに分けて変換。',
     'webp-to-jpg': 'WebPをJPGに。今もWebPを受け付けないアプリやアップロードフォーム向けに。',
+    'webp-to-gif': 'アニメーションや静止画のWebPを、どこでも再生できるGIFに。',
     'jpg-to-avif': 'AVIFを作成。写真がおよそ半分のサイズになり、Webサイトが速くなります。',
     'png-to-avif': 'PNGからAVIFを作成。ずっと小さく、透過もそのまま。',
     'webp-to-avif': 'WebPからAVIFを作成。より新しい形式で、たいていさらに小さくなります。',
+    'jpg-to-webp': 'JPG写真を軽量WebPへ。Webページの表示を高速化。',
+    'png-to-webp': 'PNGを軽量WebPへ。フルアルファ透過もそのまま。',
   },
   howToTitle: 'AVIFファイルを変換する方法',
   steps: [
@@ -72,9 +75,12 @@ export const home: HomeCopy = {
     'jfif-to-png': ['可逆（劣化なし）', 'JPEGにはなし', 'JPEGにはなし'],
     'webp-to-png': ['可逆（劣化なし）', '保持', '全フレーム、または1つのアニメーションPNG'],
     'webp-to-jpg': ['非可逆（画質1〜100）', '選んだ色で塗りつぶし', 'フレームごとに1つのJPG'],
+    'webp-to-gif': ['最大256色パレット', '1ビット透過、または塗りつぶし', '1つのアニメーションGIF'],
     'jpg-to-avif': ['非可逆（画質1〜100）', 'JPEGにはなし', 'JPEGにはなし'],
     'png-to-avif': ['非可逆（画質1〜100）', '保持', 'フレームごとに1つのAVIF'],
     'webp-to-avif': ['非可逆（画質1〜100）', '保持', 'フレームごとに1つのAVIF'],
+    'jpg-to-webp': ['非可逆（画質1〜100）', 'JPEGにはなし', 'JPEGにはなし'],
+    'png-to-webp': ['非可逆（画質1〜100）', '保持', 'フレームごとに1つのWebP'],
   },
   faq: [
     {

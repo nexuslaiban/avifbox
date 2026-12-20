@@ -69,7 +69,7 @@ export const jpgToAvif: ToolCopy = {
       id: 'web',
       title: 'Cómo usar AVIF en un sitio web',
       body: [
-        'Sirve el AVIF a los navegadores que lo leen y conserva el JPG como alternativa para el resto. En HTML, eso es un elemento <code>&lt;picture&gt;</code> con un <code>&lt;source&gt;</code> AVIF y el JPG en su <code>&lt;img&gt;</code>; cada navegador elige el primer formato que entiende.',
+        'Sirve el AVIF a los navegadores que lo leen y conserva el JPG o una copia de <a href="/jpg-to-webp">JPG a WebP</a> como respaldo. Consulta <a href="/avif-vs-webp">AVIF frente a WebP</a> para ver un ejemplo de <code>&lt;picture&gt;</code> con un <code>&lt;source&gt;</code> AVIF y su <code>&lt;img&gt;</code> de reserva.',
       ],
     },
     LIMITS_AND_PRIVACY,

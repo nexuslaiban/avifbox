@@ -93,9 +93,9 @@ export const howToOpenAvif: HowToOpenAvifCopy = {
   ],
   convertTitle: 'When nothing works: convert it',
   convert: [
-    'Converting sidesteps the whole question. <a href="/avif-to-jpg">AVIF to JPG</a> makes a small file that every phone, program and upload form accepts. <a href="/avif-to-png">AVIF to PNG</a> makes a lossless copy and keeps transparency, animation frames included.',
-    'Pictures saved from the web also arrive as .webp or .jfif. <a href="/webp-to-jpg">WebP to JPG</a>, <a href="/jfif-to-jpg">JFIF to JPG</a> and <a href="/jfif-to-png">JFIF to PNG</a> deal with those the same way. Going the other way for a website? <a href="/jpg-to-avif">JPG to AVIF</a> and <a href="/png-to-avif">PNG to AVIF</a> create AVIF files in your browser.',
-    'All of them run in your browser and never upload the image. To understand the format itself, read <a href="/what-is-avif">what AVIF is</a>.',
+    'Converting sidesteps the whole question. <a href="/avif-to-jpg">AVIF to JPG</a> makes a small file that every phone, program and upload form accepts. <a href="/avif-to-png">AVIF to PNG</a> makes a lossless copy and keeps transparency, while <a href="/avif-to-gif">AVIF to GIF</a> and our <a href="/animated-avif">animated AVIF guide</a> handle moving images.',
+    'Pictures saved from the web also arrive as .webp or .jfif. <a href="/webp-to-jpg">WebP to JPG</a>, <a href="/jfif-to-jpg">JFIF to JPG</a> and <a href="/jfif-to-png">JFIF to PNG</a> deal with those the same way, and our <a href="/extension">Chrome extension</a> saves web images straight as PNG or JPG. Going the other way for a website? <a href="/jpg-to-avif">JPG to AVIF</a> and <a href="/png-to-avif">PNG to AVIF</a> create AVIF files in your browser.',
+    'All of them run in your browser and never upload the image. To understand why browsers save .avif files, see <a href="/why-images-save-as-avif">why images save as AVIF</a> or read <a href="/what-is-avif">what AVIF is</a>.',
   ],
   faq: [
     {

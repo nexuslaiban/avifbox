@@ -75,7 +75,7 @@ export const avifToApng: ToolPage = {
       title: 'Timing, repeats and transparency',
       body: [
         'Each frame keeps the delay it had in the AVIF, and the animation repeats as many times as the AVIF says — forever, in most files. Transparency is copied as it is, soft edges included, unless you tick <strong>Fill transparent areas</strong>.',
-        'Want the frames as separate images instead? Choose <strong>Every frame</strong> under “Animation, HDR and colour profile”, or use <a href="/avif-to-png">AVIF to PNG</a>, which starts that way. For JPG frames there is <a href="/avif-to-jpg">AVIF to JPG</a>.',
+        'Want separate images instead? Choose <strong>Every frame</strong> or <a href="/avif-to-png">AVIF to PNG</a>, or read our <a href="/animated-avif">animated AVIF guide</a>. For universal chat animations use <a href="/avif-to-gif">AVIF to GIF</a> or <a href="/webp-to-gif">WebP to GIF</a>; for JPG frames use <a href="/avif-to-jpg">AVIF to JPG</a>.',
       ],
     },
     {

@@ -53,7 +53,7 @@ export const avifToJpg: ToolCopy = {
       title: '透過部分には背景色が入ります',
       body: [
         'JPGにはアルファチャンネルがありません。AVIFの透過部分は背景色の上に合成され、別の色を選ばない限り白になります。画像を置くページと同じ色を選べば、柔らかな輪郭もきれいになじみます。',
-        '透過そのものが必要なら、<a href="/avif-to-png">AVIF→PNG変換</a>を使ってください。',
+        '透過そのものが必要なら<a href="/avif-to-png">AVIF→PNG変換</a>や<a href="/avif-to-webp">AVIF→WebP変換</a>を使うか、<a href="/avif-transparency">AVIF透過ガイド</a>をご覧ください。',
       ],
     },
     {

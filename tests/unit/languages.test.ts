@@ -12,7 +12,11 @@ describe('the languages of the site', () => {
     ]);
   });
 
-  it('AC-83 have versions of the home page, the tool pages, the viewer, the extension page and the guides', () => {
+  it('AC-83 AC-128 have versions of the home page, the tool pages, the viewer, the extension page and the guides', () => {
+    expect(TRANSLATED).toHaveLength(25);
+    expect(TRANSLATED).toContain('/webp-to-gif');
+    expect(TRANSLATED).toContain('/png-to-webp');
+    expect(TRANSLATED).toContain('/jpg-to-webp');
     expect([...TRANSLATED].sort()).toEqual(
       [
         '/',

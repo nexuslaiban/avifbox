@@ -93,9 +93,9 @@ export const howToOpenAvif: HowToOpenAvifCopy = {
   ],
   convertTitle: 'Cuando nada funciona: conviértelo',
   convert: [
-    'Convertir zanja el problema por completo. <a href="/avif-to-jpg">AVIF a JPG</a> crea un archivo ligero que aceptan todos los teléfonos, programas y formularios. <a href="/avif-to-png">AVIF a PNG</a> genera una copia sin pérdida y conserva la transparencia, incluidos los fotogramas animados.',
-    'Las imágenes guardadas de la web también llegan como .webp o .jfif. <a href="/webp-to-jpg">WebP a JPG</a>, <a href="/jfif-to-jpg">JFIF a JPG</a> y <a href="/jfif-to-png">JFIF a PNG</a> los resuelven igual. ¿Necesitas el camino inverso para tu web? <a href="/jpg-to-avif">JPG a AVIF</a> y <a href="/png-to-avif">PNG a AVIF</a> crean archivos AVIF en tu navegador.',
-    'Todos funcionan en tu navegador y nunca suben la imagen. Para entender el formato a fondo, lee <a href="/what-is-avif">qué es AVIF</a>.',
+    'Convertir zanja el problema por completo. <a href="/avif-to-jpg">AVIF a JPG</a> crea un archivo ligero que aceptan todos los teléfonos, programas y formularios. <a href="/avif-to-png">AVIF a PNG</a> genera una copia sin pérdida que conserva la transparencia, mientras que <a href="/avif-to-gif">AVIF a GIF</a> y la guía de <a href="/animated-avif">AVIF animado</a> resuelven las imágenes en movimiento.',
+    'Las imágenes guardadas de la web también llegan como .webp o .jfif. <a href="/webp-to-jpg">WebP a JPG</a>, <a href="/jfif-to-jpg">JFIF a JPG</a> y <a href="/jfif-to-png">JFIF a PNG</a> los resuelven igual, y la <a href="/extension">extensión para Chrome</a> guarda imágenes web directamente como PNG o JPG. ¿Necesitas el camino inverso para tu web? <a href="/jpg-to-avif">JPG a AVIF</a> y <a href="/png-to-avif">PNG a AVIF</a> crean archivos AVIF en tu navegador.',
+    'Todos funcionan en tu navegador y nunca suben la imagen. Si te preguntas por qué tu navegador baja archivos .avif, consulta <a href="/why-images-save-as-avif">por qué las imágenes se guardan como AVIF</a> o lee <a href="/what-is-avif">qué es AVIF</a>.',
   ],
   faq: [
     {

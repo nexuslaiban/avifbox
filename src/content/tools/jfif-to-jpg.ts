@@ -60,7 +60,7 @@ export const jfifToJpg: ToolPage = {
       id: 'why',
       title: 'Why Windows saves .jfif',
       body: [
-        'On some Windows 10 and 11 PCs, the system setting that maps the type <code>image/jpeg</code> to a file extension points at .jfif. Chrome, Edge and other browsers ask Windows which extension to use, so “Save image as” produces .jfif files even though the website served an ordinary JPEG. Programs and upload forms that check the extension then turn the file away.',
+        'On some Windows 10 and 11 PCs, the system setting that maps the type <code>image/jpeg</code> to a file extension points at .jfif. Chrome, Edge and other browsers ask Windows which extension to use, so “Save image as” produces .jfif files even though the website served an ordinary JPEG. Programs and upload forms that check the extension then turn the file away (see also <a href="/why-images-save-as-avif">why images save as AVIF</a>, or save web images directly as JPG or PNG with our <a href="/extension">Chrome extension</a>).',
       ],
     },
     {
@@ -68,7 +68,7 @@ export const jfifToJpg: ToolPage = {
       title: 'Lossless by default',
       body: [
         'Because the data already is JPEG, the right conversion is no conversion. With <strong>Keep original</strong> selected, the converter checks that the file really decodes as a JPEG and returns it unchanged under a .jpg name: same pixels, same metadata, same size, identical byte for byte.',
-        '<strong>Re-encode</strong> is for when you want a smaller file and accept another round of JPEG compression. The quality slider sets how much, and the new size is shown at once. For even smaller web images, <a href="/jpg-to-avif">JPG to AVIF</a> accepts .jfif files too.',
+        '<strong>Re-encode</strong> is for when you want a smaller file and accept another round of JPEG compression. The quality slider sets how much, and the new size is shown at once. For even smaller web images, <a href="/jpg-to-avif">JPG to AVIF</a> and <a href="/jpg-to-webp">JPG to WebP</a> accept .jfif files too.',
       ],
     },
     {

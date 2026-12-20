@@ -45,7 +45,7 @@ export const avifToPng: ToolCopy = {
       id: 'transparency',
       title: 'La transparencia llega intacta',
       body: [
-        'AVIF y PNG tienen los dos un canal alfa completo, así que las zonas transparentes, las sombras difusas y los bordes suavizados salen tal como entraron: ni fondo a cuadros ni recuadro blanco.',
+        'AVIF y PNG tienen los dos un canal alfa completo, así que las <a href="/avif-transparency">zonas transparentes</a>, las sombras difusas y los bordes suavizados salen tal como entraron: ni fondo a cuadros ni recuadro blanco.',
         'Si el PNG va a parar a un sitio que ignora la transparencia, marca <strong>Rellenar las zonas transparentes</strong> y elige un color. ¿Necesitas un JPG? El <a href="/avif-to-jpg">convertidor AVIF a JPG</a> hace lo mismo con un color de fondo.',
       ],
     },
@@ -53,7 +53,7 @@ export const avifToPng: ToolCopy = {
       id: 'size',
       title: 'Por qué el PNG pesa más y cómo reducirlo',
       body: [
-        'El AVIF suele comprimir con pérdida; el PNG guarda cada píxel, así que una foto normalmente crece entre 5 y 20 veces. Es cosa del formato, no un fallo de la conversión. Lo controlan dos opciones:',
+        'El AVIF suele comprimir con pérdida; el PNG guarda cada píxel, así que <a href="/why-avif-to-png-is-larger">una foto normalmente crece entre 5 y 20 veces</a>. Es cosa del formato, no un fallo de la conversión. Lo controlan dos opciones:',
         '<ul><li><strong>Truecolor</strong>: una copia sin pérdida, guardada de la forma más compacta posible: con una paleta exacta si la imagen tiene 256 colores o menos, y sin canal alfa si nada es transparente.</li><li><strong>Optimizado</strong>: 256 colores como máximo, con tramado. Reduce una foto más o menos a la mitad; los gráficos planos suelen verse idénticos.</li></ul>',
         'Los tamaños que aparecen junto a cada archivo están medidos, no estimados.',
       ],
@@ -124,7 +124,7 @@ export const avifToPng: ToolCopy = {
     {
       question: '¿Me conviene convertir a JPG o a WebP en vez de a PNG?',
       answer:
-        'PNG para transparencias, capturas de pantalla, gráficos y todo lo que vayas a editar. Para fotos que solo vas a ver o compartir, <a href="/avif-to-jpg">JPG</a> ocupa mucho menos; WebP ocupa menos aún, pero se acepta en menos sitios. ¿Vas en sentido contrario para una web? <a href="/png-to-avif">PNG a AVIF</a> aligera tus PNG conservando la transparencia.',
+        'PNG para transparencias, capturas de pantalla, gráficos y todo lo que vayas a editar. Para fotos que solo vas a ver o compartir, <a href="/avif-to-jpg">JPG</a> ocupa mucho menos; <a href="/avif-to-webp">WebP</a> ocupa menos aún, pero se acepta en menos sitios. ¿Vas en sentido contrario para una web? <a href="/png-to-avif">PNG a AVIF</a> aligera tus PNG conservando la transparencia.',
     },
   ],
   input: 'AVIF de 8, 10 y 12 bits, HDR y animado',

@@ -17,9 +17,12 @@ import { jfifToJpg } from './tools/jfif-to-jpg';
 import { jfifToPng } from './tools/jfif-to-png';
 import { webpToPng } from './tools/webp-to-png';
 import { webpToJpg } from './tools/webp-to-jpg';
+import { webpToGif } from './tools/webp-to-gif';
 import { jpgToAvif } from './tools/jpg-to-avif';
 import { pngToAvif } from './tools/png-to-avif';
 import { webpToAvif } from './tools/webp-to-avif';
+import { jpgToWebp } from './tools/jpg-to-webp';
+import { pngToWebp } from './tools/png-to-webp';
 import { viewer } from './viewer';
 
 /** The site in Japanese: what the pages that have versions say. */
@@ -38,8 +41,11 @@ export const ja: PageCopy = {
     'jfif-to-png': jfifToPng,
     'webp-to-png': webpToPng,
     'webp-to-jpg': webpToJpg,
+    'webp-to-gif': webpToGif,
     'jpg-to-avif': jpgToAvif,
     'png-to-avif': pngToAvif,
     'webp-to-avif': webpToAvif,
+    'jpg-to-webp': jpgToWebp,
+    'png-to-webp': pngToWebp,
   },
 };

@@ -50,7 +50,7 @@ export const webpToJpg: ToolPage = {
       id: 'why',
       title: 'Why you have a WebP and need a JPG',
       body: [
-        `Websites serve ${cite('webp', 'WebP')} because it loads faster than JPG or PNG, so that is what “Save image as” hands you. Browsers have read WebP for years, but older editors, office suites, chat apps and upload forms still reject it. JPG is the format none of them refuses, and for photographs it is also a small one.`,
+        `Websites serve ${cite('webp', 'WebP')} because it loads faster than JPG or PNG, so that is what “Save image as” hands you. Browsers have read WebP for years, but older editors, office suites, chat apps and upload forms still reject it (see also <a href="/why-images-save-as-avif">why images save as AVIF</a>, or use our <a href="/extension">Chrome extension</a> to save web images directly as JPG or PNG). JPG is the format none of them refuses, and for photographs it is also a small one.`,
       ],
     },
     {
@@ -81,7 +81,7 @@ export const webpToJpg: ToolPage = {
       id: 'animated',
       title: 'Animated WebP becomes frames',
       body: [
-        `A JPG cannot move, so an animated WebP is exported as one JPG per frame, numbered in order, with thumbnails to pick from. To keep the motion in a single file, choose Animated PNG on the <a href="/webp-to-png">WebP to PNG converter</a>. ${cite('imageDecoder', 'Frame access')} works in Chrome, Edge and Firefox; Safari only exposes the first frame.`,
+        `A JPG cannot move, so an animated WebP is exported as one JPG per frame, numbered in order, with thumbnails to pick from. To keep the motion in a single file, use <a href="/webp-to-gif">WebP to GIF</a> or choose Animated PNG on the <a href="/webp-to-png">WebP to PNG converter</a>. ${cite('imageDecoder', 'Frame access')} works in Chrome, Edge and Firefox; Safari only exposes the first frame.`,
       ],
     },
     {
@@ -140,5 +140,12 @@ export const webpToJpg: ToolPage = {
   input: 'WebP — lossy, lossless, animated',
   output: 'JPG, quality 1–100',
   metadata: 'Not copied: the JPG holds pixels, plus a colour profile if you ask for one',
-  related: [RELATED.webpToPng, RELATED.webpToAvif, RELATED.avifToJpg, RELATED.jfifToJpg],
+  related: [
+    RELATED.webpToPng,
+    RELATED.webpToAvif,
+    RELATED.avifToJpg,
+    RELATED.jfifToJpg,
+    RELATED.webpToGif,
+    RELATED.jpgToWebp,
+  ],
 };

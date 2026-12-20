@@ -35,7 +35,10 @@ export const en = {
     guides: 'Guides',
     language: 'Language',
   },
-  groups: { AVIF: 'AVIF', JFIF: 'JFIF', WebP: 'WebP', 'To AVIF': 'To AVIF' } satisfies Record<Group, string>,
+  groups: { AVIF: 'AVIF', JFIF: 'JFIF', WebP: 'WebP', 'To AVIF': 'To AVIF', 'To WebP': 'To WebP' } satisfies Record<
+    Group,
+    string
+  >,
   /** The names of the pages that have versions, as menus and cards list them. */
   names: Object.fromEntries(
     [...NAV.converters, NAV.viewer, NAV.extension, ...NAV.guides].map((link) => [link.href, link.label]),

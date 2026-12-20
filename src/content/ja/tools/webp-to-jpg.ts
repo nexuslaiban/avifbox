@@ -43,7 +43,7 @@ export const webpToJpg: ToolCopy = {
       id: 'why',
       title: 'WebPなのにJPGが必要になる理由',
       body: [
-        `Webサイトは、JPGやPNGより速く読み込める${cite('webp', 'WebP')}で画像を配信しているため、「名前を付けて画像を保存」で手に入るのもWebPになります。ブラウザは何年も前からWebPを表示できますが、古い編集ソフトやオフィスソフト、チャットアプリ、アップロードフォームは今もWebPを受け付けません。JPGなら、そのどれにも断られることはありません。写真ならファイルも小さく済みます。`,
+        `Webサイトは、JPGやPNGより速く読み込める${cite('webp', 'WebP')}で画像を配信しているため、「名前を付けて画像を保存」で手に入るのもWebPになります。ブラウザは何年も前からWebPを表示できますが、古い編集ソフトやオフィスソフト、チャットアプリ、アップロードフォームは今もWebPを受け付けません（<a href="/why-images-save-as-avif">画像がAVIFで保存される理由</a>や、Web画像をそのままJPG・PNG保存できる<a href="/extension">Chrome拡張機能</a>もご覧ください）。JPGなら、そのどれにも断られることはありません。写真ならファイルも小さく済みます。`,
       ],
     },
     {
@@ -74,7 +74,7 @@ export const webpToJpg: ToolCopy = {
       id: 'animated',
       title: 'アニメーションWebPはフレームに分かれます',
       body: [
-        `JPGは動かないため、アニメーションWebPはフレームごとに1枚のJPGとして連番で書き出され、サムネイルから選べます。動きを1つのファイルに残したいなら、<a href="/webp-to-png">WebP→PNG変換</a>で「アニメーションPNG」を選んでください。${cite('imageDecoder', 'フレームの読み出し')}はChrome、Edge、Firefoxで動作します。Safariが渡すのは最初のフレームだけです。`,
+        `JPGは動かないため、アニメーションWebPはフレームごとに1枚のJPGとして連番で書き出され、サムネイルから選べます。動きを1つのファイルに残したいなら、<a href="/webp-to-gif">WebP→GIF変換</a>を使うか、<a href="/webp-to-png">WebP→PNG変換</a>で「アニメーションPNG」を選んでください。${cite('imageDecoder', 'フレームの読み出し')}はChrome、Edge、Firefoxで動作します。Safariが渡すのは最初のフレームだけです。`,
       ],
     },
     {

@@ -56,7 +56,7 @@ export const webpToAvif: ToolPage = {
       id: 'why',
       title: 'Why move from WebP to AVIF',
       body: [
-        `${cite('webp', 'WebP')} was the first widely supported step beyond JPG and PNG. ${cite('avifSpec', 'AVIF')} is the next one: built on the newer AV1 codec, it usually makes the same picture smaller again, and it handles HDR and wide colour, which WebP cannot. Every current browser reads both, so for a website the switch is mostly a matter of file size.`,
+        `${cite('webp', 'WebP')} was the first widely supported step beyond JPG and PNG. ${cite('avifSpec', 'AVIF')} is the next one: built on the newer AV1 codec, it usually makes the same picture smaller again, and it handles HDR and wide colour, which WebP cannot. Every current browser reads both, so for a website the switch is mostly a matter of file size — see <a href="/avif-vs-webp">AVIF vs WebP</a> for a full comparison, or <a href="/avif-to-webp">AVIF to WebP</a> to convert the other way.`,
       ],
     },
     {

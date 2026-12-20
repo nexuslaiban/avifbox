@@ -50,14 +50,14 @@ export const pngToAvif: ToolCopy = {
       id: 'why',
       title: 'Por qué convertir PNG a AVIF',
       body: [
-        `PNG conserva cada píxel, algo ideal para editar y poco acertado en una página web: una foto guardada como PNG suele pesar varias veces lo que un JPG. ${cite('avifSpec', 'AVIF')} comprime con el códec de video AV1 y mantiene el canal alfa, así que un recorte de producto, un logotipo sobre una foto o una ilustración pierde la mayor parte de su peso y nada de su transparencia.`,
+        `PNG conserva cada píxel, algo ideal para editar y poco acertado en una página web: una foto guardada como PNG suele pesar varias veces lo que un JPG. ${cite('avifSpec', 'AVIF')} comprime con el códec de video AV1 y mantiene el canal alfa, así que un recorte de producto, un logotipo sobre una foto o una ilustración pierde la mayor parte de su peso y nada de su transparencia. Compara formatos en <a href="/avif-vs-webp">AVIF frente a WebP</a> o usa <a href="/png-to-webp">PNG a WebP</a> cuando necesites codificación más rápida o mayor soporte en CMS.`,
       ],
     },
     {
       id: 'transparency',
       title: 'La transparencia se conserva',
       body: [
-        'Los bordes suaves, las sombras y los píxeles semitransparentes se codifican tal cual. Marca <strong>Rellenar las zonas transparentes</strong> solo si prefieres un fondo uniforme: en un sitio con un único color de fondo, eso puede hacer el archivo todavía un poco más pequeño.',
+        'Los bordes suaves, las sombras y los píxeles semitransparentes se codifican tal cual (consulta nuestra guía de <a href="/avif-transparency">transparencia en AVIF</a>). Marca <strong>Rellenar las zonas transparentes</strong> solo si prefieres un fondo uniforme: en un sitio con un único color de fondo, eso puede hacer el archivo todavía un poco más pequeño.',
       ],
     },
     AVIF_QUALITY,

@@ -56,14 +56,14 @@ export const pngToAvif: ToolPage = {
       id: 'why',
       title: 'Why convert PNG to AVIF',
       body: [
-        `PNG keeps every pixel, which is right for editing and wrong for a web page: a photo saved as PNG is often several times the size of a JPG. ${cite('avifSpec', 'AVIF')} compresses with the AV1 video codec and keeps an alpha channel, so a product cut-out, a logo on a photo or an illustration loses most of its weight and none of its transparency.`,
+        `PNG keeps every pixel, which is right for editing and wrong for a web page: a photo saved as PNG is often several times the size of a JPG. ${cite('avifSpec', 'AVIF')} compresses with the AV1 video codec and keeps an alpha channel, so a product cut-out, a logo on a photo or an illustration loses most of its weight and none of its transparency. Compare formats in <a href="/avif-vs-webp">AVIF vs WebP</a> or use <a href="/png-to-webp">PNG to WebP</a> when faster encoding or broader CMS support matters.`,
       ],
     },
     {
       id: 'transparency',
       title: 'Transparency is kept',
       body: [
-        'Soft edges, shadows and partly transparent pixels are encoded as they are. Tick <strong>Fill transparent areas</strong> only if you want a solid background instead — for a site with one background colour, that can make the file a little smaller still.',
+        'Soft edges, shadows and partly transparent pixels are encoded as they are (see our <a href="/avif-transparency">AVIF transparency guide</a>). Tick <strong>Fill transparent areas</strong> only if you want a solid background instead — for a site with one background colour, that can make the file a little smaller still.',
       ],
     },
     AVIF_QUALITY,

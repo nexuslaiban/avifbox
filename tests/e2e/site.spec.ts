@@ -38,9 +38,12 @@ const TOOLS = [
   '/jfif-to-png',
   '/webp-to-png',
   '/webp-to-jpg',
+  '/webp-to-gif',
   '/jpg-to-avif',
   '/png-to-avif',
   '/webp-to-avif',
+  '/jpg-to-webp',
+  '/png-to-webp',
 ];
 const VIEWER = '/avif-viewer';
 const EXTENSION = '/extension';
@@ -96,10 +99,10 @@ async function externalLinks(page: Page): Promise<string[]> {
 }
 
 test.describe('site structure', () => {
-  test('AC-21 AC-84 AC-123 AC-126 every route is built, listed in the sitemap, and robots.txt points at it', async ({
+  test('AC-21 AC-84 AC-123 AC-126 AC-128 every route is built, listed in the sitemap, and robots.txt points at it', async ({
     request,
   }) => {
-    expect(ALL).toHaveLength(68);
+    expect(ALL).toHaveLength(77);
     for (const path of ALL) expect((await request.get(path)).status(), path).toBe(200);
     expect(existsSync(join(ROOT, 'dist', '404.html'))).toBe(true);
     expect((await request.get('/no-such-page')).status()).toBe(404);
@@ -206,8 +209,8 @@ test.describe('site structure', () => {
 
     const words = await bodyWords(page);
     expect(words, 'home page body copy').toBeGreaterThanOrEqual(500);
-    // Twelve converters each have a card and a table row here.
-    expect(words, 'home page body copy').toBeLessThanOrEqual(1100);
+    // Fifteen converters each have a card and a table row here.
+    expect(words, 'home page body copy').toBeLessThanOrEqual(1250);
   });
 
   test('AC-38 the viewer page carries free-application and FAQ data, 500–900 words, and links onward', async ({
@@ -289,9 +292,12 @@ test.describe('site structure', () => {
       '/jfif-to-jpg': ['/jfif-to-png'],
       '/webp-to-png': ['/avif-to-png', '/webp-to-jpg'],
       '/webp-to-jpg': ['/webp-to-png'],
+      '/webp-to-gif': ['/webp-to-png', '/avif-to-gif', '/animated-avif'],
       '/jpg-to-avif': ['/png-to-avif', '/avif-to-jpg'],
       '/png-to-avif': ['/jpg-to-avif', '/avif-to-png'],
       '/webp-to-avif': ['/jpg-to-avif', '/png-to-avif'],
+      '/jpg-to-webp': ['/png-to-webp', '/webp-to-jpg', '/jpg-to-avif'],
+      '/png-to-webp': ['/jpg-to-webp', '/webp-to-png', '/png-to-avif'],
       '/avif-to-apng': ['/avif-to-png'],
       '/avif-viewer': ['/avif-to-png', '/avif-to-jpg', '/how-to-open-avif-file'],
       '/extension': ['/privacy', '/why-images-save-as-avif', '/avif-to-jpg'],
@@ -337,6 +343,82 @@ test.describe('site structure', () => {
       expect(inlinks.get(target)?.size ?? 0, `${target} body inlinks`).toBeGreaterThanOrEqual(7);
     for (const target of ['/jfif-to-png', '/avif-to-apng'])
       expect(inlinks.get(target)?.size ?? 0, `${target} body inlinks`).toBeGreaterThanOrEqual(5);
+  });
+
+  test('AC-129 Wave 1, Dec 12 and Wave 2 pages receive contextual <main> links from indexed hubs', async ({ page }) => {
+    const INDEXED_HUBS = new Set([
+      '/',
+      '/avif-to-png',
+      '/avif-to-jpg',
+      '/avif-to-apng',
+      '/jfif-to-jpg',
+      '/jfif-to-png',
+      '/webp-to-png',
+      '/webp-to-jpg',
+      '/jpg-to-avif',
+      '/png-to-avif',
+      '/webp-to-avif',
+      '/avif-viewer',
+      '/what-is-avif',
+      '/how-to-open-avif-file',
+      '/about',
+      '/privacy',
+    ]);
+    const inlinks = new Map<string, Set<string>>();
+    const indexedInlinks = new Map<string, Set<string>>();
+    for (const path of PAGES) {
+      await page.goto(path);
+      for (const target of new Set(await contentLinks(page))) {
+        if (target === path) continue;
+        if (!inlinks.has(target)) inlinks.set(target, new Set());
+        inlinks.get(target)!.add(path);
+        if (INDEXED_HUBS.has(path)) {
+          if (!indexedInlinks.has(target)) indexedInlinks.set(target, new Set());
+          indexedInlinks.get(target)!.add(path);
+        }
+      }
+    }
+    const targets = [
+      '/extension',
+      '/avif-to-webp',
+      '/avif-to-gif',
+      '/why-images-save-as-avif',
+      '/avif-vs-webp',
+      '/why-avif-to-png-is-larger',
+      '/avif-transparency',
+      '/animated-avif',
+      '/webp-to-gif',
+      '/png-to-webp',
+      '/jpg-to-webp',
+    ];
+    for (const target of targets) {
+      expect(inlinks.get(target)?.size ?? 0, `${target} total EN <main> inlinks`).toBeGreaterThanOrEqual(5);
+      expect(indexedInlinks.get(target)?.size ?? 0, `${target} indexed-hub <main> inlinks`).toBeGreaterThanOrEqual(4);
+    }
+  });
+
+  test('AC-130 GSC CTR and query-intent upgrades appear on key impression pages', async ({ page }) => {
+    await page.goto('/');
+    const homeTitle = await page.title();
+    expect(homeTitle).toMatch(/^AVIF Converter/);
+    expect(homeTitle).toContain('WebP');
+    expect(homeTitle).toContain('GIF');
+
+    await page.goto('/avif-viewer');
+    const viewerTitle = await page.title();
+    expect(viewerTitle).toMatch(/^AVIF Viewer/);
+    expect(viewerTitle).toContain('Free');
+    expect(viewerTitle).toContain('No Upload');
+    expect(await page.locator('meta[name=description]').getAttribute('content')).toContain(
+      'AVIF image viewer and converter',
+    );
+
+    await page.goto('/what-is-avif');
+    expect(await page.title()).toContain('AVIF File (.avif)');
+    expect(await page.locator('meta[name=description]').getAttribute('content')).toContain('.avif');
+
+    await page.goto('/jfif-to-png');
+    expect(await page.locator('main').textContent()).toContain('JIFF');
   });
 
   test('AC-115 the home converter offers PNG, JPG and AVIF and encodes AVIF at default quality 60', async ({
@@ -593,12 +675,13 @@ test.describe('header menu', () => {
     await converters.locator('summary').click();
     await expect(converters).toHaveJSProperty('open', true);
     let grouped = 0;
-    // Converters are grouped by source format, except those that make AVIF, which are grouped by target.
+    // Converters are grouped by source format, except those that make AVIF or WebP, which are grouped by target.
     const groups: [string, RegExp][] = [
       ['AVIF', /^AVIF /],
       ['JFIF', /^JFIF /],
       ['WebP', /^WebP /],
       ['To AVIF', / to AVIF$/],
+      ['To WebP', / to WebP$/],
     ];
     for (const [group, pattern] of groups) {
       const links = converters.getByRole('list', { name: group, exact: true }).getByRole('link');

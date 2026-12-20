@@ -2,9 +2,9 @@ import { cite } from '../../sources';
 import type { WhatIsAvifCopy } from '../../types';
 
 export const whatIsAvif: WhatIsAvifCopy = {
-  title: 'AVIFとは？次世代画像形式の特徴・メリット・変換方法を解説 | AVIFBox',
+  title: 'AVIFファイル（.avif）とは？特徴・WebP比較・開き方を解説 | AVIFBox',
   description:
-    'AVIFはAV1動画コーデックに基づく新しい画像形式です。仕組みや機能、JPG・PNG・WebPとの違い、開き方や変換方法までわかりやすく解説します。',
+    'AVIFファイル（.avif）とは？AV1動画コーデックに基づく仕組みやJPG・PNG・WebPとの違い、対応アプリ、開き方や変換方法まで詳しく解説します。',
   h1: '<em>AVIF</em>とは？',
   headline: 'AVIFとは？',
   lede: 'AVIFは、見た目の画質を保ったままJPGやPNGよりずっと小さくできる画像形式です。Webから保存した画像の拡張子が<code>.avif</code>になる理由であり、一部のソフトで開けない原因でもあります。',
@@ -55,8 +55,8 @@ export const whatIsAvif: WhatIsAvifCopy = {
   ],
   convertTitle: 'AVIFを開く・変換する',
   convert: [
-    'AVIFが開けないときや、Webサイトにアップロードできないときは変換するのが確実です。<a href="/avif-to-png">AVIF→PNG変換</a>は透過を保った可逆（劣化なし）のコピーを作り、アニメーションAVIFのフレーム分割やHDRのトーンマッピングにも対応します。<a href="/avif-to-jpg">AVIF→JPG変換</a>はどこでも開ける小さなファイルを作り、<a href="/avif-to-apng">AVIF→APNG変換</a>は動きを保ったまま1つのファイルにします。',
-    '画像サイズ、ビット深度、HDRの有無、アニメーションのフレーム数などの中身を確認したいときは、<a href="/avif-viewer">AVIFビューアー</a>で開いてみてください。',
+    'AVIFが開けないときや、Webサイトにアップロードできないときは変換するのが確実です。<a href="/avif-to-png">AVIF→PNG変換</a>は透過を保った可逆（劣化なし）のコピーを作り（<a href="/why-avif-to-png-is-larger">PNGが大きくなる理由</a>も参照）、<a href="/animated-avif">アニメーションAVIF</a>のフレーム分割やHDRのトーンマッピングにも対応します。<a href="/avif-to-jpg">AVIF→JPG変換</a>はどこでも開ける小さなファイルを作り、<a href="/avif-to-webp">AVIF→WebP変換</a>は軽さと互換性を両立、<a href="/avif-to-gif">AVIF→GIF変換</a>や<a href="/avif-to-apng">AVIF→APNG変換</a>は動きを保ったまま1つのファイルにします。',
+    '画像サイズ、ビット深度、HDRの有無、アニメーションのフレーム数などの中身を確認したいときは<a href="/avif-viewer">AVIFビューアー</a>で開き、形式の詳しい比較は<a href="/avif-vs-webp">AVIFとWebPの違い</a>をご覧ください。',
     '逆にWebサイト高速化のためにAVIFを作ることもできます。<a href="/jpg-to-avif">JPG→AVIF変換</a>、<a href="/png-to-avif">PNG→AVIF変換</a>、<a href="/webp-to-avif">WebP→AVIF変換</a>がブラウザ内で直接エンコードします。',
     'Webから保存される扱いにくい形式はAVIFだけではありません。.webpが開けないときは<a href="/webp-to-jpg">WebP→JPG変換</a>が役立ちます。.jfifは名前が違うだけのJPEGなので、<a href="/jfif-to-jpg">JFIF→JPG変換</a>で劣化なしに名前を変えられ、編集用なら<a href="/jfif-to-png">JFIF→PNG変換</a>も使えます。',
     'ビューアーも変換ツールもすべてブラウザで動きます。画像はお使いの端末で処理され、アップロードされることはありません。',

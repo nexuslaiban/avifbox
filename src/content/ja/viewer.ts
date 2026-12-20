@@ -7,9 +7,9 @@ const limit = `${MAX_FILE_BYTES / (1024 * 1024)} MB`;
 
 /** The words of the viewer page in Japanese. */
 export const viewer: ViewerCopy = {
-  title: 'AVIFビューアー — AVIFファイルをブラウザで開いて表示 | AVIFBox',
+  title: 'AVIFビューアー — ブラウザでAVIFを開く・確認（無料・登録不要） | AVIFBox',
   description:
-    'AVIFファイルをブラウザで表示。画像そのものに加え、画像サイズ、ビット深度、HDRや色の情報、アニメーションの全フレームを確認でき、PNGやJPGで保存もできます。',
+    '無料のオンラインAVIFビューアー兼変換ツール。AVIFファイルの画像サイズ・ビット深度・HDR・全フレームをブラウザで確認し、PNGやJPGで保存できます。',
   h1: 'AVIF<em>ビューアー</em>',
   lede: 'AVIFファイルをドロップすると、すぐに表示されます。サイズ、ビット深度、HDRや色の情報、アニメーションの全フレームもあわせて確認できます。ファイルはブラウザで開かれ、アップロードされることはありません。',
   label: { tool: 'ツール', viewer: 'ビューアー', subject: '対象' },
@@ -46,7 +46,7 @@ export const viewer: ViewerCopy = {
       id: 'frames',
       title: 'アニメーションAVIFをフレームごとに',
       body: [
-        'アニメーションAVIFは、Webページ上と同じように再生されます。その下には全フレームがサムネイルで並び、1つを選ぶとそのフレームで止まります。<strong>再生</strong>を押すと、アニメーションがまた動き出します。フレームを選んでいる間は、保存ボタンでそのフレームがダウンロードされ、サムネイルの並びと同じ番号が付きます。',
+        '<a href="/animated-avif">アニメーションAVIF</a>は、Webページ上と同じように再生されます。その下には全フレームがサムネイルで並び、1つを選ぶとそのフレームで止まります。<strong>再生</strong>を押すと、アニメーションがまた動き出します。フレームを選んでいる間は、保存ボタンでそのフレームがダウンロードされ、サムネイルの並びと同じ番号が付きます。',
         `フレームを1枚ずつ取り出すには、${cite('imageDecoder', 'ImageDecoderというブラウザの機能')}が必要です。Chrome、Edge、Firefoxにはこの機能がありますが、Safariにはありません。そのためSafariでもアニメーションは再生されますが、保存できるのは最初のフレームだけです。`,
       ],
     },
@@ -55,7 +55,7 @@ export const viewer: ViewerCopy = {
       title: 'PNGやJPGで保存する',
       body: [
         '<strong>PNGで保存</strong>では、透過を保った可逆（劣化なし）のコピーができます。<strong>JPGで保存</strong>では画質90の小さなファイルになり、JPGには透過がないため、透過部分は白で塗りつぶされます。どちらの場合もコピーはチャンネルあたり8ビット、標準ダイナミックレンジ（SDR）で、HDR画像は保存の過程でトーンマッピングされます。',
-        '複数ファイルの一括変換、全フレームのまとめての保存、アニメーションPNG、画質や背景色の変更が必要なら、<a href="/avif-to-png">AVIF→PNG変換</a>、<a href="/avif-to-jpg">AVIF→JPG変換</a>、<a href="/avif-to-apng">AVIF→APNG変換</a>の各変換ツールを使ってください。',
+        '複数ファイルの一括変換や画質・背景色の調整、動画像の書き出しには、<a href="/avif-to-png">AVIF→PNG変換</a>、<a href="/avif-to-jpg">AVIF→JPG変換</a>、<a href="/avif-to-apng">AVIF→APNG変換</a>、<a href="/avif-to-gif">AVIF→GIF変換</a>を使ってください。',
       ],
     },
     {

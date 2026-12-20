@@ -50,7 +50,7 @@ export const webpToAvif: ToolCopy = {
       id: 'why',
       title: 'WebPからAVIFに移行する理由',
       body: [
-        `${cite('webp', 'WebP')}は、JPGとPNGの先へ進んだ形式として、初めて広く対応されました。${cite('avifSpec', 'AVIF')}はその次の一歩です。より新しいAV1コーデックをベースにしており、同じ画像をたいていさらに小さくでき、WebPにはできないHDRや広色域も扱えます。現行のブラウザはどれも両方を表示できるので、Webサイトにとって切り替えは、ほぼファイルサイズの問題です。`,
+        `${cite('webp', 'WebP')}は、JPGとPNGの先へ進んだ形式として、初めて広く対応されました。${cite('avifSpec', 'AVIF')}はその次の一歩です。より新しいAV1コーデックをベースにしており、同じ画像をたいていさらに小さくでき、WebPにはできないHDRや広色域も扱えます。現行のブラウザはどれも両方を表示できるので、Webサイトにとって切り替えはほぼファイルサイズの問題です。詳しい比較は<a href="/avif-vs-webp">AVIFとWebPの違い</a>を、逆方向の変換は<a href="/avif-to-webp">AVIF→WebP変換</a>をご覧ください。`,
       ],
     },
     {

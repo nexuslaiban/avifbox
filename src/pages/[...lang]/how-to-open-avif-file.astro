@@ -137,9 +137,14 @@ const jsonLd = [
       id="related"
       number={`№ ${String(copy.systems.length + 4).padStart(2, '0')}`}
       title={t.more}
-      links={[RELATED.avifToJpg, RELATED.avifToPng, RELATED.viewer, RELATED.whatIsAvif].map((related) =>
-        card(lang, related, t),
-      )}
+      links={[
+        RELATED.avifToJpg,
+        RELATED.avifToPng,
+        RELATED.viewer,
+        RELATED.whatIsAvif,
+        RELATED.whySaveAsAvif,
+        RELATED.extension,
+      ].map((related) => card(lang, related, t))}
     />
   </article>
 </Base>

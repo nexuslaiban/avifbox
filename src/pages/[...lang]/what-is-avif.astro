@@ -178,9 +178,14 @@ const jsonLd = [
       id="related"
       number="№ 08"
       title={t.more}
-      links={[RELATED.avifToPng, RELATED.avifToJpg, RELATED.jpgToAvif, RELATED.viewer].map((related) =>
-        card(lang, related, t),
-      )}
+      links={[
+        RELATED.avifToPng,
+        RELATED.avifToJpg,
+        RELATED.jpgToAvif,
+        RELATED.viewer,
+        RELATED.avifVsWebp,
+        RELATED.avifToWebp,
+      ].map((related) => card(lang, related, t))}
     />
   </article>
 </Base>

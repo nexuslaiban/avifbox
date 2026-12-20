@@ -717,6 +717,40 @@ test.describe('AVIF to WebP and AVIF to GIF', () => {
         times,
       );
   });
+
+  test('AC-128 /webp-to-gif, /png-to-webp and /jpg-to-webp convert in the browser', async ({ page }) => {
+    await page.goto('/webp-to-gif');
+    await addFiles(page, 'anim.webp');
+    await settled(page, 1);
+    const webpGif = await downloadNamed(page, 'anim.gif');
+    expect(webpGif.subarray(0, 6).toString('ascii')).toBe('GIF89a');
+    expect(webpGif[webpGif.length - 1]).toBe(0x3b);
+    const gifPlayed = await played(page, webpGif, 'image/gif', [[32, 24]]);
+    expect(gifPlayed.frames.length).toBeGreaterThan(1);
+    expect(gifPlayed.frames[0].size).toEqual([64, 48]);
+
+    await page.goto('/png-to-webp');
+    await expect(page.getByRole('slider', { name: 'Quality' })).toHaveValue('85');
+    await addFiles(page, 'still.png');
+    await settled(page, 1);
+    const pngWebp = await downloadNamed(page, 'still.webp');
+    expect(pngWebp.subarray(0, 4).toString('ascii')).toBe('RIFF');
+    expect(pngWebp.subarray(8, 12).toString('ascii')).toBe('WEBP');
+    expect((await decoded(page, pngWebp, 'image/webp', [])).size).toEqual([64, 48]);
+
+    await page.goto('/jpg-to-webp');
+    await expect(page.getByRole('slider', { name: 'Quality' })).toHaveValue('85');
+    await addFiles(page, 'photo.jfif');
+    await settled(page, 1);
+    const presetWebp = await downloadNamed(page, 'photo.webp');
+    expect(presetWebp.subarray(0, 4).toString('ascii')).toBe('RIFF');
+    expect(presetWebp.subarray(8, 12).toString('ascii')).toBe('WEBP');
+    await setRange(page.getByRole('slider', { name: 'Quality' }), 40);
+    await settled(page, 1);
+    const lowWebp = await downloadNamed(page, 'photo.webp');
+    expect(lowWebp.subarray(8, 12).toString('ascii')).toBe('WEBP');
+    expect(lowWebp.length).toBeLessThan(presetWebp.length);
+  });
 });
 
 test.describe('a converted file on a phone', () => {

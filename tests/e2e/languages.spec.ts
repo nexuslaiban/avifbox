@@ -131,6 +131,7 @@ const NAMES = [
   'AV1 Image File Format',
   'Alliance for Open Media',
   'AV1 Video Extension',
+  'ITU-T T.871',
   'ImageDecoder',
   'Content-Security-Policy',
   'Core Web Vitals',

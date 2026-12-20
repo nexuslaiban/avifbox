@@ -56,7 +56,7 @@ export const jfifToJpg: ToolCopy = {
       id: 'why',
       title: 'Por qué Windows guarda archivos .jfif',
       body: [
-        'En algunos equipos con Windows 10 y 11, el ajuste del sistema que asocia el tipo <code>image/jpeg</code> a una extensión de archivo apunta a .jfif. Chrome, Edge y otros navegadores preguntan a Windows qué extensión usar, así que «Guardar imagen como» produce archivos .jfif aunque el sitio web haya servido un JPEG normal. Los programas y formularios de subida que comprueban la extensión rechazan entonces el archivo.',
+        'En algunos equipos con Windows 10 y 11, el ajuste del sistema que asocia el tipo <code>image/jpeg</code> a una extensión de archivo apunta a .jfif. Chrome, Edge y otros navegadores preguntan a Windows qué extensión usar, así que «Guardar imagen como» produce archivos .jfif aunque el sitio web haya servido un JPEG normal. Los programas y formularios de subida que comprueban la extensión rechazan entonces el archivo (consulta también <a href="/why-images-save-as-avif">por qué las imágenes se guardan como AVIF</a> o guarda imágenes web directamente como JPG o PNG con nuestra <a href="/extension">extensión para Chrome</a>).',
       ],
     },
     {
@@ -64,7 +64,7 @@ export const jfifToJpg: ToolCopy = {
       title: 'Sin pérdida por defecto',
       body: [
         'Como los datos ya son JPEG, la conversión correcta es no convertir nada. Con <strong>Conservar el original</strong> seleccionado, el convertidor comprueba que el archivo se decodifica de verdad como JPEG y lo devuelve sin cambios con un nombre .jpg: mismos píxeles, mismos metadatos, mismo tamaño, idéntico byte a byte.',
-        '<strong>Volver a codificar</strong> es para cuando quieres un archivo más pequeño y aceptas otra ronda de compresión JPEG. El control deslizante de calidad decide cuánta, y el nuevo tamaño aparece al instante. Para imágenes aún más ligeras en la web, <a href="/jpg-to-avif">JPG a AVIF</a> también acepta archivos .jfif.',
+        '<strong>Volver a codificar</strong> es para cuando quieres un archivo más pequeño y aceptas otra ronda de compresión JPEG. El control deslizante de calidad decide cuánta, y el nuevo tamaño aparece al instante. Para imágenes aún más ligeras en la web, <a href="/jpg-to-avif">JPG a AVIF</a> y <a href="/jpg-to-webp">JPG a WebP</a> también aceptan archivos .jfif.',
       ],
     },
     {

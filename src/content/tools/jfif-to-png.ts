@@ -49,7 +49,7 @@ export const jfifToPng: ToolPage = {
       id: 'what',
       title: 'JFIF is JPEG',
       body: [
-        `A .jfif file is a JPEG image under a less common extension; ${cite('jfif', 'JFIF')} is simply the name of the JPEG file layout. Windows sometimes uses it when you save a picture from a web page.`,
+        `A .jfif file (sometimes misspelled <code>JIFF</code>) is a JPEG image under a less common extension; ${cite('jfif', 'JFIF')} is simply the name of the JPEG file layout. Windows sometimes uses it when you save a picture from a web page (much like <a href="/why-images-save-as-avif">why images save as AVIF</a>).`,
         'If all you need is a file ending in .jpg, do not convert to PNG at all: <a href="/jfif-to-jpg">JFIF to JPG</a> changes the name without touching the picture, so nothing is lost and the file stays small.',
       ],
     },
@@ -64,7 +64,7 @@ export const jfifToPng: ToolPage = {
       id: 'size',
       title: 'Expect a bigger file',
       body: [
-        'Converting cannot add detail: the PNG is a lossless copy of what the JPEG decodes to, compression artefacts included. And because PNG stores every pixel, a photo comes out several times larger than the JFIF it came from.',
+        'Converting cannot add detail: the PNG is a lossless copy of what the JPEG decodes to, compression artefacts included. And because PNG stores every pixel, a photo comes out several times larger than the JFIF it came from (the same reason explained in <a href="/why-avif-to-png-is-larger">why PNG gets bigger</a>). For lightweight web delivery instead, try <a href="/png-to-webp">PNG to WebP</a>.',
         'If that matters, switch to <strong>Optimized</strong>. The image is reduced to at most 256 colours with dithering, which shrinks photos substantially; pictures that already use few colours are stored as an exact palette either way. The sizes on screen are measured, so you can compare before you download.',
       ],
     },

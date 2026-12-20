@@ -52,7 +52,7 @@ export const avifToPng: ToolPage = {
       id: 'transparency',
       title: 'Transparency survives the trip',
       body: [
-        'AVIF and PNG both carry a full alpha channel, so transparent areas, soft shadows and smooth edges come out intact — no checkerboard, no white box.',
+        'AVIF and PNG both carry a full alpha channel, so <a href="/avif-transparency">transparent areas</a>, soft shadows and smooth edges come out intact — no checkerboard, no white box.',
         'Need a solid background instead? Tick <strong>Fill transparent areas</strong> and pick a colour, or use <a href="/avif-to-jpg">AVIF to JPG</a>.',
       ],
     },
@@ -60,7 +60,7 @@ export const avifToPng: ToolPage = {
       id: 'size',
       title: 'Why the PNG is bigger, and how to shrink it',
       body: [
-        'AVIF is usually lossy; PNG stores every pixel, so a photo typically grows 5 to 20 times. That is the format, not a fault in the conversion. Two presets control it:',
+        'AVIF is usually lossy; PNG stores every pixel, so a <a href="/why-avif-to-png-is-larger">photo typically grows 5 to 20 times</a>. That is the format, not a fault in the conversion. Two presets control it:',
         '<ul><li><strong>Truecolor</strong> — a lossless copy in the leanest lossless layout: an exact palette for images with 256 colours or fewer, no alpha channel when nothing is transparent.</li><li><strong>Optimized</strong> — at most 256 colours, with dithering. Roughly halves a photo; flat graphics usually look identical.</li></ul>',
         'The sizes beside each file are measured, not estimated.',
       ],
@@ -132,7 +132,7 @@ export const avifToPng: ToolPage = {
     {
       question: 'Should I convert to JPG or WebP rather than PNG?',
       answer:
-        'PNG for transparency, screenshots, graphics and editing. For photos you only view or share, <a href="/avif-to-jpg">JPG</a> is far smaller. Need AVIF for a website? Use <a href="/png-to-avif">PNG to AVIF</a>.',
+        'PNG for transparency, screenshots, graphics and editing. For photos you only view or share, <a href="/avif-to-jpg">JPG</a> or <a href="/avif-to-webp">WebP</a> is far smaller. Need AVIF for a website? Use <a href="/png-to-avif">PNG to AVIF</a>.',
     },
   ],
   input: 'AVIF — 8, 10 and 12-bit, HDR, animated',

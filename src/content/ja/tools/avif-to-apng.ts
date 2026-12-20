@@ -68,7 +68,7 @@ export const avifToApng: ToolCopy = {
       title: 'タイミング、繰り返し、透過',
       body: [
         '各フレームはAVIFでの表示時間をそのまま保ち、アニメーションはAVIFの指定どおりの回数だけ繰り返されます（ほとんどのファイルでは無限）。<strong>透過部分を塗りつぶす</strong>にチェックを入れない限り、透過は柔らかな輪郭も含めてそのままコピーされます。',
-        'フレームを個別の画像にしたい場合は、「アニメーション・HDR・カラープロファイル」で<strong>全フレーム</strong>を選ぶか、最初からその設定になっている<a href="/avif-to-png">AVIF→PNG変換</a>を使ってください。JPGのフレームが欲しいなら<a href="/avif-to-jpg">AVIF→JPG変換</a>があります。',
+        'フレームを個別の画像にしたい場合は<strong>全フレーム</strong>か<a href="/avif-to-png">AVIF→PNG変換</a>、または<a href="/animated-avif">アニメーションAVIFガイド</a>をご覧ください。チャットなどで広く再生したい場合は<a href="/avif-to-gif">AVIF→GIF変換</a>や<a href="/webp-to-gif">WebP→GIF変換</a>、JPGフレームなら<a href="/avif-to-jpg">AVIF→JPG変換</a>があります。',
       ],
     },
     {

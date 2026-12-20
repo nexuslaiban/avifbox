@@ -2,9 +2,9 @@ import { cite } from '../sources';
 import type { WhatIsAvifCopy } from '../types';
 
 export const whatIsAvif: WhatIsAvifCopy = {
-  title: 'What Is AVIF? The Image Format Explained | AVIFBox',
+  title: 'What Is an AVIF File (.avif)? Format & How to Open | AVIFBox',
   description:
-    'AVIF is a modern image format built on the AV1 video codec. What it is, what it can do, how it compares with JPG, PNG and WebP, and how to open or convert it.',
+    'What is an AVIF file (.avif)? How the AV1 image format compares with JPG, PNG and WebP, which apps support the .avif extension, and how to open or convert it.',
   h1: 'What is <em>AVIF</em>?',
   headline: 'What is AVIF?',
   lede: 'AVIF is an image format that makes pictures much smaller than JPG or PNG without making them look worse. It is why some images you save from the web end in <code>.avif</code> — and why some programs refuse to open them.',
@@ -55,8 +55,8 @@ export const whatIsAvif: WhatIsAvifCopy = {
   ],
   convertTitle: 'Opening and converting AVIF',
   convert: [
-    'If an AVIF will not open, or a website will not accept it, convert it. <a href="/avif-to-png">AVIF to PNG</a> gives a lossless copy and keeps transparency; it also splits animated AVIF into frames and tone-maps HDR. <a href="/avif-to-jpg">AVIF to JPG</a> gives the smallest file that opens everywhere, and <a href="/avif-to-apng">AVIF to APNG</a> keeps an animation moving in one file.',
-    'To see what one file holds — its dimensions, bit depth, HDR and frames — open it in the <a href="/avif-viewer">AVIF viewer</a>.',
+    'If an AVIF will not open, or a website will not accept it, convert it. <a href="/avif-to-png">AVIF to PNG</a> gives a lossless copy and keeps transparency (see <a href="/why-avif-to-png-is-larger">why PNG gets bigger</a>); it also splits <a href="/animated-avif">animated AVIF</a> into frames and tone-maps HDR. <a href="/avif-to-jpg">AVIF to JPG</a> gives the smallest file that opens everywhere, <a href="/avif-to-webp">AVIF to WebP</a> balances light size and compatibility, and <a href="/avif-to-gif">AVIF to GIF</a> or <a href="/avif-to-apng">AVIF to APNG</a> keeps an animation moving in one file.',
+    'To see what one file holds — its dimensions, bit depth, HDR and frames — open it in the <a href="/avif-viewer">AVIF viewer</a>, or compare formats in <a href="/avif-vs-webp">AVIF vs WebP</a>.',
     'Making AVIF files for a faster website goes the other way: <a href="/jpg-to-avif">JPG to AVIF</a>, <a href="/png-to-avif">PNG to AVIF</a> and <a href="/webp-to-avif">WebP to AVIF</a> encode them directly in your browser.',
     'AVIF is not the only format a website hands you. A picture saved as .webp opens in fewer programs than a JPG, and <a href="/webp-to-jpg">WebP to JPG</a> fixes that. A .jfif is already a JPEG under another name, so <a href="/jfif-to-jpg">JFIF to JPG</a> only has to rename it, or use <a href="/jfif-to-png">JFIF to PNG</a> for editing.',
     'The viewer and all the converters run in your browser. The image is decoded on your own device and never uploaded.',

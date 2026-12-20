@@ -60,7 +60,7 @@ export const avifToJpg: ToolPage = {
       title: 'Transparent areas get a background',
       body: [
         'JPG has no alpha channel. Any transparent part of the AVIF is flattened onto a background colour — white unless you choose another. Pick the colour of the page the image will sit on and soft edges blend in cleanly.',
-        'If you need the transparency itself, convert <a href="/avif-to-png">AVIF to PNG</a> instead.',
+        'If you need the transparency itself, convert <a href="/avif-to-png">AVIF to PNG</a> or <a href="/avif-to-webp">AVIF to WebP</a> instead, or see <a href="/avif-transparency">AVIF transparency</a>.',
       ],
     },
     {
@@ -129,5 +129,12 @@ export const avifToJpg: ToolPage = {
   input: 'AVIF — 8, 10 and 12-bit, HDR, animated',
   output: 'JPG, quality 1–100',
   metadata: 'Not copied: the JPG holds pixels, plus a colour profile if you ask for one',
-  related: [RELATED.avifToPng, RELATED.jpgToAvif, RELATED.openAvif, RELATED.whatIsAvif],
+  related: [
+    RELATED.avifToPng,
+    RELATED.jpgToAvif,
+    RELATED.openAvif,
+    RELATED.whatIsAvif,
+    RELATED.whySaveAsAvif,
+    RELATED.extension,
+  ],
 };

@@ -43,7 +43,7 @@ export const webpToJpg: ToolCopy = {
       id: 'why',
       title: 'Por qué tienes un WebP y necesitas un JPG',
       body: [
-        `Las webs sirven ${cite('webp', 'WebP')} porque carga más rápido que JPG o PNG, así que eso es lo que te da «Guardar imagen como». Los navegadores leen WebP desde hace años, pero los editores antiguos, las suites ofimáticas, las apps de chat y los formularios de subida todavía lo rechazan. JPG es el formato que ninguno de ellos rechaza y, para fotografías, también es un formato ligero.`,
+        `Las webs sirven ${cite('webp', 'WebP')} porque carga más rápido que JPG o PNG, así que eso es lo que te da «Guardar imagen como». Los navegadores leen WebP desde hace años, pero los editores antiguos, las suites ofimáticas, las apps de chat y los formularios de subida todavía lo rechazan (consulta también <a href="/why-images-save-as-avif">por qué las imágenes se guardan como AVIF</a> o usa nuestra <a href="/extension">extensión para Chrome</a> para guardar imágenes web directamente como JPG o PNG). JPG es el formato que ninguno de ellos rechaza y, para fotografías, también es un formato ligero.`,
       ],
     },
     {
@@ -74,7 +74,7 @@ export const webpToJpg: ToolCopy = {
       id: 'animated',
       title: 'El WebP animado se convierte en fotogramas',
       body: [
-        `Un JPG no puede moverse, así que un WebP animado se exporta como un JPG por fotograma, numerados en orden, con miniaturas para elegir. Para conservar el movimiento en un solo archivo, elige PNG animado en el <a href="/webp-to-png">convertidor WebP a PNG</a>. El ${cite('imageDecoder', 'acceso a los fotogramas')} funciona en Chrome, Edge y Firefox; Safari solo da acceso al primer fotograma.`,
+        `Un JPG no puede moverse, así que un WebP animado se exporta como un JPG por fotograma, numerados en orden, con miniaturas para elegir. Para conservar el movimiento en un solo archivo, usa <a href="/webp-to-gif">WebP a GIF</a> o elige PNG animado en el <a href="/webp-to-png">convertidor WebP a PNG</a>. El ${cite('imageDecoder', 'acceso a los fotogramas')} funciona en Chrome, Edge y Firefox; Safari solo da acceso al primer fotograma.`,
       ],
     },
     {

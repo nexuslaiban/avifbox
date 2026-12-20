@@ -61,21 +61,21 @@ export const webpToPng: ToolCopy = {
       id: 'transparency',
       title: 'La transparencia se conserva',
       body: [
-        'Los logotipos, los adhesivos y los recortes de producto conservan su canal alfa, bordes suaves incluidos. Marca <strong>Rellenar las zonas transparentes</strong> solo si prefieres un color de fondo uniforme.',
+        'Los logotipos, los adhesivos y los recortes de producto conservan su canal alfa, bordes suaves incluidos. Marca <strong>Rellenar las zonas transparentes</strong> solo si prefieres un color de fondo uniforme (consulta nuestra guía de <a href="/avif-transparency">transparencia en AVIF</a> para ver cómo funcionan las sombras suaves en cada formato).',
       ],
     },
     {
       id: 'size',
       title: 'Cómo mantener ligero el PNG',
       body: [
-        'Un PNG hecho a partir de un WebP con pérdida suele pesar varias veces más, porque PNG guarda cada píxel. La opción <strong>Optimizado</strong> reduce la imagen a 256 colores como máximo, con tramado, y aligera mucho las fotos. Las imágenes que ya usan pocos colores, como iconos y capturas de pantalla, se guardan automáticamente con una paleta exacta, sin pérdida. Los tamaños que se muestran están medidos, así que compara las opciones antes de descargar.',
+        'Un PNG hecho a partir de un WebP con pérdida suele pesar varias veces más, porque PNG guarda cada píxel (consulta <a href="/why-avif-to-png-is-larger">por qué el PNG pesa más</a>). La opción <strong>Optimizado</strong> reduce la imagen a 256 colores como máximo, con tramado, y aligera mucho las fotos. Las imágenes que ya usan pocos colores, como iconos y capturas de pantalla, se guardan automáticamente con una paleta exacta, sin pérdida. Los tamaños que se muestran están medidos, así que compara las opciones antes de descargar.',
       ],
     },
     {
       id: 'animated',
       title: 'WebP animado',
       body: [
-        `Los WebP animados se decodifican fotograma a fotograma. Guarda cada fotograma como un PNG numerado y desmarca los que no necesites, o elige <strong>PNG animado</strong> para tener un único archivo que se siga reproduciendo. Para archivos AVIF animados, <a href="/avif-to-apng">AVIF a APNG</a> hace lo mismo. El ${cite('imageDecoder', 'acceso a los fotogramas')} funciona en Chrome, Edge y Firefox; en Safari, que no da acceso a los fotogramas a las páginas web, se convierte el primero.`,
+        `Los WebP animados se decodifican fotograma a fotograma. Guarda cada fotograma como un PNG numerado y desmarca los que no necesites, o elige <strong>PNG animado</strong> para tener un único archivo que se siga reproduciendo. Para un GIF animado compatible en todas partes, usa <a href="/webp-to-gif">WebP a GIF</a>; para archivos AVIF animados, <a href="/avif-to-apng">AVIF a APNG</a> hace lo mismo. El ${cite('imageDecoder', 'acceso a los fotogramas')} funciona en Chrome, Edge y Firefox; en Safari, que no da acceso a los fotogramas a las páginas web, se convierte el primero.`,
       ],
     },
     {

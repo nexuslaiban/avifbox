@@ -42,7 +42,7 @@ export const jfifToPng: ToolCopy = {
       id: 'what',
       title: 'JFIF es JPEG',
       body: [
-        `Un archivo .jfif es una imagen JPEG con una extensión menos común; ${cite('jfif', 'JFIF')} es simplemente el nombre de la estructura de archivo de JPEG. Windows la usa a veces cuando guardas una imagen de una página web.`,
+        `Un archivo .jfif (a veces escrito por error <code>JIFF</code>) es una imagen JPEG con una extensión menos común; ${cite('jfif', 'JFIF')} es simplemente el nombre de la estructura de archivo de JPEG. Windows la usa a veces cuando guardas una imagen de una página web (algo parecido a <a href="/why-images-save-as-avif">por qué las imágenes se guardan como AVIF</a>).`,
         'Si solo necesitas un archivo que termine en .jpg, no conviertas a PNG: <a href="/jfif-to-jpg">JFIF a JPG</a> cambia el nombre sin tocar la imagen, así que no se pierde nada y el archivo sigue siendo pequeño.',
       ],
     },
@@ -57,7 +57,7 @@ export const jfifToPng: ToolCopy = {
       id: 'size',
       title: 'Cuenta con un archivo más grande',
       body: [
-        'Convertir no puede añadir detalle: el PNG es una copia sin pérdida de lo que decodifica el JPEG, artefactos de compresión incluidos. Y como PNG guarda cada píxel, una foto sale varias veces más grande que el JFIF del que procede.',
+        'Convertir no puede añadir detalle: el PNG es una copia sin pérdida de lo que decodifica el JPEG, artefactos de compresión incluidos. Y como PNG guarda cada píxel, una foto sale varias veces más grande que el JFIF del que procede (el mismo motivo explicado en <a href="/why-avif-to-png-is-larger">por qué el PNG pesa más</a>). Para publicar imágenes ligeras en la web, prueba <a href="/png-to-webp">PNG a WebP</a>.',
         'Si eso te importa, cambia a <strong>Optimizado</strong>. La imagen se reduce a 256 colores como máximo, con tramado, lo que aligera mucho las fotos; las imágenes que ya usan pocos colores se guardan con una paleta exacta en cualquier caso. Los tamaños en pantalla están medidos, así que puedes comparar antes de descargar.',
       ],
     },

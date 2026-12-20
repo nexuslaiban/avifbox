@@ -52,7 +52,7 @@ export const jfifToJpg: ToolCopy = {
       id: 'why',
       title: 'Windowsが.jfifで保存する理由',
       body: [
-        'Windows 10や11の一部のPCでは、<code>image/jpeg</code>という種類をファイル拡張子に対応付けるシステム設定が、.jfifを指しています。ChromeやEdgeなどのブラウザは使う拡張子をWindowsに問い合わせるため、Webサイトが普通のJPEGを配信していても、「名前を付けて画像を保存」で.jfifファイルができてしまいます。すると、拡張子をチェックするプログラムやアップロードフォームにファイルを受け付けてもらえません。',
+        'Windows 10や11の一部のPCでは、<code>image/jpeg</code>という種類をファイル拡張子に対応付けるシステム設定が、.jfifを指しています。ChromeやEdgeなどのブラウザは使う拡張子をWindowsに問い合わせるため、Webサイトが普通のJPEGを配信していても、「名前を付けて画像を保存」で.jfifファイルができてしまいます。すると、拡張子をチェックするプログラムやアップロードフォームにファイルを受け付けてもらえません（<a href="/why-images-save-as-avif">画像がAVIFで保存される理由</a>や、Web画像をそのままJPGやPNGで保存できる<a href="/extension">Chrome拡張機能</a>も参照してください）。',
       ],
     },
     {
@@ -60,7 +60,7 @@ export const jfifToJpg: ToolCopy = {
       title: '初期設定で劣化なし',
       body: [
         'データはもともとJPEGなので、正しい変換とは「変換しないこと」です。<strong>元のデータのまま</strong>を選んでいれば、変換ツールはファイルが本当にJPEGとしてデコードできることを確かめたうえで、中身を変えずに.jpgという名前で返します。ピクセルもメタデータもサイズも同じで、1バイト単位で同一です。',
-        '<strong>再エンコード</strong>は、もう一度JPEG圧縮をかけてでもファイルを小さくしたいときのための設定です。どれだけ圧縮するかは画質のスライダーで決まり、新しいサイズはすぐに表示されます。Web向けにもっと小さくしたいときは、<a href="/jpg-to-avif">JPG→AVIF変換</a>でも.jfifファイルを扱えます。',
+        '<strong>再エンコード</strong>は、もう一度JPEG圧縮をかけてでもファイルを小さくしたいときのための設定です。どれだけ圧縮するかは画質のスライダーで決まり、新しいサイズはすぐに表示されます。Web向けにもっと小さくしたいときは、<a href="/jpg-to-avif">JPG→AVIF変換</a>や<a href="/jpg-to-webp">JPG→WebP変換</a>でも.jfifファイルを扱えます。',
       ],
     },
     {

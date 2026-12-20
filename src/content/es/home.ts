@@ -3,11 +3,11 @@ import type { HomeCopy } from '../types';
 
 /** The words of the home page in Spanish. */
 export const home: HomeCopy = {
-  title: 'Convertidor AVIF — AVIF a PNG o JPG, gratis, sin subir | AVIFBox',
+  title: 'Convertidor AVIF — AVIF a PNG, JPG, WebP y GIF Gratis | AVIFBox',
   description:
-    'Convertidor AVIF gratis: pasa AVIF, JFIF y WebP a PNG o JPG, o crea AVIF desde JPG, PNG y WebP en tu navegador. Lotes de 50 archivos, sin subir nada.',
+    'Convertidor AVIF gratis en tu navegador: pasa AVIF, WebP y JFIF a PNG, JPG, WebP o GIF, o crea AVIF desde JPG y PNG. Lotes de 50 archivos, sin subir nada.',
   h1: '<em>Convertidor</em> AVIF',
-  lede: 'Convierte AVIF, JFIF y WebP a PNG o JPG, o codifica JPG, PNG y WebP a AVIF. El trabajo lo hace tu propio navegador, así que tus imágenes nunca se suben.',
+  lede: 'Convierte AVIF, WebP y JFIF a PNG, JPG, WebP o GIF, o codifica JPG, PNG y WebP a AVIF. El trabajo lo hace tu propio navegador, así que tus imágenes nunca se suben.',
   sourceLabel: 'AVIF, JPG, PNG, WebP o JFIF',
   convertersTitle: 'Elige un convertidor',
   blurbs: {
@@ -22,9 +22,12 @@ export const home: HomeCopy = {
     'jfif-to-png': 'JFIF a PNG para editar y para las herramientas que solo aceptan PNG.',
     'webp-to-png': 'WebP a PNG conservando la transparencia; el WebP animado, separado en fotogramas.',
     'webp-to-jpg': 'WebP a JPG para las apps y los formularios de subida que todavía rechazan WebP.',
+    'webp-to-gif': 'Convierte WebP animados o fijos en un GIF que se reproduce en todas partes.',
     'jpg-to-avif': 'Crea AVIF: fotos que pesan más o menos la mitad, para una web más rápida.',
     'png-to-avif': 'Crea AVIF a partir de PNG: archivos mucho más pequeños, con la transparencia intacta.',
     'webp-to-avif': 'Crea AVIF a partir de WebP: el formato más reciente, normalmente aún más pequeño.',
+    'jpg-to-webp': 'Reduce fotos JPG a WebP para acelerar tus páginas web.',
+    'png-to-webp': 'Reduce gráficos PNG a WebP conservando todo el canal alfa.',
   },
   howToTitle: 'Cómo convertir un archivo AVIF',
   steps: [
@@ -73,9 +76,12 @@ export const home: HomeCopy = {
     'jfif-to-png': ['Sin pérdida', 'JPEG no la tiene', 'JPEG no la tiene'],
     'webp-to-png': ['Sin pérdida', 'Se conserva', 'Cada fotograma, o un PNG animado'],
     'webp-to-jpg': ['Con pérdida, calidad 1–100', 'Se rellena con el color que elijas', 'Un JPG por fotograma'],
+    'webp-to-gif': ['Paleta de 256 colores', '1 bit o rellena', 'Un GIF animado'],
     'jpg-to-avif': ['Con pérdida, calidad 1–100', 'JPEG no la tiene', 'JPEG no la tiene'],
     'png-to-avif': ['Con pérdida, calidad 1–100', 'Se conserva', 'Un AVIF por fotograma'],
     'webp-to-avif': ['Con pérdida, calidad 1–100', 'Se conserva', 'Un AVIF por fotograma'],
+    'jpg-to-webp': ['Con pérdida, calidad 1–100', 'JPEG no la tiene', 'JPEG no la tiene'],
+    'png-to-webp': ['Con pérdida, calidad 1–100', 'Se conserva', 'Un WebP por fotograma'],
   },
   faq: [
     {

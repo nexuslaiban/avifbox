@@ -3,11 +3,11 @@ import type { HomeCopy } from './types';
 
 /** The words of the home page in English. */
 export const home: HomeCopy = {
-  title: 'AVIF Converter — AVIF to PNG or JPG, Free, No Upload | AVIFBox',
+  title: 'AVIF Converter — Free AVIF to PNG, JPG, WebP & GIF | AVIFBox',
   description:
-    'Free AVIF converter: turn AVIF, JFIF and WebP into PNG or JPG, or encode JPG, PNG and WebP to AVIF in your browser. Batch 50 files, nothing uploaded.',
+    'Free browser AVIF converter: convert AVIF, WebP and JFIF to PNG, JPG, WebP or GIF, or encode JPG and PNG to AVIF. Batch 50 files locally — nothing uploaded.',
   h1: 'AVIF <em>converter</em>',
-  lede: 'Convert AVIF, JFIF and WebP to PNG or JPG — or encode JPG, PNG and WebP to AVIF. Your own browser does the work, so your images are never uploaded.',
+  lede: 'Convert AVIF, WebP and JFIF to PNG, JPG, WebP or GIF — or encode JPG, PNG and WebP to AVIF. Your own browser does the work, so your images are never uploaded.',
   sourceLabel: 'AVIF, JPG, PNG, WebP or JFIF',
   convertersTitle: 'Pick a converter',
   blurbs: {
@@ -20,9 +20,12 @@ export const home: HomeCopy = {
     'jfif-to-png': 'JFIF to PNG for editing and for tools that only take PNG.',
     'webp-to-png': 'WebP to PNG with transparency kept; animated WebP split into frames.',
     'webp-to-jpg': 'WebP to JPG for the apps and upload forms that still refuse WebP.',
+    'webp-to-gif': 'Turn animated or still WebP into a GIF that plays everywhere.',
     'jpg-to-avif': 'Make AVIF: photos about half the size, for a faster website.',
     'png-to-avif': 'Make AVIF from PNG: far smaller, transparency kept.',
     'webp-to-avif': 'Make AVIF from WebP: the newer format, usually smaller again.',
+    'jpg-to-webp': 'Shrink JPG photos to WebP for faster web pages.',
+    'png-to-webp': 'Shrink PNG graphics to WebP with full alpha kept.',
   },
   howToTitle: 'How to convert an AVIF file',
   steps: [
@@ -71,9 +74,12 @@ export const home: HomeCopy = {
     'jfif-to-png': ['Lossless', 'JPEG has none', 'JPEG has none'],
     'webp-to-png': ['Lossless', 'Kept', 'Every frame, or one animated PNG'],
     'webp-to-jpg': ['Lossy, quality 1–100', 'Filled with a colour you choose', 'One JPG per frame'],
+    'webp-to-gif': ['256-colour palette', '1-bit kept, or filled', 'One animated GIF'],
     'jpg-to-avif': ['Lossy, quality 1–100', 'JPEG has none', 'JPEG has none'],
     'png-to-avif': ['Lossy, quality 1–100', 'Kept', 'One AVIF per frame'],
     'webp-to-avif': ['Lossy, quality 1–100', 'Kept', 'One AVIF per frame'],
+    'jpg-to-webp': ['Lossy, quality 1–100', 'JPEG has none', 'JPEG has none'],
+    'png-to-webp': ['Lossy, quality 1–100', 'Kept', 'One WebP per frame'],
   },
   faq: [
     {

@@ -53,7 +53,7 @@ export const avifToJpg: ToolCopy = {
       title: 'Las zonas transparentes reciben un fondo',
       body: [
         'JPG no tiene canal alfa. Cualquier parte transparente del AVIF se aplana sobre un color de fondo: blanco, salvo que elijas otro. Elige el color de la página donde irá la imagen y los bordes suaves se fundirán con ella de forma limpia.',
-        'Si necesitas la transparencia en sí, convierte mejor de <a href="/avif-to-png">AVIF a PNG</a>.',
+        'Si necesitas la transparencia en sí, convierte mejor de <a href="/avif-to-png">AVIF a PNG</a> o de <a href="/avif-to-webp">AVIF a WebP</a>, o consulta nuestra guía de <a href="/avif-transparency">transparencia en AVIF</a>.',
       ],
     },
     {

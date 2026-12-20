@@ -69,7 +69,7 @@ export const jpgToAvif: ToolCopy = {
       id: 'web',
       title: 'WebサイトでAVIFを使う',
       body: [
-        'AVIFを表示できるブラウザにはAVIFを配信し、それ以外のブラウザ向けにJPGを予備として残しておきます。HTMLでは、<code>picture</code>要素の中にAVIFの<code>source</code>要素を置き、JPGを<code>img</code>要素に指定します。各ブラウザは、自分が理解できる最初の形式を選びます。',
+        'AVIFを表示できるブラウザにはAVIFを配信し、それ以外のブラウザ向けにJPGや<a href="/jpg-to-webp">JPG→WebP変換</a>の画像を予備として残しておきます。<code>picture</code>要素の書き方は<a href="/avif-vs-webp">AVIFとWebPの違い</a>でも具体例を紹介しています。',
       ],
     },
     LIMITS_AND_PRIVACY,

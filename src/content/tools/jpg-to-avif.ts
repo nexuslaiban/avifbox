@@ -75,7 +75,7 @@ export const jpgToAvif: ToolPage = {
       id: 'web',
       title: 'Using AVIF on a website',
       body: [
-        'Serve the AVIF to browsers that read it and keep the JPG as a fallback for the rest. In HTML that is a <code>&lt;picture&gt;</code> element with an AVIF <code>&lt;source&gt;</code> and the JPG in its <code>&lt;img&gt;</code>; every browser picks the first format it understands.',
+        'Serve the AVIF to browsers that read it and keep the JPG or a <a href="/jpg-to-webp">JPG to WebP</a> copy as a fallback. See <a href="/avif-vs-webp">AVIF vs WebP</a> for a <code>&lt;picture&gt;</code> example with an AVIF <code>&lt;source&gt;</code> and fallback <code>&lt;img&gt;</code>.',
       ],
     },
     LIMITS_AND_PRIVACY,

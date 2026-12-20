@@ -7,9 +7,9 @@ const limit = `${MAX_FILE_BYTES / (1024 * 1024)} MB`;
 
 /** The words of the viewer page in Spanish. */
 export const viewer: ViewerCopy = {
-  title: 'Visor AVIF — Abrir y ver archivos AVIF en línea | AVIFBox',
+  title: 'Visor AVIF — Abrir y Ver Archivos AVIF Gratis Online | AVIFBox',
   description:
-    'Mira un archivo AVIF en tu navegador: la imagen, sus dimensiones, profundidad de bits, HDR y color, y cada fotograma de una animación. Guárdalo en PNG o JPG.',
+    'Visor y convertidor AVIF gratis en línea: abre archivos .avif en tu navegador, consulta HDR, profundidad de bits y fotogramas, y guarda como PNG o JPG.',
   h1: '<em>Visor</em> AVIF',
   lede: 'Suelta un archivo AVIF para verlo al momento, con su tamaño, su profundidad de bits, sus datos de HDR y color y cada fotograma si es una animación. Se abre en tu navegador y nunca se sube.',
   label: { tool: 'Herramienta', viewer: 'Visor', subject: 'Formato' },
@@ -46,7 +46,7 @@ export const viewer: ViewerCopy = {
       id: 'frames',
       title: 'AVIF animado, fotograma a fotograma',
       body: [
-        'Un AVIF animado se reproduce como lo haría en una página web. Debajo, una tira muestra cada fotograma en miniatura: elige uno para dejarlo fijo en pantalla y pulsa <strong>Reproducir</strong> para que la animación vuelva a ponerse en marcha. Mientras haya un fotograma elegido, los botones para guardar descargan ese fotograma, numerado como en la tira.',
+        'Un <a href="/animated-avif">AVIF animado</a> se reproduce como lo haría en una página web. Debajo, una tira muestra cada fotograma en miniatura: elige uno para dejarlo fijo en pantalla y pulsa <strong>Reproducir</strong> para que la animación vuelva a ponerse en marcha. Mientras haya un fotograma elegido, los botones para guardar descargan ese fotograma, numerado como en la tira.',
         `Recorrer los fotogramas depende de ${cite('imageDecoder', 'una función del navegador llamada ImageDecoder')}. Chrome, Edge y Firefox la tienen. Safari no, así que allí la animación se reproduce igual, pero solo se puede guardar su primer fotograma.`,
       ],
     },
@@ -55,7 +55,7 @@ export const viewer: ViewerCopy = {
       title: 'Guardar como PNG o JPG',
       body: [
         '<strong>Guardar como PNG</strong> da una copia sin pérdida que conserva la transparencia. <strong>Guardar como JPG</strong> da un archivo ligero con calidad 90 y las zonas transparentes rellenas de blanco, porque JPG no admite transparencia. En los dos casos la copia tiene 8 bits por canal y rango dinámico estándar: a una imagen HDR se le aplica mapeo de tonos al guardarla.',
-        'Si quieres convertir lotes de archivos, sacar todos los fotogramas de una vez, crear un PNG animado o elegir otra calidad u otro fondo, usa los convertidores: <a href="/avif-to-png">AVIF a PNG</a>, <a href="/avif-to-jpg">AVIF a JPG</a> y <a href="/avif-to-apng">AVIF a APNG</a>.',
+        'Para lotes, todos los fotogramas a la vez o distinta calidad o fondo, usa <a href="/avif-to-png">AVIF a PNG</a>, <a href="/avif-to-jpg">AVIF a JPG</a>, <a href="/avif-to-apng">AVIF a APNG</a> o <a href="/avif-to-gif">AVIF a GIF</a>.',
       ],
     },
     {

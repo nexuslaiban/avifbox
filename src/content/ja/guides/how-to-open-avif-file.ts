@@ -93,9 +93,9 @@ export const howToOpenAvif: HowToOpenAvifCopy = {
   ],
   convertTitle: 'どうしても開けないときは変換する',
   convert: [
-    '変換してしまえば互換性の問題はすべて解消します。<a href="/avif-to-jpg">AVIF→JPG変換</a>はスマートフォン、ソフト、アップロードフォームのどれでも開ける小さなファイルを作ります。<a href="/avif-to-png">AVIF→PNG変換</a>は透過やアニメーションフレームも保った可逆（劣化なし）のコピーを作ります。',
-    'Webから保存した画像は.webpや.jfifになることもあります。<a href="/webp-to-jpg">WebP→JPG変換</a>、<a href="/jfif-to-jpg">JFIF→JPG変換</a>、<a href="/jfif-to-png">JFIF→PNG変換</a>で同じように対処できます。Webサイト向けにAVIFを作りたいときは、<a href="/jpg-to-avif">JPG→AVIF変換</a>や<a href="/png-to-avif">PNG→AVIF変換</a>を使ってください。',
-    'いずれもブラウザ内で動き、画像がアップロードされることはありません。形式の仕組みを知りたい方は<a href="/what-is-avif">AVIFとは？</a>もご覧ください。',
+    '変換してしまえば互換性の問題はすべて解消します。<a href="/avif-to-jpg">AVIF→JPG変換</a>はスマートフォン、ソフト、アップロードフォームのどれでも開ける小さなファイルを作ります。<a href="/avif-to-png">AVIF→PNG変換</a>は透過を保った可逆（劣化なし）のコピーを作り、動く画像には<a href="/avif-to-gif">AVIF→GIF変換</a>や<a href="/animated-avif">アニメーションAVIFガイド</a>が役立ちます。',
+    'Webから保存した画像は.webpや.jfifになることもあります。<a href="/webp-to-jpg">WebP→JPG変換</a>、<a href="/jfif-to-jpg">JFIF→JPG変換</a>、<a href="/jfif-to-png">JFIF→PNG変換</a>で同じように対処でき、<a href="/extension">Chrome拡張機能</a>ならWeb上の画像を直接PNGやJPGとして保存できます。Webサイト向けにAVIFを作りたいときは、<a href="/jpg-to-avif">JPG→AVIF変換</a>や<a href="/png-to-avif">PNG→AVIF変換</a>を使ってください。',
+    'いずれもブラウザ内で動き、画像がアップロードされることはありません。Web画像が.avifになる原因は<a href="/why-images-save-as-avif">画像がAVIFで保存される理由</a>、形式の仕組みは<a href="/what-is-avif">AVIFとは？</a>をご覧ください。',
   ],
   faq: [
     {

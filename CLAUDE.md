@@ -1,14 +1,16 @@
 # avifbox.com
 
 Static, pure-frontend image converter (AVIF / JFIF / WebP → PNG / JPG, JPG / PNG / WebP → AVIF since
-`docs/specs/2026-11-23-to-avif.md`, and AVIF → WebP / GIF since
-`docs/specs/2026-12-07-seo-phase-2-wave-1.md`). Files are converted in the visitor's browser; there is no
+`docs/specs/2026-11-23-to-avif.md`, AVIF → WebP / GIF since
+`docs/specs/2026-12-07-seo-phase-2-wave-1.md`, and WebP → GIF, JPG / PNG → WebP since
+`docs/specs/2026-12-20-seo-phase-2-wave-2.md`). Files are converted in the visitor's browser; there is no
 backend. Spec: `docs/specs/2026-11-11-avifbox-first-batch.md`.
 
-The home page, the twelve converters, the viewer, the extension's page (`/extension`) and the seven guides
+The home page, the fifteen converters, the viewer, the extension's page (`/extension`) and the seven guides
 also exist in Japanese (`/ja/…`) and Spanish (`/es/…`); `/about` and `/privacy` are English only. Specs:
-`docs/specs/2026-11-24-languages-phase-1.md`, `docs/specs/2026-12-07-seo-phase-0.md` (the guides) and
-`docs/specs/2026-12-07-seo-phase-2-wave-1.md`.
+`docs/specs/2026-11-24-languages-phase-1.md`, `docs/specs/2026-12-07-seo-phase-0.md` (the guides),
+`docs/specs/2026-12-07-seo-phase-2-wave-1.md`, `docs/specs/2026-12-12-avif-guides.md` and
+`docs/specs/2026-12-20-seo-phase-2-wave-2.md`.
 
 `extension/` is a Chrome extension (Manifest V3) on the same engine: right-click an image, save it as
 PNG or JPG. Spec: `docs/specs/2026-11-21-extension-save-image-as.md`; map: `extension/DESIGN.md`. Not

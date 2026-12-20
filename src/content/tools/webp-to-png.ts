@@ -64,21 +64,21 @@ export const webpToPng: ToolPage = {
       id: 'transparency',
       title: 'Transparency is kept',
       body: [
-        'Logos, stickers and product cut-outs keep their alpha channel, soft edges included. Tick <strong>Fill transparent areas</strong> only if you want a solid background colour instead.',
+        'Logos, stickers and product cut-outs keep their alpha channel, soft edges included. Tick <strong>Fill transparent areas</strong> only if you want a solid background colour instead (see our <a href="/avif-transparency">transparency guide</a> for how soft shadows work across formats).',
       ],
     },
     {
       id: 'size',
       title: 'Keeping the PNG small',
       body: [
-        'A PNG made from a lossy WebP is usually several times larger, because PNG stores every pixel. The <strong>Optimized</strong> preset reduces the image to at most 256 colours with dithering and shrinks photos substantially. Images that already use few colours, such as icons and screenshots, are stored as an exact palette automatically, with no loss. The sizes shown are measured, so compare the presets before you download.',
+        'A PNG made from a lossy WebP is usually several times larger, because PNG stores every pixel (see <a href="/why-avif-to-png-is-larger">why PNG gets bigger</a>). The <strong>Optimized</strong> preset reduces the image to at most 256 colours with dithering and shrinks photos substantially. Images that already use few colours, such as icons and screenshots, are stored as an exact palette automatically, with no loss. The sizes shown are measured, so compare the presets before you download.',
       ],
     },
     {
       id: 'animated',
       title: 'Animated WebP',
       body: [
-        `Animated WebP files are decoded frame by frame. Keep each frame as its own numbered PNG and untick the ones you do not need, or choose <strong>Animated PNG</strong> for a single file that still plays. For animated AVIF files, <a href="/avif-to-apng">AVIF to APNG</a> does the same. ${cite('imageDecoder', 'Frame access')} works in Chrome, Edge and Firefox; in Safari, which does not expose frames to web pages, the first frame is converted.`,
+        `Animated WebP files are decoded frame by frame. Keep each frame as its own numbered PNG and untick the ones you do not need, or choose <strong>Animated PNG</strong> for a single file that still plays. For a universal moving GIF instead, use <a href="/webp-to-gif">WebP to GIF</a>; for animated AVIF files, <a href="/avif-to-apng">AVIF to APNG</a> does the same. ${cite('imageDecoder', 'Frame access')} works in Chrome, Edge and Firefox; in Safari, which does not expose frames to web pages, the first frame is converted.`,
       ],
     },
     {
@@ -133,5 +133,12 @@ export const webpToPng: ToolPage = {
   input: 'WebP — lossy, lossless, animated',
   output: 'PNG (Truecolor or Optimized), animated PNG',
   metadata: 'Not copied: the PNG holds pixels, plus a colour profile if you ask for one',
-  related: [RELATED.webpToJpg, RELATED.avifToPng, RELATED.jfifToPng, RELATED.whatIsAvif],
+  related: [
+    RELATED.webpToJpg,
+    RELATED.avifToPng,
+    RELATED.jfifToPng,
+    RELATED.whatIsAvif,
+    RELATED.webpToGif,
+    RELATED.pngToWebp,
+  ],
 };
