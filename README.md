@@ -14,23 +14,25 @@ pending), with unpacked zip builds published on
 
 ## What it does
 
-| Route                                           |                                                |
-| ----------------------------------------------- | ---------------------------------------------- |
-| `/`                                             | Hub: any supported image to PNG, JPG or AVIF   |
-| `/avif-to-png`, `/avif-to-jpg`                  | AVIF, including animated, 10/12-bit and HDR    |
-| `/avif-to-webp`                                 | AVIF to WebP: quality 1–100, transparency kept |
-| `/avif-to-gif`                                  | Animated or still AVIF to one GIF              |
-| `/avif-to-apng`                                 | Animated AVIF to one animated PNG              |
-| `/jfif-to-jpg`, `/jfif-to-png`                  | JFIF to JPG is a lossless rename by default    |
-| `/webp-to-png`, `/webp-to-jpg`                  | WebP, including animated                       |
-| `/jpg-to-avif`, `/png-to-avif`, `/webp-to-avif` | Make AVIF: 8-bit sRGB, transparency kept       |
-| `/avif-viewer`                                  | The picture, its facts, its frames; save it    |
-| `/extension`                                    | The browser extension, and how to install it   |
-| `/what-is-avif`, `/how-to-open-avif-file`       | Guides; the second embeds the viewer           |
-| `/why-images-save-as-avif`, `/avif-vs-webp`     | Guides; the first embeds AVIF to JPG           |
-| `/about`, `/privacy`                            | What the site is, and what it can see          |
+| Route                                              |                                                |
+| -------------------------------------------------- | ---------------------------------------------- |
+| `/`                                                | Hub: any supported image to PNG, JPG or AVIF   |
+| `/avif-to-png`, `/avif-to-jpg`                     | AVIF, including animated, 10/12-bit and HDR    |
+| `/avif-to-webp`                                    | AVIF to WebP: quality 1–100, transparency kept |
+| `/avif-to-gif`                                     | Animated or still AVIF to one GIF              |
+| `/avif-to-apng`                                    | Animated AVIF to one animated PNG              |
+| `/jfif-to-jpg`, `/jfif-to-png`                     | JFIF to JPG is a lossless rename by default    |
+| `/webp-to-png`, `/webp-to-jpg`                     | WebP, including animated                       |
+| `/jpg-to-avif`, `/png-to-avif`, `/webp-to-avif`    | Make AVIF: 8-bit sRGB, transparency kept       |
+| `/avif-viewer`                                     | The picture, its facts, its frames; save it    |
+| `/extension`                                       | The browser extension, and how to install it   |
+| `/what-is-avif`, `/how-to-open-avif-file`          | Guides; the second embeds the viewer           |
+| `/why-images-save-as-avif`, `/avif-vs-webp`        | Guides; the first embeds AVIF to JPG           |
+| `/why-avif-to-png-is-larger`, `/avif-transparency` | Photo and transparent sticker guides           |
+| `/animated-avif`                                   | Animation guide with a downloadable example    |
+| `/about`, `/privacy`                               | What the site is, and what it can see          |
 
-The home page, the twelve converters, the viewer, the extension's page and the four guides are in
+The home page, the twelve converters, the viewer, the extension's page and the seven guides are in
 Japanese and Spanish too, under `/ja` and `/es` (for example `/ja/avif-to-png` and
 `/es/how-to-open-avif-file`); only `/about` and `/privacy` stay in English. Every page declares its
 language versions to search engines, and both the header language menu and footer language bar lead

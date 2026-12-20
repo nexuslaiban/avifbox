@@ -3,7 +3,7 @@ import Base from '../../layouts/Base.astro';
 import Converter from '../../ui/Converter';
 import { COPY } from '../../content/copy';
 import { tools } from '../../content/tools';
-import { RELATED, SITE } from '../../content/site';
+import { NAV, RELATED, SITE } from '../../content/site';
 import { SAMPLE_BUTTONS } from '../../content/samples';
 import { ORGANIZATION, appSchema, faqSchema } from '../../content/schema';
 import Cards from '../../components/Cards.astro';
@@ -194,7 +194,7 @@ const jsonLd = [
       id="guides"
       number="№ 06"
       title={copy.guidesTitle}
-      links={[RELATED.whatIsAvif, RELATED.openAvif, RELATED.viewer].map((related) => card(lang, related, t))}
+      links={[...NAV.guides, RELATED.viewer].map((related) => card(lang, related, t))}
     />
   </article>
 </Base>

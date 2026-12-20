@@ -25,7 +25,7 @@ const OTHERS = ['ja', 'es'] as const;
 type Other = (typeof OTHERS)[number];
 /** The pages that stay in English in this phase, and the names they are listed under. */
 const ENGLISH_ONLY: Record<string, string> = Object.fromEntries(NAV.about.map((link) => [link.href, link.label]));
-const GUIDES = new Set(['/what-is-avif', '/how-to-open-avif-file', '/why-images-save-as-avif', '/avif-vs-webp']);
+const GUIDES = new Set<string>(NAV.guides.map(({ href }) => href));
 const LANGUAGE_WORD: Record<Lang, string> = { en: 'Language', ja: '言語', es: 'Idioma' };
 
 const absolute = (path: string) => (path === '/' ? `${ORIGIN}/` : `${ORIGIN}${path}`);
@@ -596,21 +596,20 @@ test.describe('pages in another language on a phone and to assistive technology'
     '/es/avif-viewer',
     '/ja/extension',
     '/es/extension',
-    '/ja/what-is-avif',
-    '/es/what-is-avif',
-    '/ja/how-to-open-avif-file',
-    '/es/how-to-open-avif-file',
-    '/ja/why-images-save-as-avif',
-    '/es/why-images-save-as-avif',
-    '/ja/avif-vs-webp',
-    '/es/avif-vs-webp',
+    ...NAV.guides.flatMap(({ href }) => OTHERS.map((lang) => localPath(lang, href))),
   ];
+
+  // Only the viewer, converters and guides with an embedded tool have a result state.
+  function states(path: string) {
+    const english = englishOf(path);
+    const article = GUIDES.has(english) && !['/how-to-open-avif-file', '/why-images-save-as-avif'].includes(english);
+    return article || english === '/extension' ? [false] : [false, true];
+  }
 
   /** Opens `path` and, with `withResult`, puts a result on screen: a converted file, or an animation in the viewer. */
   async function show(page: Page, path: string, withResult: boolean): Promise<void> {
     await page.goto(path);
-    if (!withResult || path.endsWith('/what-is-avif') || path.endsWith('/avif-vs-webp') || path.endsWith('/extension'))
-      return;
+    if (!withResult) return;
     if (path.endsWith('/avif-viewer') || path.endsWith('/how-to-open-avif-file')) {
       await addFiles(page, ANIMATED);
       await expect(page.locator('.vw-frames ul button')).toHaveCount(24, { timeout: 30_000 });
@@ -627,7 +626,7 @@ test.describe('pages in another language on a phone and to assistive technology'
       await page.emulateMedia({ colorScheme: scheme, reducedMotion: 'reduce' });
       const found: string[] = [];
       for (const path of TOOL_PAGES) {
-        for (const withResult of [false, true]) {
+        for (const withResult of states(path)) {
           await show(page, path, withResult);
           const results = await axe(page).analyze();
           for (const violation of results.violations)
@@ -646,7 +645,7 @@ test.describe('pages in another language on a phone and to assistive technology'
     await page.setViewportSize({ width, height: 915 });
     const found: string[] = [];
     for (const path of TOOL_PAGES) {
-      for (const withResult of [false, true]) {
+      for (const withResult of states(path)) {
         await show(page, path, withResult);
         // `.band` hides what sticks out, so scrolling cannot tell: measure every element, except inside
         // something that scrolls on purpose (a wide table, the strip of frames).
@@ -688,10 +687,7 @@ test.describe('pages in another language on a phone and to assistive technology'
       '/ja/avif-to-gif',
       '/ja/avif-viewer',
       '/ja/extension',
-      '/ja/what-is-avif',
-      '/ja/how-to-open-avif-file',
-      '/ja/why-images-save-as-avif',
-      '/ja/avif-vs-webp',
+      ...NAV.guides.map(({ href }) => localPath('ja', href)),
     ]) {
       await page.goto(path);
       const wrong = await page.evaluate(() => {

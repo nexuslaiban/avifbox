@@ -5,7 +5,7 @@ Static, pure-frontend image converter (AVIF / JFIF / WebP → PNG / JPG, JPG / P
 `docs/specs/2026-12-07-seo-phase-2-wave-1.md`). Files are converted in the visitor's browser; there is no
 backend. Spec: `docs/specs/2026-11-11-avifbox-first-batch.md`.
 
-The home page, the twelve converters, the viewer, the extension's page (`/extension`) and the four guides
+The home page, the twelve converters, the viewer, the extension's page (`/extension`) and the seven guides
 also exist in Japanese (`/ja/…`) and Spanish (`/es/…`); `/about` and `/privacy` are English only. Specs:
 `docs/specs/2026-11-24-languages-phase-1.md`, `docs/specs/2026-12-07-seo-phase-0.md` (the guides) and
 `docs/specs/2026-12-07-seo-phase-2-wave-1.md`.

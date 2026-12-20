@@ -32,6 +32,9 @@ export const TRANSLATED: readonly string[] = [
   '/how-to-open-avif-file',
   '/why-images-save-as-avif',
   '/avif-vs-webp',
+  '/why-avif-to-png-is-larger',
+  '/avif-transparency',
+  '/animated-avif',
 ];
 
 /**

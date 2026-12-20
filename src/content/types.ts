@@ -257,6 +257,17 @@ export interface AvifVsWebpCopy {
   faq: Faq[];
 }
 
+/** A conversion guide with a worked example alongside its opening section. */
+export interface ExampleGuideCopy {
+  title: string;
+  description: string;
+  /** HTML */
+  h1: string;
+  lede: string;
+  sections: [Section, ...Section[]];
+  faq: Faq[];
+}
+
 /** Everything a language says on the pages that have versions. */
 export interface PageCopy {
   home: HomeCopy;
@@ -267,6 +278,9 @@ export interface PageCopy {
     howToOpenAvif: HowToOpenAvifCopy;
     whySaveAsAvif: WhySaveAsAvifCopy;
     avifVsWebp: AvifVsWebpCopy;
+    pngSize: ExampleGuideCopy;
+    transparency: ExampleGuideCopy;
+    animatedAvif: ExampleGuideCopy;
   };
   /** By slug. */
   tools: Record<string, ToolCopy>;

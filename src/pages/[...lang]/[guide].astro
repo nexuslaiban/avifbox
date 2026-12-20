@@ -1,0 +1,130 @@
+---
+import Base from '../../layouts/Base.astro';
+import Cards from '../../components/Cards.astro';
+import Faq from '../../components/Faq.astro';
+import SampleCard from '../../components/SampleCard.astro';
+import { COPY } from '../../content/copy';
+import { GUIDE_DATES, longDate } from '../../content/dates';
+import { articleSchema, faqSchema, plain } from '../../content/schema';
+import { RELATED } from '../../content/site';
+import { TEMPLATES } from '../../i18n/catalogs';
+import { LANGUAGES, localPath } from '../../i18n/languages';
+import { card, localize } from '../../i18n/links';
+
+export function getStaticPaths() {
+  const guides = [
+    {
+      key: 'pngSize',
+      source: 'photo.avif',
+      related: [RELATED.avifToPng, RELATED.avifToJpg, RELATED.transparency, RELATED.avifVsWebp],
+    },
+    {
+      key: 'transparency',
+      source: 'transparent.avif',
+      related: [RELATED.avifToPng, RELATED.avifToWebp, RELATED.pngToAvif, RELATED.animatedAvif],
+    },
+    {
+      key: 'animatedAvif',
+      source: 'animated.avif',
+      related: [RELATED.avifToApng, RELATED.avifToGif, RELATED.avifToPng, RELATED.pngSize],
+    },
+  ] as const;
+  return LANGUAGES.flatMap(({ code, prefix }) =>
+    guides.map(({ key, source, related }) => {
+      const path = RELATED[key].href;
+      return {
+        params: { lang: prefix.slice(1) || undefined, guide: path.slice(1) },
+        props: { lang: code, path, key, source, related },
+      };
+    }),
+  );
+}
+
+type Props = ReturnType<typeof getStaticPaths>[number]['props'];
+const { lang, path, key, source, related } = Astro.props;
+const copy = localize(lang, COPY[lang].guides[key]);
+const t = TEMPLATES[lang];
+const dates = GUIDE_DATES[path];
+const headline = plain(copy.h1);
+const jsonLd = [
+  articleSchema({ path: localPath(lang, path), headline, description: copy.description, inLanguage: lang, ...dates }),
+  faqSchema(copy.faq),
+];
+const number = (n: number) => `№ ${String(n).padStart(2, '0')}`;
+---
+
+<Base title={copy.title} description={copy.description} path={path} lang={lang} breadcrumb={headline} jsonLd={jsonLd}>
+  <section class="band">
+    <div class="wrap reveal">
+      <p class="label">
+        <span>
+          <small>{t.guide.guideKind}</small>
+          <strong>{t.guide.troubleshootLabel}</strong>
+        </span>
+        <span>
+          <small>{t.guide.subject}</small>
+          <strong>.AVIF</strong>
+        </span>
+        <span class="barcode" aria-hidden="true"></span>
+      </p>
+      <h1 set:html={copy.h1} />
+      <p class="lede">{copy.lede}</p>
+      <p class="dateline">
+        {t.guide.updated} <time datetime={dates.updated}>{longDate(dates.updated, lang)}</time>
+      </p>
+    </div>
+  </section>
+
+  <article class="doc wrap">
+    <section class="split">
+      {copy.sections.map((section, index) => (
+        <>
+          <section id={section.id}>
+            <div class="sec-head">
+              <span class="sec-no">{number(index + 1)}</span>
+              <h2>{section.title}</h2>
+            </div>
+            <div class="prose">
+              {section.body.map((paragraph) => (
+                <p set:html={paragraph} />
+              ))}
+            </div>
+          </section>
+          {index === 0 && (
+            <div class="sample">
+              <SampleCard lang={lang} source={source} />
+            </div>
+          )}
+        </>
+      ))}
+    </section>
+    <Faq number={number(copy.sections.length + 1)} title={t.faq} entries={copy.faq} />
+    <Cards
+      id="related"
+      number={number(copy.sections.length + 2)}
+      title={t.more}
+      links={related.map((link) => card(lang, link, t))}
+    />
+  </article>
+</Base>
+
+<style>
+  /* Keep “transparencia” on one line and leave space for the opening question mark. */
+  .band h1 {
+    max-width: 6.5em;
+  }
+
+  .band h1:lang(es) {
+    line-height: 1.08;
+  }
+
+  @media (max-width: 380px) {
+    .band h1 {
+      font-size: 13vw;
+    }
+
+    .label > span {
+      padding-inline: 0.5rem;
+    }
+  }
+</style>

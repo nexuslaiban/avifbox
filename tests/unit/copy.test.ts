@@ -15,10 +15,9 @@ describe.each(OTHERS)('the %s copy', (lang) => {
     ['home', english.home, own.home],
     ['viewer', english.viewer, own.viewer],
     ['extension', english.extension, own.extension],
-    ['what-is-avif', english.guides.whatIsAvif, own.guides.whatIsAvif],
-    ['how-to-open-avif-file', english.guides.howToOpenAvif, own.guides.howToOpenAvif],
-    ['why-images-save-as-avif', english.guides.whySaveAsAvif, own.guides.whySaveAsAvif],
-    ['avif-vs-webp', english.guides.avifVsWebp, own.guides.avifVsWebp],
+    ...(Object.keys(english.guides) as (keyof typeof english.guides)[]).map(
+      (key) => [key, english.guides[key], own.guides[key]] as const,
+    ),
     ...tools.map((tool) => [tool.slug, english.tools[tool.slug], own.tools[tool.slug]] as const),
   ] as const;
 

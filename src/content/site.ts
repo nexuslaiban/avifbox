@@ -5,6 +5,51 @@ export { SITE } from './identity';
 
 export const LIMITS = `${MAX_FILES} files per batch, ${MAX_FILE_BYTES / (1024 * 1024)} MB each`;
 
+const GUIDE_CARDS = {
+  whatIsAvif: {
+    href: '/what-is-avif',
+    label: 'What is AVIF?',
+    note: 'The format, its strengths and where it still falls short.',
+    kind: 'Guide',
+  },
+  openAvif: {
+    href: '/how-to-open-avif-file',
+    label: 'Open an AVIF file',
+    note: 'Windows, Mac, iPhone, Android, Photoshop — and a viewer.',
+    kind: 'Guide',
+  },
+  whySaveAsAvif: {
+    href: '/why-images-save-as-avif',
+    label: 'Why images save as AVIF',
+    note: 'Why Chrome saves .avif files and how to save PNG or JPG instead.',
+    kind: 'Guide',
+  },
+  avifVsWebp: {
+    href: '/avif-vs-webp',
+    label: 'AVIF vs WebP',
+    note: 'Size, quality, animation, HDR and when to use each format.',
+    kind: 'Guide',
+  },
+  pngSize: {
+    href: '/why-avif-to-png-is-larger',
+    label: 'Why PNG gets bigger',
+    note: 'Compare the same photo as AVIF and two kinds of PNG.',
+    kind: 'Guide',
+  },
+  transparency: {
+    href: '/avif-transparency',
+    label: 'AVIF transparency',
+    note: 'Keep soft shadows and find out where a white box came from.',
+    kind: 'Guide',
+  },
+  animatedAvif: {
+    href: '/animated-avif',
+    label: 'Animated AVIF',
+    note: 'Save the whole animation or pick a single frame.',
+    kind: 'Guide',
+  },
+} as const satisfies Record<string, Related>;
+
 export const NAV = {
   /** `group` is the source format, or the target for the converters that make AVIF; the header menu lists the converters under it. */
   converters: [
@@ -23,12 +68,7 @@ export const NAV = {
   ],
   viewer: { href: '/avif-viewer', label: 'AVIF viewer' },
   extension: { href: '/extension', label: 'Chrome extension' },
-  guides: [
-    { href: '/what-is-avif', label: 'What is AVIF?' },
-    { href: '/how-to-open-avif-file', label: 'Open an AVIF file' },
-    { href: '/why-images-save-as-avif', label: 'Why images save as AVIF' },
-    { href: '/avif-vs-webp', label: 'AVIF vs WebP' },
-  ],
+  guides: Object.values(GUIDE_CARDS),
   about: [
     { href: '/about', label: 'About AVIFBox' },
     { href: '/privacy', label: 'Privacy' },
@@ -116,30 +156,7 @@ export const RELATED = {
     note: 'The newer format, usually smaller again.',
     kind: 'Converter',
   },
-  whatIsAvif: {
-    href: '/what-is-avif',
-    label: 'What is AVIF?',
-    note: 'The format, its strengths and where it still falls short.',
-    kind: 'Guide',
-  },
-  openAvif: {
-    href: '/how-to-open-avif-file',
-    label: 'Open an AVIF file',
-    note: 'Windows, Mac, iPhone, Android, Photoshop — and a viewer.',
-    kind: 'Guide',
-  },
-  whySaveAsAvif: {
-    href: '/why-images-save-as-avif',
-    label: 'Why images save as AVIF',
-    note: 'Why Chrome saves .avif files and how to save PNG or JPG instead.',
-    kind: 'Guide',
-  },
-  avifVsWebp: {
-    href: '/avif-vs-webp',
-    label: 'AVIF vs WebP',
-    note: 'Size, quality, animation, HDR and when to use each format.',
-    kind: 'Guide',
-  },
+  ...GUIDE_CARDS,
   extension: {
     href: '/extension',
     label: 'Chrome extension',

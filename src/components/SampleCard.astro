@@ -1,0 +1,74 @@
+---
+import { readFileSync, statSync } from 'node:fs';
+import { join } from 'node:path';
+import { SAMPLE_SETS, type SampleSource } from '../content/samples';
+import { TEMPLATES, UI } from '../i18n/catalogs';
+import type { Lang } from '../i18n/languages';
+import { say } from '../i18n/say';
+import { formatBytes, sizeChange } from '../ui/format';
+
+interface Props {
+  lang: Lang;
+  source: SampleSource;
+}
+
+const { lang, source } = Astro.props;
+const t = TEMPLATES[lang].samples;
+
+const dir = join(process.cwd(), 'public', 'samples');
+const bytes = (file: string) => statSync(join(dir, file)).size;
+/** Width and height from the PNG header, so the preview reserves its space. */
+const pngSize = (file: string) => {
+  const header = readFileSync(join(dir, file)).subarray(16, 24);
+  return { width: header.readUInt32BE(0), height: header.readUInt32BE(4) };
+};
+
+const sample = SAMPLE_SETS.find((item) => item.source === source)!;
+const set = { ...sample, ...t.sets[source] };
+const sourceBytes = bytes(source);
+const results = set.results.map((result) => ({ ...result, ...t.results[result.label], bytes: bytes(result.file) }));
+const change = (result: (typeof results)[number]) =>
+  say(lang, t.result, { change: sizeChange(sourceBytes, result.bytes, UI[lang]), label: result.short });
+const preview = pngSize(results[0].file);
+const summary = say(lang, t.sentence, { list: results.map(change).join(t.separator) });
+---
+
+<figure>
+  <picture>
+    <source srcset={`/samples/${set.source}`} type="image/avif" />
+    <img
+      src={`/samples/${results[0].file}`}
+      alt={set.alt}
+      width={preview.width}
+      height={preview.height}
+      loading="lazy"
+      decoding="async"
+    />
+  </picture>
+</figure>
+<div class="sample-body">
+  <h3>{set.title}</h3>
+  <p class="delta">{set.note}</p>
+  <dl>
+    <dt>AVIF</dt>
+    <dd data-file={set.source}>{formatBytes(sourceBytes, lang)}</dd>
+    <dd>
+      <a href={`/samples/${set.source}`} download aria-label={say(lang, t.downloadSample, { file: set.source })}>
+        {t.download}
+      </a>
+    </dd>
+    {results.map((result) => (
+      <>
+        <dt>{result.label}</dt>
+        <dd data-file={result.file}>{formatBytes(result.bytes, lang)}</dd>
+        <dd>
+          <a href={`/samples/${result.file}`} download aria-label={say(lang, t.downloadSample, { file: result.file })}>
+            {t.download}
+          </a>
+        </dd>
+      </>
+    ))}
+  </dl>
+  <p class="delta">{summary}</p>
+  {set.credit && <p class="delta">{set.credit}</p>}
+</div>

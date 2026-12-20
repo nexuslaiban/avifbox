@@ -1,12 +1,12 @@
 /**
  * Every external page the copy links to. One registry, so a link that moves is fixed in one place
- * and a test can tell a cited source from a stray link. Each page was read on 2026-11-11 and says
- * what the sentence linking to it says.
+ * and a test can tell a cited source from a stray link.
  */
 export const SOURCES = {
   /** AV1 Image File Format v1.0.0, dated 19 February 2019. */
   avifSpec: 'https://aomediacodec.github.io/av1-avif/v1.0.0.html',
   aom: 'https://aomedia.org/',
+  imageFormats: 'https://developer.mozilla.org/en-US/docs/Web/Media/Guides/Formats/Image_types',
   /** First browser versions with AVIF, and the share of browsers in use that read it. */
   caniuseAvif: 'https://caniuse.com/avif',
   av1Extension: 'https://apps.microsoft.com/detail/9mvzqvxjbq9v',

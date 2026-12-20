@@ -23,6 +23,9 @@ describe('the languages of the site', () => {
         '/how-to-open-avif-file',
         '/why-images-save-as-avif',
         '/avif-vs-webp',
+        '/why-avif-to-png-is-larger',
+        '/avif-transparency',
+        '/animated-avif',
       ].sort(),
     );
   });

@@ -44,7 +44,13 @@ const TOOLS = [
 ];
 const VIEWER = '/avif-viewer';
 const EXTENSION = '/extension';
-const GUIDES = ['/what-is-avif', '/how-to-open-avif-file', '/why-images-save-as-avif', '/avif-vs-webp'];
+const DESKTOP_GUIDES = ['/what-is-avif', '/how-to-open-avif-file', '/why-images-save-as-avif', '/avif-vs-webp'];
+const GUIDE_SAMPLES = {
+  '/why-avif-to-png-is-larger': ['photo.avif', 'photo.png', 'photo-optimized.png'],
+  '/avif-transparency': ['transparent.avif', 'transparent.png'],
+  '/animated-avif': ['animated.avif', 'animated.png'],
+};
+const GUIDES = [...DESKTOP_GUIDES, ...Object.keys(GUIDE_SAMPLES)];
 const INFO = ['/about', '/privacy'];
 const PAGES = ['/', ...TOOLS, VIEWER, EXTENSION, ...GUIDES, ...INFO];
 /** The Japanese and Spanish versions of the pages that have them (AC-84). */
@@ -90,10 +96,10 @@ async function externalLinks(page: Page): Promise<string[]> {
 }
 
 test.describe('site structure', () => {
-  test('AC-21 AC-84 AC-123 every route is built, listed in the sitemap, and robots.txt points at it', async ({
+  test('AC-21 AC-84 AC-123 AC-126 every route is built, listed in the sitemap, and robots.txt points at it', async ({
     request,
   }) => {
-    expect(ALL).toHaveLength(59);
+    expect(ALL).toHaveLength(68);
     for (const path of ALL) expect((await request.get(path)).status(), path).toBe(200);
     expect(existsSync(join(ROOT, 'dist', '404.html'))).toBe(true);
     expect((await request.get('/no-such-page')).status()).toBe(404);
@@ -293,7 +299,10 @@ test.describe('site structure', () => {
       '/how-to-open-avif-file': ['/avif-to-png', '/avif-to-jpg'],
       '/why-images-save-as-avif': ['/extension', '/avif-to-jpg', '/avif-to-png'],
       '/avif-vs-webp': ['/avif-to-webp', '/webp-to-avif', '/avif-viewer'],
-      '/': TOOLS,
+      '/why-avif-to-png-is-larger': ['/avif-to-png', '/avif-to-jpg', VIEWER],
+      '/avif-transparency': ['/avif-to-png', '/avif-to-webp', VIEWER],
+      '/animated-avif': ['/avif-to-apng', '/avif-to-gif', VIEWER],
+      '/': [...TOOLS, ...GUIDES],
       '/about': ['/privacy'],
       '/privacy': ['/about'],
     };
@@ -465,6 +474,30 @@ test.describe('site structure', () => {
     await expect(page.locator('#picture-element pre.code-sample')).toContainText('type="image/avif"');
     await expect(page.locator('#picture-element pre.code-sample')).toContainText('type="image/webp"');
     await expect(page.locator('#compared tbody tr')).toHaveCount(9);
+  });
+
+  test('AC-127 each guide offers its own measured downloads and answers without JavaScript', async ({ browser }) => {
+    const page = await browser.newPage({ javaScriptEnabled: false, viewport: { width: 320, height: 800 } });
+    for (const [path, files] of Object.entries(GUIDE_SAMPLES)) {
+      for (const lang of ['en', 'ja', 'es'] as const) {
+        const own = localPath(lang, path);
+        expect((await page.goto(own))?.status(), own).toBe(200);
+        const overflow = await page.locator('h1').evaluate(async (heading) => {
+          await document.fonts.ready;
+          return heading.scrollWidth - heading.clientWidth;
+        });
+        expect(overflow, own).toBeLessThanOrEqual(1);
+        await expect(page.locator('article .sample')).toHaveCount(1);
+        await expect(page.locator('article .sample a[download]')).toHaveCount(files.length);
+        for (const file of files) {
+          const size = statSync(join(ROOT, 'dist', 'samples', file)).size;
+          await expect(page.locator(`[data-file="${file}"]`)).toHaveText(formatBytes(size, lang));
+          await expect(page.locator(`a[download][href="/samples/${file}"]`)).toHaveCount(1);
+        }
+        await expectFaqData(page, await jsonLd(page), 3);
+      }
+    }
+    await page.close();
   });
 
   test('AC-26 sample sizes on the page are the real file sizes, and the results come from this converter', async ({
@@ -877,7 +910,7 @@ test.describe('citations', () => {
 
       const text = (await page.locator('main').textContent()) ?? '';
       expect(/about 95%/i.test(text), `${path}: still says "about 95%"`).toBe(false);
-      if (GUIDES.includes(path)) {
+      if (DESKTOP_GUIDES.includes(path)) {
         expect(text.includes('26.8'), `${path}: names Photoshop 26.8`).toBe(true);
         expect(text.includes('23.2'), `${path}: still names Photoshop 23.2`).toBe(false);
       }

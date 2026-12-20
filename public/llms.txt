@@ -38,11 +38,14 @@
 - [Why Images Save as AVIF](https://avifbox.com/why-images-save-as-avif): Why Chrome saves `.avif` files from `.jpg` links (HTTP Accept negotiation), app compatibility fixes and an embedded AVIF to JPG converter.
 - [AVIF vs WebP](https://avifbox.com/avif-vs-webp): Technical comparison of AVIF and WebP across size, quality, HDR, lossless mode, browser support and `<picture>` delivery.
 - [What Is AVIF?](https://avifbox.com/what-is-avif): Technical overview of the AV1 Image File Format, browser/OS support and comparison with JPG, PNG and WebP.
+- [Why PNG gets bigger](https://avifbox.com/why-avif-to-png-is-larger): Compare the same photo as AVIF and two kinds of PNG.
+- [AVIF transparency](https://avifbox.com/avif-transparency): Keep soft shadows and find out where a white box came from.
+- [Animated AVIF](https://avifbox.com/animated-avif): Save the whole animation or pick a single frame.
 
 ## International Editions
 
-- [AVIFBox 日本語 (Japanese)](https://avifbox.com/ja): Japanese converters, viewer, extension page and guides (`/ja/what-is-avif`, `/ja/how-to-open-avif-file`, `/ja/why-images-save-as-avif`, `/ja/avif-vs-webp`).
-- [AVIFBox Español (Spanish)](https://avifbox.com/es): Spanish converters, viewer, extension page and guides (`/es/what-is-avif`, `/es/how-to-open-avif-file`, `/es/why-images-save-as-avif`, `/es/avif-vs-webp`).
+- [AVIFBox 日本語 (Japanese)](https://avifbox.com/ja): Japanese converters, viewer, extension page and guides (`/ja/what-is-avif`, `/ja/how-to-open-avif-file`, `/ja/why-images-save-as-avif`, `/ja/avif-vs-webp`, `/ja/why-avif-to-png-is-larger`, `/ja/avif-transparency`, `/ja/animated-avif`).
+- [AVIFBox Español (Spanish)](https://avifbox.com/es): Spanish converters, viewer, extension page and guides (`/es/what-is-avif`, `/es/how-to-open-avif-file`, `/es/why-images-save-as-avif`, `/es/avif-vs-webp`, `/es/why-avif-to-png-is-larger`, `/es/avif-transparency`, `/es/animated-avif`).
 
 ## Project & Policies
 

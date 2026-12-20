@@ -1,9 +1,12 @@
 import type { Lang } from '../i18n/languages';
 import { es } from './es';
 import { extension } from './extension';
+import { animatedAvif } from './guides/animated-avif';
+import { transparency } from './guides/avif-transparency';
 import { avifVsWebp } from './guides/avif-vs-webp';
 import { howToOpenAvif } from './guides/how-to-open-avif-file';
 import { whatIsAvif } from './guides/what-is-avif';
+import { pngSize } from './guides/why-avif-to-png-is-larger';
 import { whySaveAsAvif } from './guides/why-images-save-as-avif';
 import { home } from './home';
 import { ja } from './ja';
@@ -17,7 +20,7 @@ export const COPY: Record<Lang, PageCopy> = {
     home,
     viewer,
     extension,
-    guides: { whatIsAvif, howToOpenAvif, whySaveAsAvif, avifVsWebp },
+    guides: { whatIsAvif, howToOpenAvif, whySaveAsAvif, avifVsWebp, pngSize, transparency, animatedAvif },
     tools: Object.fromEntries(tools.map((tool) => [tool.slug, tool])),
   },
   ja,
