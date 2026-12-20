@@ -30,3 +30,8 @@ Builds on `docs/specs/2026-12-07-seo-phase-2-wave-1.md` and `docs/specs/2026-12-
 ## Approval
 
 Approved by the owner on 2026-12-20 (Option A — 77 routes, plus full test verification and live production deploy with IndexNow).
+
+## Observed
+
+- 2026-12-20: deployed live to `https://avifbox.com` from commit `4715dbd`: `pnpm check` 0 errors, 0 warnings, 0 hints (210 files); `pnpm test` 413 passed (24 files); `pnpm build:extension` clean (1 decoder WASM, 0 encoders); `CI=1 pnpm test:e2e --workers=4` 286 passed and 16 skipped (the WebKit axe-only skips) across Chromium, Firefox, WebKit and the extension (after restoring `PRIVACY_UPDATED = '2026-12-06'` and re-verifying `AC-50` + `AC-116`, 10/10 passed).
+- `pnpm indexnow before`: "77 of 77 pages to tell IndexNow of after the upload". `pnpm exec wrangler deploy`: 82 files uploaded (51 already uploaded) as Cloudflare Version ID `18c89ff8-a317-4be5-b389-2fb907e85812`; `pnpm verify:live`: "133 files and 753 headers compared with dist/ — ok: the site serves this build, with the headers of \_headers, and plain HTTP leads to HTTPS"; `pnpm indexnow after`: "IndexNow was told of 77 pages (200: submitted)".
