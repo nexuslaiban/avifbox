@@ -106,8 +106,8 @@ const jsonLd = [
             {copy.rows.map(([aspect, left, right]) => (
               <tr>
                 <th scope="row">{aspect}</th>
-                <td>{left}</td>
-                <td>{right}</td>
+                <td set:html={left} />
+                <td set:html={right} />
               </tr>
             ))}
           </tbody>

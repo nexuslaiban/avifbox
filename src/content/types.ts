@@ -97,6 +97,8 @@ export interface HomeCopy {
   /** HTML; wrap the word to highlight in <em>. */
   h1: string;
   lede: string;
+  /** HTML: where the outputs live that this page's converter does not make. A paragraph of its own, or its links jump when the web font arrives (AC-29). */
+  otherOutputs: string;
   /** How the formats it takes read in the drop zone. */
   sourceLabel: string;
   convertersTitle: string;
@@ -213,6 +215,8 @@ export interface ExtensionCopy {
   sections: Section[];
   faq: Faq[];
   facts: [string, string][];
+  /** What it runs on, as its structured data says it. */
+  browserRequirements: string;
   appName: string;
 }
 
@@ -249,6 +253,7 @@ export interface AvifVsWebpCopy {
   tableLabel: string;
   tableCaption: string;
   tableColumns: [string, string];
+  /** [aspect, AVIF, WebP]; the two formats are HTML */
   rows: [string, string, string][];
   sections: Section[];
   pictureTitle: string;

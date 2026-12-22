@@ -7,7 +7,7 @@ export const whySaveAsAvif: WhySaveAsAvifCopy = {
     'Descubre por qué Chrome guarda imágenes en formato .avif incluso desde enlaces .jpg, cómo convertirlas al instante y cómo guardar PNG o JPG.',
   h1: 'Por qué las imágenes se guardan como <em>AVIF</em> y cómo solucionarlo',
   headline: 'Por qué las imágenes se guardan como AVIF — y cómo guardarlas en PNG o JPG',
-  lede: 'Hiciste clic derecho en una foto normal, pulsaste «Guardar imagen como…» y obtuviste un archivo .avif que Word, Photoshop o tu formulario rechazan. Conviértelo aquí mismo y evita que vuelva a pasarte.',
+  lede: 'Las imágenes se guardan como AVIF porque tu navegador indica a los sitios web que puede leer AVIF, y muchos servidores de imágenes envían una copia AVIF aunque el enlace termine en .jpg. Hiciste clic derecho en una foto normal, pulsaste «Guardar imagen como…» y obtuviste un archivo .avif que Word, Photoshop o tu formulario rechazan. Conviértelo aquí mismo y evita que vuelva a pasarte.',
   converterNoscript:
     'El convertidor necesita JavaScript porque es tu navegador el que convierte el archivo en tu propio dispositivo sin subirlo.',
   appsTitle: 'Programas que aún rechazan .avif y la solución más rápida',
@@ -56,7 +56,7 @@ export const whySaveAsAvif: WhySaveAsAvifCopy = {
       title: 'Cómo guardar imágenes de la web directamente en PNG o JPG',
       body: [
         'Ni Chrome, ni Edge, ni Firefox ni Safari tienen un ajuste nativo para «guardar siempre las imágenes como JPG». Cambiar a mano la extensión de <code>.avif</code> a <code>.jpg</code> en Windows o Finder tampoco sirve, porque los datos internos siguen comprimidos en AV1 y el programa que los abra marcará error.',
-        'La solución permanente más limpia en escritorio es un convertidor local en el menú contextual. Nuestra <a href="/extension">extensión de AVIFBox para Chrome</a> añade la opción de guardar como PNG o JPG al clic derecho y convierte la imagen en tu propio equipo sin subir nada.',
+        `La solución permanente más limpia en escritorio es un convertidor local en el menú contextual. Nuestra <a href="/extension">extensión de AVIFBox para Chrome</a> añade la opción de guardar como PNG o JPG al clic derecho y convierte la imagen en tu propio equipo sin subir nada. Instálala desde ${cite('chromeWebStore', 'Chrome Web Store')}.`,
       ],
     },
     {

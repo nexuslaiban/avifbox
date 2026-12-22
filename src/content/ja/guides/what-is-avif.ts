@@ -12,7 +12,7 @@ export const whatIsAvif: WhatIsAvifCopy = {
   shortAnswer: [
     'AVIFは<strong>AV1 Image File Format</strong>の略です。動画コーデックのAV1で圧縮した画像を、HEICと同じ種類のコンテナに収めています。言ってみれば、非常に高い効率で圧縮された1枚だけの動画フレームです。',
     `この形式は${cite('aom', 'Alliance for Open Media')}（Google、Apple、Microsoft、Mozilla、Netflix、Amazonなどが参加）によって${cite('avifSpec', '2019年2月に公開されました')}。ロイヤリティフリーであるため、主要ブラウザがすばやく採用しました。`,
-    'WebサイトがAVIFを使うのは通信量を減らせるからです。同じ見た目の画質なら、AVIFはJPGのおよそ半分のサイズになり、WebPよりも目に見えて小さくなります。',
+    `WebサイトがAVIFを使うのは通信量を減らせるからです。同じ見た目の画質なら、AVIFは${cite('avifSavings', 'JPGのおよそ半分のサイズ')}になり、WebPよりも目に見えて小さくなります。`,
   ],
   abilitiesTitle: 'AVIFでできること',
   abilitiesCaption: 'AVIFの基本仕様',

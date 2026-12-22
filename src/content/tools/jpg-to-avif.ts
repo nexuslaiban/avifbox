@@ -56,7 +56,7 @@ export const jpgToAvif: ToolPage = {
       id: 'why',
       title: 'Why convert JPG to AVIF',
       body: [
-        `${cite('avifSpec', 'AVIF')} stores a picture with the compression of the AV1 video codec. For photos that means a file roughly half the size of a JPG that looks the same, so pages load faster and use less data. That is why image-heavy sites, shops and portfolios serve AVIF to every browser that reads it.`,
+        `${cite('avifSpec', 'AVIF')} stores a picture with the compression of the AV1 video codec. For photos that means a file ${cite('avifSavings', 'roughly half the size of a JPG')} that looks the same, so pages load faster and use less data. That is why image-heavy sites, shops and portfolios serve AVIF to every browser that reads it.`,
         'The saving depends on the photo. Soft backgrounds, skies and skin shrink the most; busy, sharp detail such as foliage or gravel the least. A JPG that was already compressed hard has less to give.',
       ],
     },

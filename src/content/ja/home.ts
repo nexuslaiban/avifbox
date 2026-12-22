@@ -8,6 +8,8 @@ export const home: HomeCopy = {
     '無料のAVIF変換ツール。AVIF・WebP・JFIFをPNG・JPG・WebP・GIFへ、JPG・PNGをAVIFへブラウザで一括変換。アニメーション・HDR対応、アップロード不要。',
   h1: 'AVIF<em>変換ツール</em>',
   lede: 'AVIF・WebP・JFIFをPNG・JPG・WebP・GIFに変換でき、JPG・PNG・WebPからAVIFやWebPの作成にも対応。処理はお使いのブラウザで行われ、画像はアップロードされません。',
+  otherOutputs:
+    'WebPやGIFで保存するには、<a href="/avif-to-webp">AVIF→WebP変換</a>または<a href="/avif-to-gif">AVIF→GIF変換</a>をご利用ください。',
   sourceLabel: 'AVIF・JPG・PNG・WebP・JFIF',
   convertersTitle: '変換ツールを選ぶ',
   blurbs: {

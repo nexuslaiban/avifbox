@@ -10,7 +10,7 @@ export const avifVsWebp: AvifVsWebpCopy = {
   lede: 'Both AVIF and WebP beat JPEG and PNG on the modern web. Here is how they actually differ in file size, sharp detail, HDR, encoding speed and software support — and how to convert between them.',
   shortAnswerTitle: 'The short answer',
   shortAnswer: [
-    `<strong>AVIF</strong> (${cite('avifSpec', 'AV1 Image File Format')}) produces the smallest files — typically 20% to 35% smaller than ${cite('webp', 'WebP')} at the same visual quality — and supports 10- and 12-bit colour and HDR (PQ / HLG).`,
+    `<strong>AVIF</strong> (${cite('avifSpec', 'AV1 Image File Format')}) produces the smallest files — often noticeably smaller than ${cite('webp', 'WebP')} at the same visual quality — and supports 10- and 12-bit colour and HDR (PQ / HLG).`,
     '<strong>WebP</strong> encodes much faster, supports true lossless compression more efficiently for crisp UI graphics, and is accepted by slightly more CMS platforms, upload forms and desktop tools. On production websites, serving AVIF first with WebP as a fallback inside <code>&lt;picture&gt;</code> gives you both.',
   ],
   tableTitle: 'AVIF and WebP side by side',
@@ -19,7 +19,11 @@ export const avifVsWebp: AvifVsWebpCopy = {
   tableColumns: ['AVIF', 'WebP'],
   rows: [
     ['Underlying codec', 'AV1 (Alliance for Open Media, 2018)', 'VP8 / VP8L (Google, 2010)'],
-    ['Typical file size (photos)', 'Smallest — ~50% smaller than JPEG', '~25–35% smaller than JPEG'],
+    [
+      'Typical file size (photos)',
+      `Smallest — ${cite('avifSavings', '~50% smaller than JPEG')}`,
+      cite('webp', '25–34% smaller than JPEG'),
+    ],
     ['Transparency (alpha)', 'Yes — full 8/10/12-bit alpha', 'Yes — full 8-bit alpha'],
     ['True lossless mode', 'Supported, but often larger than WebP/PNG', 'Strong lossless mode (VP8L), beats PNG'],
     ['Bit depth & HDR', '8-, 10- and 12-bit; PQ & HLG HDR; wide gamut', '8-bit sRGB / SDR only'],
@@ -74,8 +78,7 @@ export const avifVsWebp: AvifVsWebpCopy = {
   faq: [
     {
       question: 'Is AVIF always smaller than WebP?',
-      answer:
-        'For lossy photos, almost always — usually 20% to 35% smaller at similar visual quality. For crisp lossless diagrams or tiny icons, lossless WebP can still be smaller and faster to encode.',
+      answer: `For lossy photos, usually. In ${cite('webpAvifTest', 'a 2020 test of 600 images')}, AVIF files were a median 50.3% smaller than JPEG and WebP files 31.5% smaller. For crisp lossless diagrams or tiny icons, lossless WebP can still be smaller and faster to encode.`,
     },
     {
       question: 'Does AVIF look better than WebP?',

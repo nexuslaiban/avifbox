@@ -50,7 +50,7 @@ export const jpgToAvif: ToolCopy = {
       id: 'why',
       title: 'Por qué convertir JPG a AVIF',
       body: [
-        `${cite('avifSpec', 'AVIF')} guarda la imagen con la compresión del códec de video AV1. En fotos, eso significa un archivo de más o menos la mitad de peso que un JPG que se ve igual, así que las páginas cargan más rápido y gastan menos datos. Por eso las webs con muchas imágenes, las tiendas y los portafolios sirven AVIF a todos los navegadores que lo leen.`,
+        `${cite('avifSpec', 'AVIF')} guarda la imagen con la compresión del códec de video AV1. En fotos, eso significa un archivo de ${cite('avifSavings', 'más o menos la mitad de peso que un JPG')} que se ve igual, así que las páginas cargan más rápido y gastan menos datos. Por eso las webs con muchas imágenes, las tiendas y los portafolios sirven AVIF a todos los navegadores que lo leen.`,
         'El ahorro depende de la foto. Los fondos suaves, los cielos y la piel son lo que más se reduce; el detalle nítido y recargado, como el follaje o la grava, lo que menos. Un JPG que ya está muy comprimido tiene menos margen.',
       ],
     },

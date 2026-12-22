@@ -2,7 +2,13 @@ import { SITE } from './site';
 import { SOURCES } from './sources';
 import type { Faq } from './types';
 
-const plain = (html: string): string => html.replace(/<[^>]+>/g, '');
+/** The text a reader gets from the HTML strings of the copy: tags gone, escaped characters as themselves. */
+const plain = (html: string): string =>
+  html
+    .replace(/<[^>]+>/g, '')
+    .replaceAll('&lt;', '<')
+    .replaceAll('&gt;', '>')
+    .replaceAll('&amp;', '&');
 
 /** The publisher of the site as one entity: every block that names it uses this `@id`. */
 const publisher = {

@@ -10,7 +10,7 @@ export const avifVsWebp: AvifVsWebpCopy = {
   lede: 'Tanto AVIF como WebP superan a JPEG y PNG en la web moderna. Aquí tienes sus diferencias reales en peso, nitidez, HDR, velocidad de codificación y compatibilidad, además de cómo convertir entre ambos.',
   shortAnswerTitle: 'La respuesta corta',
   shortAnswer: [
-    `<strong>AVIF</strong> (${cite('avifSpec', 'AV1 Image File Format')}) genera los archivos más pequeños —normalmente entre un 20 % y un 35 % más ligeros que ${cite('webp', 'WebP')} a igual calidad visual— y añade soporte para 10 y 12 bits de color y HDR (PQ / HLG).`,
+    `<strong>AVIF</strong> (${cite('avifSpec', 'AV1 Image File Format')}) genera los archivos más pequeños —a menudo claramente más ligeros que ${cite('webp', 'WebP')} a igual calidad visual— y añade soporte para 10 y 12 bits de color y HDR (PQ / HLG).`,
     '<strong>WebP</strong> codifica mucho más rápido, brilla en compresión sin pérdida para gráficos de interfaz nítidos y cuenta con una aceptación ligeramente mayor en CMS, formularios y programas de escritorio. En un sitio web en producción, servir AVIF primero y WebP como respaldo dentro de <code>&lt;picture&gt;</code> te da lo mejor de ambos.',
   ],
   tableTitle: 'AVIF y WebP cara a cara',
@@ -19,7 +19,11 @@ export const avifVsWebp: AvifVsWebpCopy = {
   tableColumns: ['AVIF', 'WebP'],
   rows: [
     ['Códec base', 'AV1 de Alliance for Open Media (2018)', 'VP8 / VP8L de Google (2010)'],
-    ['Tamaño típico en fotos', 'El menor: ~50 % más ligero que JPEG', '~25–35 % más ligero que JPEG'],
+    [
+      'Tamaño típico en fotos',
+      `El menor: ${cite('avifSavings', '~50 % más ligero que JPEG')}`,
+      cite('webp', '25–34 % más ligero que JPEG'),
+    ],
     ['Transparencia (alfa)', 'Sí: alfa completo de 8/10/12 bits', 'Sí: alfa completo de 8 bits'],
     [
       'Modo sin pérdida real',
@@ -78,8 +82,7 @@ export const avifVsWebp: AvifVsWebpCopy = {
   faq: [
     {
       question: '¿AVIF pesa siempre menos que WebP?',
-      answer:
-        'En fotografías con pérdida casi siempre: suele ocupar entre un 20 % y un 35 % menos a calidad equivalente. En diagramas nítidos sin pérdida o iconos muy pequeños, WebP sin pérdida puede resultar más ligero y rápido.',
+      answer: `En fotografías con pérdida, normalmente sí. En ${cite('webpAvifTest', 'una prueba de 2020 con 600 imágenes')}, la reducción mediana frente a JPEG fue del 50,3 % con AVIF y del 31,5 % con WebP. En diagramas nítidos sin pérdida o iconos muy pequeños, WebP sin pérdida puede resultar más ligero y rápido.`,
     },
     {
       question: '¿AVIF se ve mejor que WebP?',

@@ -8,9 +8,9 @@ plain static bundle with no backend.
 Live at **[avifbox.com](https://avifbox.com)**.
 
 The same engine is also a browser extension: right-click an image on any page and save it as PNG or
-JPG. It lives in [`extension/`](extension/README.md) — submitted to the Chrome Web Store (review
-pending), with unpacked zip builds published on
-[GitHub Releases](https://github.com/nexuslaiban/avifbox/releases).
+JPG. It lives in [`extension/`](extension/README.md) and is published in the
+[Chrome Web Store](https://chromewebstore.google.com/detail/boaelbdkojlegebpciinigljpgdiagfh), with unpacked
+zip builds on [GitHub Releases](https://github.com/nexuslaiban/avifbox/releases).
 
 ## What it does
 

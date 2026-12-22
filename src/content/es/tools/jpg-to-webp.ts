@@ -29,7 +29,7 @@ export const jpgToWebp: ToolCopy = {
     rows: [
       ['Lanzamiento', '1992', '2010 (Google)'],
       ['Compresión', 'Bloques DCT con pérdida', 'Predicción VP8 con pérdida y menos artefactos de bloque'],
-      ['Tamaño al mismo aspecto', 'Referencia', 'Normalmente entre un 25 % y un 35 % más ligero'],
+      ['Tamaño al mismo aspecto', 'Referencia', 'Normalmente entre un 25 % y un 34 % más ligero'],
       ['Transparencia', 'No', 'Sí (canal alfa completo)'],
       ['Soporte en navegadores', 'Compatible en todas partes', 'Más del 97 % de los navegadores en uso'],
       ['CMS y tiendas online', 'Compatible en todas partes', 'Ampliamente admitido por WordPress, Shopify y CDN'],
@@ -41,7 +41,7 @@ export const jpgToWebp: ToolCopy = {
       id: 'why',
       title: 'Por qué convertir JPG a WebP',
       body: [
-        `${cite('webp', 'WebP')} nació para sustituir las fotos JPEG pesadas en la web. Con una calidad visual equivalente, una foto WebP suele pesar entre un 25 % y un 35 % menos que un JPG, reduciendo el tráfico móvil y acelerando la carga sin montar flujos complejos de compilación.`,
+        `${cite('webp', 'WebP')} nació para sustituir las fotos JPEG pesadas en la web. Con una calidad visual equivalente, una foto WebP suele pesar entre un 25 % y un 34 % menos que un JPG, reduciendo el tráfico móvil y acelerando la carga sin montar flujos complejos de compilación.`,
         `Con el ${cite('caniuseWebp', 'soporte de WebP en navegadores')} presente en todas las versiones actuales de Chrome, Safari, Firefox y Edge, blogs, tiendas y documentación pueden servir WebP directamente y cumplir las auditorías de formatos modernos.`,
       ],
     },
@@ -80,7 +80,7 @@ export const jpgToWebp: ToolCopy = {
     {
       question: '¿Cuánto menos ocupa WebP que JPG?',
       answer:
-        'Normalmente entre un 25 % y un 35 % menos a igualdad de aspecto visual, según la foto y cuánto estuviera comprimido el JPG original. Cada fila muestra el tamaño real medido.',
+        'Normalmente entre un 25 % y un 34 % menos a igualdad de aspecto visual, según la foto y cuánto estuviera comprimido el JPG original. Cada fila muestra el tamaño real medido.',
     },
     {
       question: '¿Es gratis convertir JPG a WebP?',

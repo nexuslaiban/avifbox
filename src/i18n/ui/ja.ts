@@ -47,7 +47,7 @@ export const ja: UiMessages = {
       'このブラウザには、変換ツールに必要な機能が一部ありません。ブラウザを更新するか、最新のChrome、Edge、Firefox、Safariをお使いください。',
     perBatch: '1回{count}ファイルまで',
     perFile: '1ファイル{mb} MBまで',
-    animated: 'アニメーションAVIFに対応、フレームを選べます',
+    animated: 'アニメーション{format}に対応、フレームを選べます',
     onDevice: 'お使いの端末で変換、アップロードなし',
     trySample: '手元にファイルがなければ、サンプルでお試しください：',
     sampleFailed: 'サンプルを読み込めませんでした。接続を確認して、もう一度お試しください。',
@@ -87,7 +87,7 @@ export const ja: UiMessages = {
     webpHint: 'ほとんどの写真やWebグラフィックには85が適しており、塗りつぶさない限り透過も保たれます。',
     gifOutput: 'GIF出力',
     gifHint:
-      'フレームごとに最大256色（GIF89a）。アニメーションAVIFは1つの動くGIFに、静止画は1フレームのGIFになります。',
+      'フレームごとに最大256色（GIF89a）。アニメーション{format}は1つの動くGIFに、静止画は1フレームのGIFになります。',
     jpegInput: 'JPG・JFIFの入力',
     keep: '元のデータのまま',
     keepHint: '劣化なし。同じ画像データを.jpgとして保存。',

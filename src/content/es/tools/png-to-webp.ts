@@ -32,7 +32,7 @@ export const pngToWebp: ToolCopy = {
       [
         'Peso con transparencia',
         'Referencia: suele ser varias veces mayor',
-        'Normalmente entre un 60 % y un 85 % más ligero a calidad 85',
+        'Normalmente mucho más ligero a calidad 85',
       ],
       ['Transparencia', 'Canal alfa completo de 8 bits', 'Canal alfa completo de 8 bits'],
       ['Soporte en navegadores', 'Compatible en todas partes', 'Más del 97 % de los navegadores en uso'],
@@ -50,7 +50,7 @@ export const pngToWebp: ToolCopy = {
       title: 'Por qué convertir PNG a WebP',
       body: [
         `${cite('pngSpec', 'PNG')} guarda cada píxel sin pérdida, por lo que resulta ideal como copia maestra de edición pero demasiado pesado como recurso directo en una página web. Los recortes de producto transparentes, ilustraciones y capturas de pantalla en alta densidad suelen superar varios megabytes en PNG y frenan el tiempo de carga principal.`,
-        `Pasar a ${cite('webp', 'WebP')} mantiene el canal alfa completo y reduce la mayoría de los PNG transparentes entre un 60 % y un 85 %. Como el ${cite('caniuseWebp', 'soporte de WebP en navegadores')} ya cubre Chrome, Safari, Firefox y Edge en escritorio y móvil, puedes sustituir PNG pesados directamente en tiendas y sitios modernos.`,
+        `Pasar a ${cite('webp', 'WebP')} mantiene el canal alfa completo y reduce mucho el peso de la mayoría de los PNG transparentes. Como el ${cite('caniuseWebp', 'soporte de WebP en navegadores')} ya cubre Chrome, Safari, Firefox y Edge en escritorio y móvil, puedes sustituir PNG pesados directamente en tiendas y sitios modernos.`,
       ],
     },
     {
@@ -93,7 +93,7 @@ export const pngToWebp: ToolCopy = {
     {
       question: '¿Cuánto menos pesa WebP que PNG?',
       answer:
-        'Las fotos, ilustraciones y recortes de producto con transparencia suelen reducirse entre un 60 % y un 85 % a calidad 85. Los iconos planos con pocos colores bajan menos, y verás el tamaño real de cada archivo al instante.',
+        'Las fotos, ilustraciones y recortes de producto con transparencia suelen pesar mucho menos a calidad 85. Los iconos planos con pocos colores bajan menos, y verás el tamaño real de cada archivo al instante.',
     },
     {
       question: '¿La conversión de PNG a WebP tiene pérdida?',
@@ -103,7 +103,7 @@ export const pngToWebp: ToolCopy = {
     {
       question: '¿Conviene usar PNG a WebP o PNG a AVIF?',
       answer:
-        'Elige WebP cuando busques rapidez y máxima compatibilidad con paneles CMS y aplicaciones. Elige <a href="/png-to-avif">PNG a AVIF</a> cuando importe rascar ese 20–30 % adicional de ahorro.',
+        'Elige WebP cuando busques rapidez y máxima compatibilidad con paneles CMS y aplicaciones. Elige <a href="/png-to-avif">PNG a AVIF</a> cuando importe ahorrar hasta el último byte.',
     },
     {
       question: '¿Funciona PNG a WebP en Safari?',

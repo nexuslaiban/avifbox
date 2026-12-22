@@ -6,11 +6,11 @@ export const pngSize: ExampleGuideCopy = {
   description:
     'Compare one AVIF photo with two PNG exports. See why the file grows, what lossless means and how to meet an upload limit without spoiling the picture.',
   h1: 'Why does <em>AVIF</em> get bigger as PNG?',
-  lede: 'A photo can grow tenfold on the way to PNG and still have exactly the same dimensions. The extra bytes tell you how the pixels were saved. They can’t bring back detail the camera or an earlier export left out.',
+  lede: 'The PNG is bigger because AVIF is usually lossy, while PNG stores every pixel. A photo can grow tenfold on the way to PNG and still have exactly the same dimensions. The extra bytes tell you how the pixels were saved. They can’t bring back detail the camera or an earlier export left out.',
   sections: [
     {
       id: 'photo',
-      title: 'One photo, three files',
+      title: 'The same photo as one AVIF and two PNGs',
       body: [
         'Try the Earthrise photo. Open the original in the <a href="/avif-viewer">AVIF viewer</a> and check its dimensions. Both PNGs measure the same 1280 × 852 pixels. Compare their file sizes, then look closely at the clouds and the grey surface of the Moon.',
         'This <a href="/what-is-avif">AVIF</a> uses lossy compression. When the photo was saved, the encoder could discard small differences in colour to save space. A <strong>Truecolor</strong> PNG has to reproduce every colour in the decoded picture, down to the slight variation between two neighbouring grey pixels.',

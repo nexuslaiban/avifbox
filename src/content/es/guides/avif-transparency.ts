@@ -10,7 +10,7 @@ export const transparency: ExampleGuideCopy = {
   sections: [
     {
       id: 'sticker',
-      title: 'Mira a través de la cinta',
+      title: 'Cómo funciona la transparencia en un AVIF',
       body: [
         `Fíjate en la pegatina. En las esquinas se distingue bien la cuadrícula. Bajo la cinta se ve más tenue y la etiqueta roja la tapa por completo. La ${cite('avifSpec', 'información alfa del AVIF')} determina cuánto se ve del fondo a través de cada píxel.`,
         'Descarga el AVIF de ejemplo y ábrelo en el <a href="/avif-viewer">visor AVIF</a>. Mira dentro de la imagen, sobre todo bajo la sombra. En el margen que rodea la imagen también hay una cuadrícula, incluso cuando abres una foto opaca.',

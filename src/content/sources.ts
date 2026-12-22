@@ -20,7 +20,12 @@ export const SOURCES = {
   libavif: 'https://github.com/AOMediaCodec/libavif',
   /** ITU-T T.871, the JPEG File Interchange Format as a standard. */
   jfif: 'https://www.itu.int/rec/T-REC-T.871',
+  /** Google's WebP page: lossy WebP is 25–34% smaller than a comparable JPEG. It does not mention AVIF. */
   webp: 'https://developers.google.com/speed/webp',
+  /** Chrome's own guide to AVIF: "greater than 50% savings vs. JPEG", depending on content, settings and quality. */
+  avifSavings: 'https://web.dev/articles/compress-images-avif',
+  /** 600 images at equal DSSIM, July 2020: median reduction against JPEG 50.3% (AVIF) and 31.5% (WebP). */
+  webpAvifTest: 'https://www.ctrl.blog/entry/webp-avif-comparison/',
   /** WebP browser support across Chrome, Firefox, Safari and Edge. */
   caniuseWebp: 'https://caniuse.com/webp',
   /** The GIF89a specification (CompuServe, 1990). */
@@ -40,6 +45,8 @@ export const SOURCES = {
   cloudflareNel: 'https://developers.cloudflare.com/network-error-logging/',
   /** The repository this site is built from: public since 2026-11-16, AGPL-3.0-only. */
   sourceCode: 'https://github.com/nexuslaiban/avifbox',
+  /** The extension's listing, seen public on 2026-12-23. The address without a name in it redirects to the full one. */
+  chromeWebStore: 'https://chromewebstore.google.com/detail/boaelbdkojlegebpciinigljpgdiagfh',
   /** GitHub Releases hosting the built browser extension zip archives. */
   extensionReleases: 'https://github.com/nexuslaiban/avifbox/releases',
 } as const;

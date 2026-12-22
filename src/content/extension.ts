@@ -11,8 +11,8 @@ export const extension: ExtensionCopy = {
   label: { kind: 'Extension', name: 'Chrome MV3', platform: 'On your device' },
   statusTitle: 'Install the extension',
   statusBody: [
-    '<strong>AVIFBox – Save image as PNG or JPG</strong> has been submitted to the Chrome Web Store and is currently waiting for store review.',
-    `While review is pending, you can install it right now from ${cite('extensionReleases', 'GitHub Releases')} (unpacked zip, Manifest V3, Chrome 116+) or audit every line of code in the ${cite('sourceCode', 'AGPL-3.0 repository')}.`,
+    `<strong>AVIFBox – Save image as PNG or JPG</strong> is available in the ${cite('chromeWebStore', 'Chrome Web Store')}.`,
+    `You can also install it from ${cite('extensionReleases', 'GitHub Releases')} (unpacked zip, Manifest V3, Chrome 116+) or audit every line of code in the ${cite('sourceCode', 'AGPL-3.0 repository')}.`,
   ],
   howToTitle: 'How it works once installed',
   steps: [
@@ -93,13 +93,12 @@ export const extension: ExtensionCopy = {
   faq: [
     {
       question: 'Does the extension work on Edge, Brave, Arc or Vivaldi?',
-      answer:
-        'Yes. Any Chromium-based desktop browser running Chromium 116 or newer can load the Manifest V3 zip from GitHub Releases (and install from the Chrome Web Store once review finishes).',
+      answer: `Yes. Any Chromium-based desktop browser running Chromium 116 or newer can install it from the ${cite('chromeWebStore', 'Chrome Web Store')} or load the Manifest V3 zip from GitHub Releases.`,
     },
     {
       question: 'Why does the extension ask for access to all websites (<all_urls>)?',
       answer:
-        'Because images on the web are usually served from separate CDN hosts, not the page’s own domain. Chrome requires <all_urls> so the extension can fetch the bytes of whichever image you right-click. It never runs on pages until you click the menu item.',
+        'Because images on the web are usually served from separate CDN hosts, not the page’s own domain. Chrome requires &lt;all_urls&gt; so the extension can fetch the bytes of whichever image you right-click. It never runs on pages until you click the menu item.',
     },
     {
       question: 'Can it convert images I already downloaded to my computer?',
@@ -121,5 +120,6 @@ export const extension: ExtensionCopy = {
     ['Processing', '100% local in a short-lived offscreen document — zero uploads'],
     ['Content scripts', 'None — nothing injected into web pages'],
   ],
+  browserRequirements: 'Requires Chrome 116 or later, or another Chromium-based desktop browser',
   appName: 'Save Image as PNG or JPG Extension',
 };

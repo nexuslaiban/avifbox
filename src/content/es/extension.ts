@@ -11,8 +11,8 @@ export const extension: ExtensionCopy = {
   label: { kind: 'Extensión', name: 'Chrome MV3', platform: 'En tu dispositivo' },
   statusTitle: 'Instalar la extensión',
   statusBody: [
-    '<strong>La extensión de AVIFBox</strong> (para guardar imágenes como PNG o JPG) ya fue enviada a Chrome Web Store y actualmente espera la revisión de la tienda.',
-    `Mientras termina la revisión, puedes instalar ahora mismo el paquete listo para usar desde ${cite('extensionReleases', 'GitHub Releases')} (zip descomprimido, Manifest V3, Chrome 116+) o revisar cada línea en el ${cite('sourceCode', 'repositorio AGPL-3.0')}.`,
+    `<strong>La extensión de AVIFBox</strong> (para guardar imágenes como PNG o JPG) está disponible en ${cite('chromeWebStore', 'Chrome Web Store')}.`,
+    `También puedes instalar el paquete listo para usar desde ${cite('extensionReleases', 'GitHub Releases')} (zip descomprimido, Manifest V3, Chrome 116+) o revisar cada línea en el ${cite('sourceCode', 'repositorio AGPL-3.0')}.`,
   ],
   howToTitle: 'Cómo funciona una vez instalada',
   steps: [
@@ -93,13 +93,12 @@ export const extension: ExtensionCopy = {
   faq: [
     {
       question: '¿Funciona en Edge, Brave, Arc o Vivaldi?',
-      answer:
-        'Sí. Cualquier navegador de escritorio basado en Chromium 116 o superior puede cargar el paquete Manifest V3 desde GitHub Releases (e instalarla desde Chrome Web Store en cuanto finalice la revisión).',
+      answer: `Sí. Cualquier navegador de escritorio basado en Chromium 116 o superior puede instalarla desde ${cite('chromeWebStore', 'Chrome Web Store')} o cargar el paquete Manifest V3 desde GitHub Releases.`,
     },
     {
       question: '¿Por qué pide permiso para todos los sitios web (<all_urls>)?',
       answer:
-        'Porque las imágenes web casi siempre residen en servidores CDN externos distintos al dominio de la página. Chrome exige <all_urls> para poder leer los bytes de la imagen en la que haces clic. Nunca actúa en ninguna página hasta que usas el menú.',
+        'Porque las imágenes web casi siempre residen en servidores CDN externos distintos al dominio de la página. Chrome exige &lt;all_urls&gt; para poder leer los bytes de la imagen en la que haces clic. Nunca actúa en ninguna página hasta que usas el menú.',
     },
     {
       question: '¿Sirve para imágenes que ya descargué en mi ordenador?',
@@ -121,5 +120,6 @@ export const extension: ExtensionCopy = {
     ['Procesamiento', '100 % local en un documento oculto temporal, sin subidas'],
     ['Scripts de contenido', 'Ninguno: no inyecta código en las páginas web'],
   ],
+  browserRequirements: 'Requiere Chrome 116 o posterior, u otro navegador de escritorio basado en Chromium',
   appName: 'Extensión Guardar imagen como PNG o JPG',
 };

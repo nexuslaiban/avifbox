@@ -7,7 +7,7 @@ export const whySaveAsAvif: WhySaveAsAvifCopy = {
     'Why Chrome and websites save images as .avif even from .jpg links, how to convert them locally in seconds, and how to save PNG or JPG instead.',
   h1: 'Why images save as <em>AVIF</em> — and how to fix it',
   headline: 'Why images save as AVIF — and how to save PNG or JPG instead',
-  lede: 'You right-clicked a normal photo, hit “Save image as…”, and ended up with a .avif file that Word, Photoshop or your upload form refuses. Convert it right here, then stop it happening again.',
+  lede: 'Images save as AVIF because your browser tells websites it can read AVIF, so many image servers send an AVIF copy even when the link ends in .jpg. You right-clicked a normal photo, hit “Save image as…”, and ended up with a .avif file that Word, Photoshop or your upload form refuses. Convert it right here, then stop it happening again.',
   converterNoscript:
     'The converter needs JavaScript, because your browser converts the file on your own device without uploading it.',
   appsTitle: 'Apps that still reject .avif — and the fastest fix',
@@ -60,7 +60,7 @@ export const whySaveAsAvif: WhySaveAsAvifCopy = {
       title: 'How to save web images directly as PNG or JPG',
       body: [
         'Chrome, Edge, Firefox and Safari have no built-in setting to “always save images as JPG”. Changing the filename from <code>.avif</code> to <code>.jpg</code> in Windows Explorer or Finder also fails, because the bytes inside are still AV1-compressed — renaming only tricks the icon, not the program opening it.',
-        'The cleanest permanent fix on desktop is a local right-click converter. Our open-source <a href="/extension">AVIFBox Chrome extension</a> adds <strong>Save image as PNG or JPG</strong> directly to Chrome’s context menu and converts the image on your own computer with zero uploads.',
+        `The cleanest permanent fix on desktop is a local right-click converter. Our open-source <a href="/extension">AVIFBox Chrome extension</a> adds <strong>Save image as PNG or JPG</strong> directly to Chrome’s context menu and converts the image on your own computer with zero uploads. Install it from the ${cite('chromeWebStore', 'Chrome Web Store')}.`,
       ],
     },
     {

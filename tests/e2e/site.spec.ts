@@ -2,10 +2,12 @@ import { expect, test, type Page } from '@playwright/test';
 import { existsSync, readFileSync, statSync } from 'node:fs';
 import { dirname, join } from 'node:path';
 import { fileURLToPath } from 'node:url';
+import { COPY } from '../../src/content/copy';
 import { lastmodOf } from '../../src/content/dates';
 import { SOURCES } from '../../src/content/sources';
 import { TEMPLATES, UI } from '../../src/i18n/catalogs';
 import { TRANSLATED, localPath, type Lang } from '../../src/i18n/languages';
+import { say } from '../../src/i18n/say';
 import { PNG } from 'pngjs';
 import { formatBytes } from '../../src/ui/format';
 import {
@@ -463,7 +465,9 @@ test.describe('site structure', () => {
     // Both pages that say what the site is say that it makes AVIF files too.
     for (const path of ['/', '/about']) {
       await page.goto(path);
-      await expect(page.locator('main .lede, .lede').first(), path).toContainText(/\b(encode|create)\b[^.]*\bAVIF\b/);
+      await expect(page.locator('main .lede, .lede').first(), path).toContainText(
+        /\b(encode|create|make)\b[^.]*\bAVIF\b/,
+      );
     }
   });
 
@@ -537,9 +541,129 @@ test.describe('site structure', () => {
       const entries = await page.locator('#permissions tbody th code').allTextContents();
       expect(entries, own).toEqual(expectedEntries);
       expect(await externalLinks(page), own).toContain(SOURCES.extensionReleases);
+      // AC-132: in the store, said where the visitor looks for it.
+      await expect(page.locator(`#status a[href="${SOURCES.chromeWebStore}"]`), own).toHaveCount(1);
+      await expect(page.locator(`#faq a[href="${SOURCES.chromeWebStore}"]`), own).toHaveCount(1);
+      // AC-133: the literal text, not a tag the browser drops.
+      await expect(page.locator('#faq dd').filter({ hasText: '<all_urls>' }), own).toHaveCount(1);
+      // AC-134: what the extension runs on, not what the converters do.
+      expect(
+        data.find((block) => block['@type'] === 'SoftwareApplication'),
+        own,
+      ).toMatchObject({
+        operatingSystem: 'Windows, macOS, Linux, ChromeOS',
+        browserRequirements: COPY[lang].extension.browserRequirements,
+      });
       // The privacy policy is English only, so every language is sent to the same address.
       await expect(page.locator('main a[href="/privacy#extension"]').first(), own).toBeVisible();
       await expect(page.locator(`footer a[href="${own}"]:not(.footer-langs a)`), own).toHaveCount(1);
+    }
+  });
+
+  test('AC-132 no page says the extension waits for a review, and the guide on saving links to the store', async ({
+    page,
+  }) => {
+    for (const path of ALL) {
+      await page.goto(path);
+      const text = (await page.locator('main').textContent()) ?? '';
+      expect(text, path).not.toMatch(/store review|review is pending|審査|espera la revisión|finalice la revisión/i);
+    }
+    for (const lang of ['en', 'ja', 'es'] as const) {
+      const own = localPath(lang, '/why-images-save-as-avif');
+      await page.goto(own);
+      await expect(page.locator(`#save-as-jpg a[href="${SOURCES.chromeWebStore}"]`), own).toHaveCount(1);
+    }
+  });
+
+  test('AC-135 the sizes of AVIF and WebP carry their source, and a figure without one is gone', async ({ page }) => {
+    for (const lang of ['en', 'ja', 'es'] as const) {
+      const main = page.locator('main');
+      const versus = localPath(lang, '/avif-vs-webp');
+      await page.goto(versus);
+      await expect(main, versus).not.toContainText(/20\s?%? ?(?:to|–|〜|y un) ?35/);
+      await expect(page.locator(`#compared td a[href="${SOURCES.avifSavings}"]`), versus).toContainText('50');
+      await expect(page.locator(`#compared td a[href="${SOURCES.webp}"]`), versus).toContainText(/25[–〜]34/);
+      const tested = page.locator('#faq dd').filter({ has: page.locator(`a[href="${SOURCES.webpAvifTest}"]`) });
+      await expect(tested, versus).toContainText(/50[.,]3/);
+      await expect(tested, versus).toContainText(/31[.,]5/);
+
+      for (const path of ['/what-is-avif', '/jpg-to-avif'].map((english) => localPath(lang, english))) {
+        await page.goto(path);
+        await expect(page.locator(`main .prose a[href="${SOURCES.avifSavings}"]`), path).toHaveCount(1);
+      }
+
+      const png = localPath(lang, '/png-to-webp');
+      await page.goto(png);
+      // Browser support is a share of browsers, not a size.
+      const figures = ((await main.textContent()) ?? '').match(/\d+\s?%/g) ?? [];
+      expect(
+        figures.filter((figure) => !figure.startsWith('97')),
+        png,
+      ).toEqual([]);
+
+      const jpg = localPath(lang, '/jpg-to-webp');
+      await page.goto(jpg);
+      await expect(main, jpg).not.toContainText(/25\s?%? ?(?:–|〜|y un) ?35/);
+      await expect(main, jpg).toContainText(/25\s?%? ?(?:–|〜|y un) ?34/);
+    }
+  });
+
+  test('AC-136 the drop zone names the format of the page that can move, and says nothing where none can', async ({
+    page,
+  }) => {
+    const moving = (path: string) =>
+      /^\/(avif|webp|png)-to-/
+        .exec(path)?.[1]
+        .replace('webp', 'WebP')
+        .replace(/^(avif|png)$/, (name) => name.toUpperCase());
+    for (const lang of ['en', 'ja', 'es'] as const) {
+      const { animated, onDevice } = UI[lang].converter;
+      for (const path of ['/', ...TOOLS]) {
+        const own = localPath(lang, path);
+        await page.goto(own);
+        const facts = await page.locator('.cv-facts li').allTextContents();
+        const format = path === '/' ? 'AVIF' : moving(path);
+        expect(facts.slice(2), own).toEqual([...(format ? [say(lang, animated, { format })] : []), onDevice]);
+      }
+      for (const [path, format] of [
+        ['/webp-to-gif', 'WebP'],
+        ['/avif-to-gif', 'AVIF'],
+      ]) {
+        const own = localPath(lang, path);
+        await page.goto(own);
+        await expect(page.locator('.cv-core'), own).toContainText(say(lang, UI[lang].settings.gifHint, { format }));
+      }
+    }
+  });
+
+  test('AC-137 the home page and /about say where WebP, GIF and animated PNG come from', async ({ page }) => {
+    for (const lang of ['en', 'ja', 'es'] as const) {
+      await page.goto(localPath(lang, '/'));
+      for (const target of ['/avif-to-webp', '/avif-to-gif'])
+        await expect(page.locator(`.lede a[href="${localPath(lang, target)}"]`), `${lang}: ${target}`).toHaveCount(1);
+    }
+    await page.goto('/about');
+    await expect(page.locator('.lede')).toContainText(/GIF or animated PNG/);
+    for (const target of ['gif', 'apng', 'webp']
+      .map((to) => `/avif-to-${to}`)
+      .concat(['/webp-to-gif', '/jpg-to-webp', '/png-to-webp']))
+      await expect(page.locator(`#what a[href="${target}"]`), target).toHaveCount(1);
+  });
+
+  test('AC-138 two guides open with the answer, and three name what their first section explains', async ({ page }) => {
+    await page.goto('/why-images-save-as-avif');
+    await expect(page.locator('.lede')).toHaveText(
+      /^Images save as AVIF because your browser tells websites it can read/,
+    );
+    await page.goto('/why-avif-to-png-is-larger');
+    await expect(page.locator('.lede')).toHaveText(/^The PNG is bigger because AVIF is usually lossy/);
+    for (const [path, heading] of [
+      ['/animated-avif', 'How to see every frame of an animated AVIF'],
+      ['/avif-transparency', 'How transparency works in an AVIF'],
+      ['/why-avif-to-png-is-larger', 'The same photo as one AVIF and two PNGs'],
+    ]) {
+      await page.goto(path);
+      await expect(page.locator('article h2').first(), path).toHaveText(heading);
     }
   });
 

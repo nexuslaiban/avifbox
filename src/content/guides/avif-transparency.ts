@@ -10,7 +10,7 @@ export const transparency: ExampleGuideCopy = {
   sections: [
     {
       id: 'sticker',
-      title: 'Look through the tape',
+      title: 'How transparency works in an AVIF',
       body: [
         `Look at the sticker. Around the corners you can see the chequerboard clearly. Under the tape the squares are fainter. The red label hides them. All three effects come from the ${cite('avifSpec', 'alpha information in AVIF')}, which controls how much of the background shows through each pixel.`,
         'Download the sample AVIF and open it in the <a href="/avif-viewer">AVIF viewer</a>. Look inside the picture, especially under the shadow. The empty space outside the picture also shows a chequerboard, even for an opaque photo.',

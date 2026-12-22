@@ -35,7 +35,7 @@ export const jpgToWebp: ToolPage = {
     rows: [
       ['Introduced', '1992', '2010, Google'],
       ['Compression', 'Lossy DCT blocks', 'Lossy VP8 prediction — fewer block artefacts'],
-      ['File size at the same look', 'Reference', 'Typically 25–35% smaller'],
+      ['File size at the same look', 'Reference', 'Typically 25–34% smaller'],
       ['Transparency', 'No', 'Yes (full alpha)'],
       ['Browser support', 'Universal', 'Over 97% of browsers in use'],
       ['CMS and storefronts', 'Universal', 'Widely accepted by WordPress, Shopify and CDNs'],
@@ -47,7 +47,7 @@ export const jpgToWebp: ToolPage = {
       id: 'why',
       title: 'Why convert JPG to WebP',
       body: [
-        `${cite('webp', 'WebP')} was built to replace heavy JPEG photos on the web. At comparable visual quality, a WebP photo is typically 25–35% smaller than a JPG, cutting page weight and improving load speed on mobile connections without requiring a complex build pipeline.`,
+        `${cite('webp', 'WebP')} was built to replace heavy JPEG photos on the web. At comparable visual quality, a WebP photo is typically 25–34% smaller than a JPG, cutting page weight and improving load speed on mobile connections without requiring a complex build pipeline.`,
         `With ${cite('caniuseWebp', 'WebP browser support')} now universal across current Chrome, Safari, Firefox and Edge releases, most blogs, shops and documentation sites can serve WebP images directly and satisfy PageSpeed image format checks.`,
       ],
     },
@@ -86,7 +86,7 @@ export const jpgToWebp: ToolPage = {
     {
       question: 'How much smaller is WebP than JPG?',
       answer:
-        'Typically 25–35% smaller at the same visual quality, depending on the photo and how heavily the original JPG was compressed. Every row displays the real measured file size.',
+        'Typically 25–34% smaller at the same visual quality, depending on the photo and how heavily the original JPG was compressed. Every row displays the real measured file size.',
     },
     {
       question: 'Is it free to convert JPG to WebP?',

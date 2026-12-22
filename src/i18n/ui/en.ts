@@ -54,7 +54,8 @@ export const en = {
       'This browser is missing features the converter needs. Please update it, or use a current Chrome, Edge, Firefox or Safari.',
     perBatch: 'Up to {count} files per batch',
     perFile: '{mb} MB per file',
-    animated: 'Animated AVIF supported — pick frames',
+    /** `{format}` is the format of the page that can move; the line is left out where none can. */
+    animated: 'Animated {format} supported — pick frames',
     onDevice: 'Converted on your device, never uploaded',
     trySample: 'No file at hand? Try a sample:',
     sampleFailed: 'The sample could not be loaded. Check your connection and try again.',
@@ -94,7 +95,7 @@ export const en = {
     webpHint: '85 suits most photos and web graphics, with transparency kept unless filled.',
     gifOutput: 'GIF output',
     gifHint:
-      '256 colours per frame (GIF89a). Animated AVIF becomes one animated GIF; stills become a single-frame GIF.',
+      '256 colours per frame (GIF89a). Animated {format} becomes one animated GIF; stills become a single-frame GIF.',
     jpegInput: 'JPG and JFIF input',
     keep: 'Keep original',
     keepHint: 'Lossless: the same image data, saved as .jpg.',

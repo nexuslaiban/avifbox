@@ -50,7 +50,7 @@ export const es: UiMessages = {
       'A este navegador le faltan funciones que el convertidor necesita. Actualízalo o usa una versión actual de Chrome, Edge, Firefox o Safari.',
     perBatch: 'Hasta {count} archivos por lote',
     perFile: '{mb} MB por archivo',
-    animated: 'Admite AVIF animado: elige los fotogramas',
+    animated: 'Admite {format} animado: elige los fotogramas',
     onDevice: 'Se convierte en tu dispositivo, nunca se sube',
     trySample: '¿No tienes un archivo a mano? Prueba con un ejemplo:',
     sampleFailed: 'No se pudo cargar el ejemplo. Comprueba tu conexión e inténtalo de nuevo.',
@@ -90,7 +90,7 @@ export const es: UiMessages = {
     webpHint: '85 va bien para la mayoría de fotos y gráficos web, y conserva la transparencia salvo que la rellenes.',
     gifOutput: 'Salida GIF',
     gifHint:
-      'Hasta 256 colores por fotograma (GIF89a). Un AVIF animado sale como un solo GIF animado; una imagen fija, como un GIF de un fotograma.',
+      'Hasta 256 colores por fotograma (GIF89a). Un {format} animado sale como un solo GIF animado; una imagen fija, como un GIF de un fotograma.',
     jpegInput: 'Entrada JPG y JFIF',
     keep: 'Conservar el original',
     keepHint: 'Sin pérdida: los mismos datos de imagen, guardados como .jpg.',

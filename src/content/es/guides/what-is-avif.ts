@@ -12,7 +12,7 @@ export const whatIsAvif: WhatIsAvifCopy = {
   shortAnswer: [
     'AVIF son las siglas de <strong>AV1 Image File Format</strong>. Guarda una imagen comprimida con AV1 —un códec de video— dentro del mismo tipo de contenedor que usa HEIC. En la práctica, un archivo AVIF es un único fotograma de video muy bien comprimido.',
     `El formato fue ${cite('avifSpec', 'publicado en febrero de 2019')} por la ${cite('aom', 'Alliance for Open Media')}, un grupo de la industria en el que participan Google, Apple, Microsoft, Mozilla, Netflix y Amazon. Está libre de regalías, motivo por el cual los navegadores lo adoptaron rápido.`,
-    'Los sitios web usan AVIF porque ahorra ancho de banda: a igualdad de calidad visual, un AVIF pesa más o menos la mitad que un JPG y bastante menos que un WebP.',
+    `Los sitios web usan AVIF porque ahorra ancho de banda: a igualdad de calidad visual, un AVIF pesa ${cite('avifSavings', 'más o menos la mitad que un JPG')} y bastante menos que un WebP.`,
   ],
   abilitiesTitle: 'Qué puede hacer AVIF',
   abilitiesCaption: 'AVIF de un vistazo',

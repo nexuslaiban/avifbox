@@ -10,7 +10,7 @@ export const transparency: ExampleGuideCopy = {
   sections: [
     {
       id: 'sticker',
-      title: 'テープの下を見てみよう',
+      title: 'AVIFの透過の仕組み',
       body: [
         `ステッカーの四隅では市松模様がはっきり見え、テープの下ではうっすら透けています。赤いラベルの下では見えません。この違いを作るのが${cite('avifSpec', 'AVIFのアルファ情報')}です。ピクセルごとに背景がどれだけ透けるかを決めます。`,
         'サンプルのAVIFをダウンロードして<a href="/avif-viewer">AVIFビューアー</a>で開きます。画像の外側の余白には不透明な写真でも市松模様が見えるので、画像の内側、特に影の部分を確認してください。',

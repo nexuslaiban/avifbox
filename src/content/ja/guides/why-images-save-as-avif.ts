@@ -7,7 +7,7 @@ export const whySaveAsAvif: WhySaveAsAvifCopy = {
     'ChromeやWebサイトで画像が.avif形式で保存される原因を解説。手元のファイルをその場でJPG変換する方法と、右クリックで直接保存する対策。',
   h1: '画像が<em>AVIF</em>で保存される理由と対処法',
   headline: 'なぜ画像がAVIFで保存されるのか — PNG・JPGで保存・変換する方法',
-  lede: '普通の写真を右クリックして「名前を付けて画像を保存」したのに、WordやPhotoshopや提出フォームで弾かれる.avifファイルになってしまった——ここで今すぐ変換でき、再発を防ぐ方法もわかります。',
+  lede: '画像がAVIFで保存されるのは、ブラウザがWebサイトに「AVIFを読める」と伝えていて、リンクの末尾が.jpgでも多くの画像サーバーがAVIF版を送るからです。普通の写真を右クリックして「名前を付けて画像を保存」したのに、WordやPhotoshopや提出フォームで弾かれる.avifファイルになってしまった——ここで今すぐ変換でき、再発を防ぐ方法もわかります。',
   converterNoscript: '変換はブラウザが端末内で行うためJavaScriptが必要です。画像はサーバーに送信されません。',
   appsTitle: 'まだ.avifを受け付けない主なアプリと最短の対処法',
   appsLabel: 'AVIFを受け付けない主なアプリと推奨変換先',
@@ -43,7 +43,7 @@ export const whySaveAsAvif: WhySaveAsAvifCopy = {
       title: 'Web画像を最初からPNGやJPGとして保存する方法',
       body: [
         'Chrome・Edge・Firefox・Safariのいずれにも「画像を常にJPGで保存する」という標準設定はありません。また、エクスプローラーやFinderでファイル名の<code>.avif</code>を<code>.jpg</code>へ書き換えても中身はAV1圧縮のままなので、多くのアプリでは破損ファイル扱いになります。',
-        'パソコンで最も確実な恒久対策は、ローカル変換する右クリック拡張機能です。オープンソースの<a href="/extension">AVIFBox Chrome拡張機能</a>を入れれば、右クリックメニューに<strong>PNGまたはJPGで保存</strong>が加わり、外部サーバーへ送らず端末内でPNG・JPGとして直接保存できます。',
+        `パソコンで最も確実な恒久対策は、ローカル変換する右クリック拡張機能です。オープンソースの<a href="/extension">AVIFBox Chrome拡張機能</a>を入れれば、右クリックメニューに<strong>PNGまたはJPGで保存</strong>が加わり、外部サーバーへ送らず端末内でPNG・JPGとして直接保存できます。${cite('chromeWebStore', 'Chromeウェブストア')}からインストールできます。`,
       ],
     },
     {

@@ -35,11 +35,7 @@ export const pngToWebp: ToolPage = {
     rows: [
       ['Introduced', '1996, W3C', '2010, Google'],
       ['Compression', 'Lossless only (DEFLATE)', 'Lossy or lossless (VP8 / VP8L)'],
-      [
-        'File size with transparency',
-        'Reference — often several times larger',
-        'Typically 60–85% smaller at quality 85',
-      ],
+      ['File size with transparency', 'Reference — often several times larger', 'Usually much smaller at quality 85'],
       ['Transparency', 'Full 8-bit alpha', 'Full 8-bit alpha'],
       ['Browser support', 'Universal', 'Over 97% of browsers in use'],
       ['CMS and website builders', 'Universal', 'Supported by WordPress, Shopify and modern CDNs'],
@@ -52,7 +48,7 @@ export const pngToWebp: ToolPage = {
       title: 'Why convert PNG to WebP',
       body: [
         `${cite('pngSpec', 'PNG')} stores every pixel losslessly, which makes it ideal as an editing master and terrible as a raw website asset. Product photos with transparent backgrounds, hero illustrations and retina screenshots regularly weigh several megabytes as PNG and slow down Largest Contentful Paint.`,
-        `Converting to ${cite('webp', 'WebP')} keeps the full alpha channel while shrinking most transparent PNGs by 60–85%. With ${cite('caniuseWebp', 'WebP browser support')} now covering Chrome, Safari, Firefox and Edge on desktop and mobile, WebP can replace heavy PNGs directly across modern websites and stores.`,
+        `Converting to ${cite('webp', 'WebP')} keeps the full alpha channel while making most transparent PNGs much smaller. With ${cite('caniuseWebp', 'WebP browser support')} now covering Chrome, Safari, Firefox and Edge on desktop and mobile, WebP can replace heavy PNGs directly across modern websites and stores.`,
       ],
     },
     {
@@ -95,7 +91,7 @@ export const pngToWebp: ToolPage = {
     {
       question: 'How much smaller is WebP than PNG?',
       answer:
-        'Photos, illustrations and transparent product cut-outs typically shrink by 60–85% at quality 85. Flat icons that already use a tiny PNG palette shrink less, and the exact size difference is shown for every file.',
+        'Photos, illustrations and transparent product cut-outs typically come out much smaller at quality 85. Flat icons that already use a tiny PNG palette shrink less, and the exact size difference is shown for every file.',
     },
     {
       question: 'Is PNG to WebP lossy?',
@@ -105,7 +101,7 @@ export const pngToWebp: ToolPage = {
     {
       question: 'Should I use PNG to WebP or PNG to AVIF?',
       answer:
-        'Choose WebP when you need fast encoding and broad support in CMS dashboards and apps. Choose <a href="/png-to-avif">PNG to AVIF</a> when squeezing the last 20–30% of bytes matters most.',
+        'Choose WebP when you need fast encoding and broad support in CMS dashboards and apps. Choose <a href="/png-to-avif">PNG to AVIF</a> when saving every last byte matters most.',
     },
     {
       question: 'Does PNG to WebP work in Safari?',

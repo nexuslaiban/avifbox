@@ -27,7 +27,9 @@ does not run, the same by hand and in that order: from the tagged commit with no
 `pnpm build:extension && pnpm test:e2e --project=extension`, zip the content of `dist-extension/`,
 `gh release create`.
 
-Submitted to the Chrome Web Store (review pending); unpacked zips are attached to
+Published in the
+[Chrome Web Store](https://chromewebstore.google.com/detail/boaelbdkojlegebpciinigljpgdiagfh);
+unpacked zips are attached to
 [GitHub Releases](https://github.com/nexuslaiban/avifbox/releases).
 
 ## What it asks the browser for

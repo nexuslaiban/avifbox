@@ -6,11 +6,11 @@ export const pngSize: ExampleGuideCopy = {
   description:
     'Compara una foto AVIF con dos versiones en PNG. Descubre por qué aumenta el tamaño y cómo cumplir el límite de un formulario sin estropear la imagen.',
   h1: '¿Por qué pesa más el <em>AVIF</em> al pasarlo a PNG?',
-  lede: 'Una foto puede ocupar diez veces más al pasar a PNG y seguir midiendo lo mismo en píxeles. El tamaño depende de cómo se guardan esos píxeles. Los bytes de más no recuperan los detalles que se perdieron al tomar o guardar la foto.',
+  lede: 'El PNG pesa más porque AVIF suele comprimir con pérdida, mientras que PNG guarda cada píxel. Una foto puede ocupar diez veces más al pasar a PNG y seguir midiendo lo mismo en píxeles. El tamaño depende de cómo se guardan esos píxeles. Los bytes de más no recuperan los detalles que se perdieron al tomar o guardar la foto.',
   sections: [
     {
       id: 'photo',
-      title: 'Una foto, tres archivos',
+      title: 'La misma foto en un AVIF y dos PNG',
       body: [
         'Prueba con la foto de la Tierra sobre el horizonte lunar. Abre el original en el <a href="/avif-viewer">visor AVIF</a> y comprueba sus dimensiones. Los dos PNG también miden 1280 × 852 píxeles. Compara el peso de los archivos y fíjate en las nubes y en los tonos grises de la superficie lunar.',
         'La foto se guardó con pérdida. Al crear el <a href="/what-is-avif">AVIF</a>, el codificador admitió pequeñas diferencias en la imagen para ahorrar espacio. El PNG en <strong>Truecolor</strong> tiene que reproducir cada color de la foto decodificada, incluso las pequeñas variaciones de gris entre dos píxeles contiguos.',

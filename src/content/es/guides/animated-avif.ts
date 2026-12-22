@@ -10,7 +10,7 @@ export const animatedAvif: ExampleGuideCopy = {
   sections: [
     {
       id: 'frames',
-      title: 'Sigue el paquete durante 24 fotogramas',
+      title: 'Cómo ver todos los fotogramas de un AVIF animado',
       body: [
         `Mira cómo cambia la etiqueta del paquete a medida que avanza por la cinta. Un solo archivo .avif puede contener una ${cite('avifSpec', 'secuencia de imágenes')}. Descarga el AVIF de ejemplo y ábrelo en el <a href="/avif-viewer">visor AVIF</a> para ver cómo funciona.`,
         'Busca las 24 miniaturas. Elige una justo antes del cambio de etiqueta y otra justo después. Al guardar un PNG desde el visor, obtienes el fotograma seleccionado. Para guardar el trayecto completo, abre el AVIF original en un convertidor de animaciones.',

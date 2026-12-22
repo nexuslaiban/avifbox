@@ -11,8 +11,8 @@ export const extension: ExtensionCopy = {
   label: { kind: '拡張機能', name: 'Chrome MV3', platform: 'お使いの端末で' },
   statusTitle: '拡張機能の入手方法',
   statusBody: [
-    '<strong>AVIFBox拡張機能</strong>（画像をPNG・JPGで保存）はChromeウェブストアへ申請済みで、現在ストア審査中です。',
-    `審査完了を待たずに今すぐ使いたい場合は、${cite('extensionReleases', 'GitHub Releases')}からパッケージ済みZIP（Manifest V3、Chrome 116以降対応）をダウンロードして読み込むか、${cite('sourceCode', 'AGPL-3.0リポジトリ')}で全コードを確認できます。`,
+    `<strong>AVIFBox拡張機能</strong>（画像をPNG・JPGで保存）は${cite('chromeWebStore', 'Chromeウェブストア')}からインストールできます。`,
+    `${cite('extensionReleases', 'GitHub Releases')}からパッケージ済みZIP（Manifest V3、Chrome 116以降対応）をダウンロードして読み込むこともできます。全コードは${cite('sourceCode', 'AGPL-3.0リポジトリ')}で確認できます。`,
   ],
   howToTitle: 'インストール後の使い方',
   steps: [
@@ -90,13 +90,12 @@ export const extension: ExtensionCopy = {
   faq: [
     {
       question: 'Microsoft Edge、Brave、Arc、Vivaldiでも使えますか？',
-      answer:
-        'はい。Chromium 116以降をベースにしたデスクトップブラウザであれば、GitHub ReleasesのManifest V3 ZIPを読み込んでそのまま利用できます（Chromeウェブストア審査完了後はストアからも導入可能です）。',
+      answer: `はい。Chromium 116以降をベースにしたデスクトップブラウザであれば、${cite('chromeWebStore', 'Chromeウェブストア')}からインストールするか、GitHub ReleasesのManifest V3 ZIPを読み込んで利用できます。`,
     },
     {
       question: 'なぜ「すべてのウェブサイトのデータへのアクセス（<all_urls>）」が必要なのですか？',
       answer:
-        'Web上の画像の多くはページ本体とは別ドメインの画像CDNに置かれているため、右クリックした画像のバイト列を取得するにはChromeの仕様上<all_urls>が必要です。メニューを押さない限り拡張機能はページ上で一切動きません。',
+        'Web上の画像の多くはページ本体とは別ドメインの画像CDNに置かれているため、右クリックした画像のバイト列を取得するにはChromeの仕様上&lt;all_urls&gt;が必要です。メニューを押さない限り拡張機能はページ上で一切動きません。',
     },
     {
       question: 'すでにパソコンへ保存済みのAVIFファイルも変換できますか？',
@@ -118,5 +117,6 @@ export const extension: ExtensionCopy = {
     ['処理', '一時的なオフスクリーンドキュメント内で100%ローカル処理・アップロードなし'],
     ['コンテンツスクリプト', 'なし（閲覧中のページへコード注入しません）'],
   ],
+  browserRequirements: 'Chrome 116以降、またはChromium系のデスクトップブラウザが必要です',
   appName: 'AVIFをPNG・JPGで保存する拡張機能',
 };

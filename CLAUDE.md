@@ -13,8 +13,9 @@ also exist in Japanese (`/ja/…`) and Spanish (`/es/…`); `/about` and `/priva
 `docs/specs/2026-12-20-seo-phase-2-wave-2.md`.
 
 `extension/` is a Chrome extension (Manifest V3) on the same engine: right-click an image, save it as
-PNG or JPG. Spec: `docs/specs/2026-11-21-extension-save-image-as.md`; map: `extension/DESIGN.md`. Not
-published in any store.
+PNG or JPG. Spec: `docs/specs/2026-11-21-extension-save-image-as.md`; map: `extension/DESIGN.md`.
+Published in the Chrome Web Store (`boaelbdkojlegebpciinigljpgdiagfh`; the address is `chromeWebStore` in
+`src/content/sources.ts`).
 
 ## Workflow manifest
 
@@ -75,6 +76,9 @@ published in any store.
   - `public/llms.txt` is written by hand and repeats what lives elsewhere (the limits of a batch, what
     each converter keeps, the list of pages). AC-118 only checks that its addresses answer: a new page,
     a new limit or a changed behaviour is put into it by hand.
+  - A link inside a paragraph near the top of a page can wrap to another line in the fallback font and jump
+    sideways when the web font arrives: that alone took the home page to a layout shift of 0.20 (AC-29 allows
+    0.1). Give the sentence a paragraph of its own, or reword it, and run AC-29.
   - Languages: the English pages must not change when another language does (AC-96). Check with
     `node scripts/compare-english.ts <dist built before> dist`. That is why a page hands an island
     `messages` only when it is not English (`{...island}`): even an `undefined` property changes the

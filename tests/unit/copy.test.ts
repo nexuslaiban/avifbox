@@ -1,5 +1,6 @@
 import { describe, expect, it } from 'vitest';
 import { COPY } from '../../src/content/copy';
+import { faqSchema } from '../../src/content/schema';
 import { tools } from '../../src/content/tools';
 import { LANGUAGES, type Lang } from '../../src/i18n/languages';
 
@@ -7,6 +8,24 @@ const OTHERS = LANGUAGES.map(({ code }) => code).filter((code) => code !== 'en')
 
 /** AC-22 and AC-86: how long a title and a description may be, by language. */
 const DESCRIPTION: Record<Lang, [number, number]> = { en: [70, 160], ja: [50, 120], es: [70, 160] };
+
+describe.each(LANGUAGES.map(({ code }) => code))('the FAQ answers in %s', (lang) => {
+  const { home, viewer, extension, guides, tools: converters } = COPY[lang];
+  const entries = [home, viewer, extension, ...Object.values(guides), ...Object.values(converters)].flatMap(
+    (page) => page.faq,
+  );
+
+  it('AC-133 hold only markup the site uses: anything else in angle brackets is written escaped', () => {
+    const tags = entries.flatMap(({ answer }) => [...answer.matchAll(/<\/?([^\s>]+)[^>]*>/g)].map((match) => match[1]));
+    expect([...new Set(tags)].filter((tag) => !['a', 'code', 'em', 'strong'].includes(tag))).toEqual([]);
+  });
+
+  it('AC-133 reach the structured data as the text a visitor reads', () => {
+    const data = faqSchema(extension.faq) as { mainEntity: { name: string; acceptedAnswer: { text: string } }[] };
+    const access = data.mainEntity.find(({ name }) => name.includes('<all_urls>'));
+    expect(access?.acceptedAnswer.text).toContain('<all_urls>');
+  });
+});
 
 describe.each(OTHERS)('the %s copy', (lang) => {
   const own = COPY[lang];

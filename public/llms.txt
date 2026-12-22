@@ -36,7 +36,7 @@
 ## Viewer, Extension & Guides
 
 - [AVIF Viewer](https://avifbox.com/avif-viewer): Inspect AVIF dimensions, file size, bit depth (8/10/12-bit), HDR transfer/primaries, and step through animation frames; save as PNG or JPG.
-- [Chrome Extension](https://avifbox.com/extension): Right-click any AVIF, WebP or JFIF image on a webpage and save it locally as PNG or JPG (Manifest V3, no content scripts, zero uploads).
+- [Chrome Extension](https://avifbox.com/extension): Right-click any AVIF, WebP or JFIF image on a webpage and save it locally as PNG or JPG (Manifest V3, no content scripts, zero uploads). Install it from the [Chrome Web Store](https://chromewebstore.google.com/detail/boaelbdkojlegebpciinigljpgdiagfh).
 - [How to Open an AVIF File](https://avifbox.com/how-to-open-avif-file): Step-by-step instructions for Windows 10/11, macOS, iPhone/iPad, Android, Linux, Photoshop (26.8+), GIMP and web browsers, with an embedded viewer.
 - [Why Images Save as AVIF](https://avifbox.com/why-images-save-as-avif): Why Chrome saves `.avif` files from `.jpg` links (HTTP Accept negotiation), app compatibility fixes and an embedded AVIF to JPG converter.
 - [AVIF vs WebP](https://avifbox.com/avif-vs-webp): Technical comparison of AVIF and WebP across size, quality, HDR, lossless mode, browser support and `<picture>` delivery.

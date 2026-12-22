@@ -33,7 +33,8 @@ const jsonLd = [
     path: localPath(lang, path),
     description: copy.description,
     features: copy.facts.map(([label, value]) => `${label}: ${value}`),
-    ...t.app,
+    operatingSystem: 'Windows, macOS, Linux, ChromeOS',
+    browserRequirements: copy.browserRequirements,
   }),
   faqSchema(copy.faq),
 ];

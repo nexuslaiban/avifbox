@@ -2,6 +2,7 @@ import { expect, test, type Locator, type Page } from '@playwright/test';
 import { readFileSync } from 'node:fs';
 import { dirname, join } from 'node:path';
 import { fileURLToPath } from 'node:url';
+import { COPY } from '../../src/content/copy';
 import { SITE } from '../../src/content/identity';
 import { NAV } from '../../src/content/site';
 import { TEMPLATES, UI } from '../../src/i18n/catalogs';
@@ -123,6 +124,7 @@ const NAMES = [
   'Photoshop 26.8',
   'Chrome',
   'Chrome MV3',
+  'Chrome Web Store',
   'Manifest V3',
   'GitHub',
   'GitHub Releases',
@@ -298,7 +300,12 @@ test.describe('versions of a page', () => {
           expect(
             data.find((block) => block['@type'] === 'SoftwareApplication'),
             own,
-          ).toMatchObject(TEMPLATES[lang].app);
+          ).toMatchObject(
+            // The extension runs on something else than a web page does (AC-134).
+            path === NAV.extension.href
+              ? { browserRequirements: COPY[lang].extension.browserRequirements }
+              : TEMPLATES[lang].app,
+          );
         }
         await expectFaqData(page, data, 1);
         for (const site of data.filter((block) => block['@type'] === 'WebSite')) expect(site.url, own).toBe(SITE.url);

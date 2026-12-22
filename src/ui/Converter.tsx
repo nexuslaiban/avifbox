@@ -40,6 +40,10 @@ const WIDE_PRIMARIES = new Set([9, 11, 12]); // BT.2020, DCI-P3, Display P3
 const MAX_MB = MAX_FILE_BYTES / (1024 * 1024);
 const ZIP_NAME = 'avifbox-images.zip';
 
+/** The format a page takes that can hold an animation, by its `accept`: none for JPG and JFIF, AVIF where all are taken. */
+const movingFormat = (accept: string): string | undefined =>
+  ['AVIF', 'WebP', 'PNG'].find((format) => accept.includes(`image/${format.toLowerCase()}`));
+
 export default function Converter(props: ConverterProps) {
   const m = props.messages ?? en;
   const c = m.converter;
@@ -140,6 +144,7 @@ export default function Converter(props: ConverterProps) {
 
   const sum = totals(state);
   const pending = sum.files - sum.done - sum.failed;
+  const moving = movingFormat(props.accept);
 
   return (
     <div class="cv">
@@ -171,7 +176,7 @@ export default function Converter(props: ConverterProps) {
         <ul class="cv-facts">
           <li>{say(m.lang, c.perBatch, { count: MAX_FILES })}</li>
           <li>{say(m.lang, c.perFile, { mb: MAX_MB })}</li>
-          <li>{c.animated}</li>
+          {moving && <li>{say(m.lang, c.animated, { format: moving })}</li>}
           <li>{c.onDevice}</li>
         </ul>
         {props.samples && props.samples.length > 0 && (
@@ -190,6 +195,7 @@ export default function Converter(props: ConverterProps) {
         props={props}
         state={state}
         capabilities={capabilities}
+        moving={moving}
         m={m}
         onChange={(patch) => store.setOptions(patch)}
       />
@@ -311,6 +317,7 @@ function Settings(props: {
   props: ConverterProps;
   state: State;
   capabilities: Capabilities | null;
+  moving?: string;
   m: UiMessages;
   onChange(patch: Partial<ConvertOptions>): void;
 }) {
@@ -439,7 +446,7 @@ function Settings(props: {
           <>
             <fieldset class="cv-choice">
               <legend>{t.gifOutput}</legend>
-              <small>{t.gifHint}</small>
+              <small>{say(props.m.lang, t.gifHint, { format: props.moving ?? '' })}</small>
             </fieldset>
             {transparency}
           </>

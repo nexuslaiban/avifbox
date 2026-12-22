@@ -10,7 +10,7 @@ export const avifVsWebp: AvifVsWebpCopy = {
   lede: 'AVIFもWebPも、Web上ではJPEGやPNGより大きく軽量化できる次世代画像形式です。実際のファイルサイズ、細部の描写、HDR、変換速度、対応環境の違いと相互変換のポイントを整理します。',
   shortAnswerTitle: '結論をひとことで',
   shortAnswer: [
-    `<strong>AVIF</strong>（${cite('avifSpec', 'AV1 Image File Format')}）は同じ画質で最も小さく、${cite('webp', 'WebP')}よりさらに20〜35%ほど軽量になることが一般的です。10・12ビット色深度やHDR（PQ / HLG）にも対応します。`,
+    `<strong>AVIF</strong>（${cite('avifSpec', 'AV1 Image File Format')}）は同じ画質で最も小さく、${cite('webp', 'WebP')}よりさらに軽量になることが多い形式です。10・12ビット色深度やHDR（PQ / HLG）にも対応します。`,
     '<strong>WebP</strong>はエンコードが非常に速く、くっきりしたUI素材向けの可逆圧縮に強いほか、CMS・フォーム・各種ツールの受け入れ幅でも一歩先を行きます。WebサイトではHTMLの<code>&lt;picture&gt;</code>でAVIFを優先配信し、フォールバックにWebPを置く構成が最も合理的です。',
   ],
   tableTitle: 'AVIFとWebPの性能比較',
@@ -19,7 +19,11 @@ export const avifVsWebp: AvifVsWebpCopy = {
   tableColumns: ['AVIF', 'WebP'],
   rows: [
     ['基盤コーデック', 'AV1（Alliance for Open Media、2018年）', 'VP8 / VP8L（Google、2010年）'],
-    ['写真のファイルサイズ目安', '最小（JPEG比およそ50%削減）', '軽量（JPEG比およそ25〜35%削減）'],
+    [
+      '写真のファイルサイズ目安',
+      `最小（${cite('avifSavings', 'JPEG比およそ50%削減')}）`,
+      `軽量（${cite('webp', 'JPEG比25〜34%削減')}）`,
+    ],
     ['透過（アルファ）', '対応（8・10・12ビット）', '対応（8ビット）'],
     ['完全可逆モード', '対応だがWebPやPNGより大きくなりやすい', '優秀なVP8L可逆圧縮でPNGより小さくなりやすい'],
     ['色深度とHDR', '8・10・12ビット、PQ/HLG HDR、広色域に対応', '8ビットsRGB / SDRのみ'],
@@ -70,8 +74,7 @@ export const avifVsWebp: AvifVsWebpCopy = {
   faq: [
     {
       question: 'AVIFは常にWebPよりファイルサイズが小さくなりますか？',
-      answer:
-        '非可逆の写真ではほとんどの場合AVIFのほうが20〜35%ほど小さくなります。一方、くっきりした図版や小さなアイコンを完全可逆で保存する場合は、可逆WebPのほうが小さくて速いことがあります。',
+      answer: `非可逆の写真ではたいていAVIFのほうが小さくなります。${cite('webpAvifTest', '600枚の画像を使った2020年のテスト')}では、JPEGと比べた削減率の中央値はAVIFが50.3%、WebPが31.5%でした。一方、くっきりした図版や小さなアイコンを完全可逆で保存する場合は、可逆WebPのほうが小さくて速いことがあります。`,
     },
     {
       question: '画質はAVIFとWebPのどちらが上ですか？',

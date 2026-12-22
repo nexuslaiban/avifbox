@@ -10,7 +10,7 @@ export const animatedAvif: ExampleGuideCopy = {
   sections: [
     {
       id: 'frames',
-      title: 'Follow the parcel for 24 frames',
+      title: 'How to see every frame of an animated AVIF',
       body: [
         `Watch the label on the parcel change as it moves along the belt. A single .avif file can contain a ${cite('avifSpec', 'sequence of images')}. To see how it works, download the sample AVIF and open it in the <a href="/avif-viewer">AVIF viewer</a>.`,
         'Look for 24 thumbnails. Pick one before the label changes and another just after. Saving a PNG from the viewer captures whichever frame you chose. To save the whole trip, take the original AVIF to an animation converter.',
