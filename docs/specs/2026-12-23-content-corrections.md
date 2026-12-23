@@ -84,4 +84,7 @@ Nothing else changes: no route, no conversion, no English page outside those.
 - On the build: none of the store-review phrases and none of the 20–35% figures is left, all 231 JSON-LD
   blocks parse, and the visible content of a page differs from the build before exactly where its `lastmod`
   moved.
-- Not deployed yet.
+- 2026-12-23: deployed to `https://avifbox.com` from commit `4be5935`, the steps of the `deploy` script run by
+  hand: Playwright 296 passed and 16 skipped, Cloudflare Version ID `84443a5a-f243-4a4d-8f57-3dc97123b7d9`,
+  `pnpm verify:live` "133 files and 753 headers compared with dist/ — ok", IndexNow "was told of 76 pages (200:
+  submitted)".
