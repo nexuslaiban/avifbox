@@ -21,7 +21,7 @@ export const PRIVACY_UPDATED = '2026-12-06';
  * Update a route's date whenever its copy or converter behaviour meaningfully changes.
  */
 export const PAGE_DATES: Record<string, string> = {
-  '/': '2026-12-23',
+  '/': '2026-12-24',
   '/avif-to-png': '2026-12-20',
   '/avif-to-jpg': '2026-12-20',
   '/avif-to-webp': '2026-12-07',

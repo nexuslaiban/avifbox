@@ -58,6 +58,11 @@ Published in the Chrome Web Store (`boaelbdkojlegebpciinigljpgdiagfh`; the addre
   - `public/_headers`: each path once, and under it only indented `Name: value` lines. The live check
     stops at anything else, naming the line (a header without its colon, `! Name`, a path named a
     second time), and `pnpm test` reads the file the same way, so it fails first.
+  - The `Content-Security-Policy` header is not in `public/_headers`: the build takes the policy from the pages'
+    `<meta>` tag and writes it under `/*` of `dist/_headers` (`scripts/csp-header.ts`). It holds the hash of every
+    inline script, so never write it by hand, and give no other rule that header. The preview server does not
+    read `_headers`; `pnpm exec wrangler dev --port 4322` serves `dist/` with it, and the E2E run uses that server
+    when it is already there.
   - `astro dev` / `astro preview` detach into the background when started by a coding agent. Use
     `--ignore-lock` for a foreground server (the Playwright config does); stop a detached one with
     `pnpm exec astro preview stop`.

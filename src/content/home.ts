@@ -7,7 +7,7 @@ export const home: HomeCopy = {
   description:
     'Free browser AVIF converter: convert AVIF, WebP and JFIF to PNG, JPG, WebP or GIF, or encode JPG and PNG to AVIF. Batch 50 files locally — nothing uploaded.',
   h1: 'AVIF <em>converter</em>',
-  lede: 'Convert AVIF, WebP and JFIF to PNG, JPG, WebP or GIF — or encode JPG, PNG and WebP to AVIF. Your own browser does the work, so your images are never uploaded.',
+  lede: 'Convert AVIF, WebP and JFIF to PNG, JPG, WebP, GIF or APNG — or encode JPG, PNG and WebP to AVIF. Your own browser does the work, so your images are never uploaded.',
   otherOutputs:
     'For WebP or GIF output, use <a href="/avif-to-webp">AVIF to WebP</a> or <a href="/avif-to-gif">AVIF to GIF</a>.',
   sourceLabel: 'AVIF, JPG, PNG, WebP or JFIF',

@@ -50,13 +50,14 @@ to them.
 
 "Nothing is uploaded" is enforced by the browser, not just stated in copy. The site is a static
 bundle with no backend, no cookies and no third-party scripts, under a strict Content Security
-Policy in two places. Every page carries its own in a `<meta>` tag written at build time
-(`astro.config.mjs`), with `default-src 'self'` and `connect-src 'self'`. The conversion worker takes
-its policy from the response of its own script, not from the page that started it, so the scripts
-under `/_astro/` are served with this header (`public/_headers`):
+Policy in two places. Every page carries it in a `<meta>` tag written at build time
+(`astro.config.mjs`), with `default-src 'self'` and `connect-src 'self'`. The build puts the same policy
+into `dist/_headers` (`scripts/csp-header.ts`), so every response has it as a header too. That includes the
+conversion worker, which takes its policy from the response of its own script, not from the page that
+started it:
 
 ```http
-Content-Security-Policy: default-src 'self'; script-src 'self' 'wasm-unsafe-eval'; connect-src 'self'; img-src 'self' blob: data:
+Content-Security-Policy: default-src 'self'; connect-src 'self'; script-src 'self' 'wasm-unsafe-eval' 'sha256-…'; …; frame-ancestors 'none'
 ```
 
 Any attempt to contact a third-party host is blocked by the browser itself and can be verified in

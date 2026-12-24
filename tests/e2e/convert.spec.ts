@@ -1,11 +1,13 @@
 import { expect, test, type Locator, type Page } from '@playwright/test';
 import { PNG } from 'pngjs';
+import { matches } from '../../scripts/site-check';
 import { GifWriter } from '../../src/engine/gif';
 import { SDR_WHITE, toneMap } from '../../src/engine/hdr';
 import {
   AXE_IN_WEBKIT,
   addFiles,
   axe,
+  builtHeaders,
   download,
   downloadLink,
   downloadNamed,
@@ -219,6 +221,44 @@ test.describe('AVIF to PNG', () => {
     const csp = await page.locator('meta[http-equiv="content-security-policy"]').getAttribute('content');
     expect(csp).toContain("connect-src 'self'");
     expect(csp).toContain("default-src 'self'");
+  });
+
+  test('AC-140 every response gets the policy of the pages as a header, from one rule', async ({ page }) => {
+    const policy = await page.locator('meta[http-equiv="content-security-policy"]').getAttribute('content');
+    const given = Object.entries(builtHeaders()).filter(([, headers]) => 'Content-Security-Policy' in headers);
+    expect(given.map(([pattern]) => pattern)).toEqual(['/*']);
+    expect(given[0][1]['Content-Security-Policy']).toBe(`${policy!.replace(/;$/, '')}; frame-ancestors 'none'`);
+  });
+
+  test('AC-141 the converter works under the headers the host sends, and nothing breaks the policy', async ({
+    page,
+    baseURL,
+  }) => {
+    // The preview server does not read `_headers`, so the headers are put on its answers here. Its answers only:
+    // WebKit hands over requests for `blob:` addresses as well, and no host answers those.
+    const rules = Object.entries(builtHeaders());
+    const served = new Set<string>();
+    await page.route(`${baseURL}/**`, async (route) => {
+      const { pathname } = new URL(route.request().url());
+      const headers = rules.filter(([pattern]) => matches(pattern, pathname)).map(([, wanted]) => wanted);
+      const response = await route.fetch();
+      served.add(pathname.replace(/^\/_astro\/(\w+).*\.(\w+)$/, '$1.$2'));
+      await route.fulfill({ response, headers: Object.assign({}, response.headers(), ...headers) });
+    });
+    const complaints: string[] = [];
+    page.on('console', (message) => {
+      if (/content.security.policy/i.test(message.text())) complaints.push(message.text());
+    });
+    page.on('pageerror', (error) => complaints.push(error.message));
+
+    const response = await page.goto('/avif-to-png');
+    expect(response!.headers()['content-security-policy']).toContain("frame-ancestors 'none'");
+    await addFiles(page, 'still.avif', 'anim.avif', 'hdr-pq.avif');
+    await settled(page, 3);
+
+    for (const row of await fileRows(page).all()) await expect(row).toHaveAttribute('data-status', 'done');
+    expect([...served], 'the worker had the headers too').toContain('worker.js');
+    expect(complaints).toEqual([]);
   });
 
   test('AC-14 a damaged file fails on its own row without stopping the batch', async ({ page }) => {

@@ -51,7 +51,7 @@ export function address(file: string): { path: string; status: number } {
 }
 
 /** `*` stands for any run of characters, as the host reads it. */
-function matches(pattern: string, path: string): boolean {
+export function matches(pattern: string, path: string): boolean {
   const literal = (text: string) => text.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
   return new RegExp(`^${pattern.split('*').map(literal).join('.*')}$`).test(path);
 }

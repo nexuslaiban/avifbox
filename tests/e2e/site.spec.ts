@@ -650,6 +650,17 @@ test.describe('site structure', () => {
       await expect(page.locator(`#what a[href="${target}"]`), target).toHaveCount(1);
   });
 
+  test('AC-142 the home page names APNG among the formats it converts to', async ({ page }) => {
+    for (const [path, formats] of [
+      ['/', 'to PNG, JPG, WebP, GIF or APNG'],
+      ['/ja', 'PNG・JPG・WebP・GIF・APNGに変換'],
+      ['/es', 'a PNG, JPG, WebP, GIF o APNG'],
+    ]) {
+      await page.goto(path);
+      await expect(page.locator('.lede').first(), path).toContainText(formats);
+    }
+  });
+
   test('AC-138 two guides open with the answer, and three name what their first section explains', async ({ page }) => {
     await page.goto('/why-images-save-as-avif');
     await expect(page.locator('.lede')).toHaveText(

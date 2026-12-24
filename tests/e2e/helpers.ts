@@ -6,6 +6,7 @@ import { fileURLToPath } from 'node:url';
 import { unzipSync, unzlibSync } from 'fflate';
 import jpeg from 'jpeg-js';
 import { PNG } from 'pngjs';
+import { parseHeaders, type Rules } from '../../scripts/site-check';
 import type { HdrImage } from '../../src/engine/hdr';
 
 const FIXTURES = join(dirname(fileURLToPath(import.meta.url)), '..', 'fixtures');
@@ -19,6 +20,10 @@ export const AXE_IN_WEBKIT =
 /** axe with its rule `target-size` (WCAG 2.5.8) switched on: axe ships it off (AC-98). */
 export const axe = (page: Page): AxeBuilder =>
   new AxeBuilder({ page }).options({ rules: { 'target-size': { enabled: true } } });
+
+/** The header rules of the build, which the host reads and the preview server does not. */
+export const builtHeaders = (): Rules =>
+  parseHeaders(readFileSync(join(FIXTURES, '..', '..', 'dist', '_headers'), 'utf8'));
 
 const MIME: Record<string, string> = {
   avif: 'image/avif',
