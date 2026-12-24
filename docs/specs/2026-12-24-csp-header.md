@@ -75,4 +75,7 @@ Nothing else changes: no route, no conversion, no other page.
   change failed four out of four.
 - With the script hashes taken out of the header, `AC-141` fails in all three browsers.
 - `pnpm check` 0 errors; `pnpm test` 425 passed (25 files).
-- Not deployed yet.
+- 2026-12-24: deployed to `https://avifbox.com` from commit `6721da0`, the steps of the `deploy` script run by
+  hand: Playwright 304 passed and 16 skipped, Cloudflare Version ID `034e6067-d9ed-4be1-b5b5-c322ef5e91b6`,
+  `pnpm verify:live` "133 files and 851 headers compared with dist/ — ok", IndexNow "was told of 4 pages (200:
+  submitted)".
